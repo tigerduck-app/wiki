@@ -1,0 +1,60 @@
+---
+title: 功能与 repo 对照
+description: 每个用户功能由哪些 repo 和文件夹实现，以及跨 repo 改动的顺序。
+source: 6e98f6afcf1e
+---
+
+改一个功能前，先在这里找到它牵涉哪些地方。路径以开发分支为准：Apple 省略开头的 `swift/TigerDuck/`，Android 省略 `app/src/main/java/org/ntust/app/tigerduck/`，后端省略 `server/`。
+
+## 对照表 {/* #table */}
+
+| 功能 | Apple | Android | 后端 | 其他 |
+|---|---|---|---|---|
+| 首页 | `Features/Home` | `ui/screen/home` | `app_home` | |
+| 课表 | `Features/ClassTable`、`School/NTUST` | `ui/screen/classtable` | `course_catalog`、`routes/sync` | name-abbr |
+| 课表分享 | `Features/ClassTable/Sharing` | `data/sharing` | | web-share |
+| 笔友 | `Backend/PenPals`、`Features/ClassTable` | `penpal`（尚在 `dev`，未发布） | `pen_pals` | web-share |
+| 课程变动与行事历 | `School/Calendar`、`Features/Calendar` | `academic`、`coursechanges`、`ui/screen/calendar` | `academic_calendar`、`course_announcements` | announcement-classifier |
+| 作业与 Moodle | `School/Moodle`、`Features/CourseMoodle` | `data/moodle`、`ui/screen/coursemoodle` | `syncjobs`、`push/reminders.py` | moodle-selfhost |
+| 公告 | `Features/Bulletins` | `ui/screen/announcements` | `bulletins` | |
+| 成绩 | `Features/Score` | `ui/screen/score` | | |
+| 图书馆 | `Features/Library`、`School/Library` | `library`、`shared/` | | |
+| 校园邮箱 | `Mail`、`Features/SchoolMail` | `mail`、`ui/screen/mail` | | |
+| 空教室 | `Features/EmptyClassroom` | `emptyclassroom` | | |
+| 社团 | `School/Clubs` | `clubs` | | |
+| 教学评价 | `Features/CourseEvaluation` | `evaluation` | `course_evaluations` | |
+| TigerSync | `Backend/Sync` | `sync` | `sync`、`routes/sync` | |
+| 推送 | `Backend/Push` | `push`、`notification`、`app/src/play/` | `push` | |
+| 实时活动 / 实时更新 | `Devices/LiveActivity`、`swift/TigerDuckLiveActivity` | `liveactivity` | `push`、`routes/schedule_v3.py` | live-updates-compat |
+| 小组件 | `swift/TigerDuckWidgets` | `widget` | | |
+| 手表 | `swift/TigerDuckWatch Watch App`、`swift/TigerDuckWatchWidget` | `wear/`、`app/src/play/`（手机端发送） | | |
+| 界面字符串 | 构建时生成 | 构建时生成 | `i18n.py` | app-translation |
+
+平台限制：Mac 版没有图书馆、校园邮箱、空教室与教学评价。F-Droid 版没有推送、Wear OS 与笔友。
+
+## 跨 repo 改动的顺序 {/* #order */}
+
+### 添加字符串 {/* #order-strings */}
+
+1. 在 app-translation 开 PR。
+2. App 的 PR 把 submodule 指到该 PR 的最新 commit，并附上链接。
+3. 核心开发者先合并翻译 PR，把 pin 移到 `main`，再合并 App 的 PR。
+
+两个平台同时开发同一功能时，翻译 repo 的 [CONVENTIONS.md](https://github.com/tigerduck-app/app-translation/blob/main/CONVENTIONS.md) 描述了共用 `feature/` 分支的做法。移除 key 之前，要确认两个 App 都已不再使用。
+
+### 改后端接口 {/* #order-backend */}
+
+已发布的 App 会在用户手机上存在很久，后端要先部署，而且要持续接受旧版 App 的请求。几个实际的例子：
+
+- 添加一种课程变动类型时，只送给在请求中声明看得懂的 App，其他版本收到的是一般备注（[0031](https://github.com/tigerduck-app/tigerduck-app/blob/dev/docs/decisions/0031-course-change-kinds-by-client.md)）。
+- 要开始要求登录时，先等两个 App 会带登录状态的版本上架一段时间，再打开开关（[0033](https://github.com/tigerduck-app/tigerduck-app/blob/dev/docs/decisions/0033-course-changes-and-bulletins-need-a-session.md)）。
+
+顺序是后端、App、最后才收紧旧行为。
+
+### 两个 App 要一致的数据 {/* #order-parity */}
+
+课表分享码、TigerSync 的同步规则、示范账号数据和邮件警示规则，两边的行为必须相同。改一边时，请同时改另一边或开 issue 追踪，见[两个 App 的一致性](./conventions.mdx#parity)。
+
+### 分享链接与网站 {/* #order-share */}
+
+分享页面的 app association 文件必须在声明该域名的 App 版本发布之前上线，详见 [web-share](./repos/web-share.mdx)。数据处理方式改变时，官网的隐私权政策要一起更新。

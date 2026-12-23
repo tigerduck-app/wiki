@@ -1,0 +1,80 @@
+---
+title: 共用规范
+description: commit 与 PR 格式、翻译流程、词汇、决策记录、两个 App 的一致性与各 repo 的许可证。
+source: ef01b5d6748e
+---
+
+这里整理跨 repo 通用的做法。各 repo 另有自己的规则文件（`README`、`CONTRIBUTING.md`、`AGENTS.md`、`CLAUDE.md`），有出入时以该 repo 的文档为准。
+
+## Commit 与 PR {/* #commits */}
+
+标题用英文，格式为 [Conventional Commits](https://www.conventionalcommits.org/)：
+
+```
+fix(mail): keep inline images in proportion
+```
+
+翻译 repo 常用 `feat(strings): …`、`fix(strings): …`。PR 描述写清楚改了什么、为什么，以及在哪些设备上测过；UI 改动附截图。用户看得到的文字有变动时，在描述里列出来。用了 AI 辅助的话，Android 与 app-translation 的 PR 模板要求列出模型，作者对内容负责。
+
+## 翻译流程 {/* #translation */}
+
+字符串的唯一来源是 [app-translation](./repos/app-translation.mdx) 的 `source/<语言>.json`，App 的 repo 里不直接改。
+
+1. 选 group：默认放 `shared`；只有字符串提到某个平台才有的系统功能时，才放 `android` 或 `apple`；只有服务器自己生成的文字（例如推送内容）放 `backend`。同一个 key 只能出现在一个 group。
+2. 命名：`snake_case`，以功能区域开头（例如 `class_table_`、`settings_`），group 内按字母排序。
+3. 每个语言文件都要有相同的 key。PR 至少要翻好英文或繁体中文，其余由核心开发者在合并前补齐。
+4. 运行生成器与检查，并把 `generated/` 的变动一起 commit：
+
+```bash
+python3 tools/localization/generate_localizations.py
+python3 tools/localization/check_sources.py keys
+python3 tools/localization/check_sources.py untranslated
+```
+
+进到各程序的方式：Android 与 Apple 在每次构建时从 submodule 的 `source/` 生成资源文件；后端使用 `generated/backend/`。三者都只要移动 submodule 的 pin。例外是 Apple App 的“新功能”介绍页，繁中与英文直接写在 Swift 里。
+
+### 支持的语言 {/* #locales */}
+
+共 51 个：`bg`、`bn`、`ca`、`cs`、`da`、`de`、`el`、`en`、`en-GB`、`es`、`et`、`fi`、`fil`、`fr`、`gu`、`hi`、`hr`、`hu`、`id`、`is`、`it`、`ja`、`kk`、`kn`、`ko`、`lt`、`lv`、`ml`、`mr`、`ms`、`nl`、`no`、`pa`、`pl`、`pt-BR`、`pt-PT`、`ro`、`ru`、`sk`、`sl`、`sr`、`sv`、`ta`、`te`、`th`、`tr`、`uk`、`vi`、`yue-HK`、`zh-Hans`、`zh-Hant`。官网与分享页有自己的文字，不走这个流程。
+
+### 不翻译的名称 {/* #brands */}
+
+- `TigerSync` 在所有语言都保持原文。
+- 实时活动（Apple）与实时更新（Android）只在中文有译名；其他语言一律写 `Live Activity`、`Live Updates`。中文里不要再附注英文。
+- 校园建筑与系所名称只有中文与英文两种，取自学校公开数据，不音译成其他语言。
+
+## 词汇 {/* #glossary */}
+
+同一个概念在两个 App、后端和 UI 上要用同一个词，例如课程变动、测评、笔友、导入课表。定义与避免使用的说法写在各 repo 的 `GLOSSARY.md`：[Apple](https://github.com/tigerduck-app/tigerduck-app/blob/dev/GLOSSARY.md)、[后端](https://github.com/tigerduck-app/tigerduck-backend/blob/dev/GLOSSARY.md)、[本 wiki](https://github.com/tigerduck-app/wiki/blob/main/GLOSSARY.md)。
+
+## 决策记录 {/* #decisions */}
+
+影响多个文件、日后会有人问为什么的决定，写成决策记录，一个决定一个文件，依序编号。失效的记录标记为 superseded 并连到取代者，不删除。Apple repo 的 [docs/decisions](https://github.com/tigerduck-app/tigerduck-app/tree/dev/docs/decisions) 最完整，很多也适用于 Android。跨多次工作阶段或影响架构的工作，Apple repo 另用 `openspec/changes/` 先写规划。
+
+## 两个 App 的一致性 {/* #parity */}
+
+两个 App 是各自的原生实现，没有共用代码，一致性靠这些方式维持：
+
+- 共用翻译与简称 submodule。
+- 相同的示范账号数据（`demo.json`），Apple 端改了要开 Android issue 同步。
+- 课表分享码的格式两边一致，并以共用的测试码固定。
+- 邮件警示规则用共用的 `warnings.json` fixture 对照。可接受的差异只限于不会漏掉校外链接的情况。
+- TigerSync 的冲突处理规则两边对应。
+
+## 许可证 {/* #licenses */}
+
+| Repo | 许可证 |
+|---|---|
+| tigerduck-app | AGPL-3.0 |
+| tigerduck-app-android | AGPL-3.0 |
+| tigerduck-backend | AGPL-3.0 |
+| tigerduck-web | AGPL-3.0 |
+| web-share | AGPL-3.0 |
+| app-translation | AGPL-3.0 |
+| announcement-classifier | AGPL-3.0 |
+| name-abbr | MIT |
+| moodle-selfhost | MIT |
+| live-updates-compat | Apache-2.0 |
+| is-ntust-down | GPL-3.0 |
+
+重用代码前，请先看来源 repo 的 `LICENSE`。一般而言，MIT 与 Apache-2.0 是宽松许可，可以用在其他许可证的项目里，但要保留版权与许可声明（Apache-2.0 另有 NOTICE 与修改标示等条件）；GPL-3.0 与 AGPL-3.0 是 copyleft，把它们的代码并入你的项目并分发时，整个衍生作品通常要以兼容条款公开源代码，AGPL-3.0 更把通过网络提供服务也纳入。所以把宽松许可的代码带进 TigerDuck 通常没有问题，反方向把 AGPL 的代码搬到 name-abbr 或 live-updates-compat 这类宽松许可的 repo 则不行。这只是概略说明，遇到不确定的情况请以许可证全文为准或咨询专业人士。

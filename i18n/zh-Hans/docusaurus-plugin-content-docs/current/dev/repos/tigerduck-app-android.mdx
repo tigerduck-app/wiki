@@ -1,0 +1,28 @@
+---
+title: tigerduck-app-android
+description: Android 与 Wear OS 的 TigerDuck App。
+source: 6d865800a5f4
+---
+
+Android 手机 App 与 Wear OS App。分成三个 Gradle 模块：`app`、`wear`、`shared`；手机 App 有 `play` 与 `fdroid` 两个 flavor，Wear OS 只随 Play 版发布。
+
+它和 [Apple 版](./tigerduck-app.mdx)是各自独立的原生实现，功能与行为尽量一致，翻译与名称简称共用。`shared` 模块放手机和手表都要用的课表逻辑，例如下一节课怎么算。通知方面，作业到期提醒由手机自己调度，公告与同步通知则经由后端送到 `play` 版。
+
+| 项目 | 内容 |
+|---|---|
+| 语言 | Kotlin、Jetpack Compose |
+| 许可证 | AGPL-3.0 |
+| 版本 | 已发布 4.1.1，`dev` 为 4.2.0；需要 Android 10 以上 |
+| 发布 | Google Play、F-Droid、GitHub Releases |
+| Repo | [tigerduck-app/tigerduck-app-android](https://github.com/tigerduck-app/tigerduck-app-android) |
+
+## 改之前要知道 {/* #before */}
+
+- **升级安全**：持久化的数据类用 Gson 读取，添加的非 null 字段即使有默认值，读旧缓存时仍可能是 null，过去造成过升级闪退。改数据模型前先读 [CLAUDE.md](https://github.com/tigerduck-app/tigerduck-app-android/blob/dev/CLAUDE.md)。
+- `fdroid` 不能用 Firebase 或 Google Play Services，相关程序放在 `app/src/play/`。
+- 改动依赖包后要重新生成许可证列表并 commit。
+- PR 开之前先在 Discord 讨论，且不要改版本号。
+
+## 文档 {/* #docs */}
+
+[README](https://github.com/tigerduck-app/tigerduck-app-android/blob/dev/README.md)、[CONTRIBUTING.md](https://github.com/tigerduck-app/tigerduck-app-android/blob/dev/CONTRIBUTING.md)、[debug/DEBUG.md](https://github.com/tigerduck-app/tigerduck-app-android/blob/dev/debug/DEBUG.md)。

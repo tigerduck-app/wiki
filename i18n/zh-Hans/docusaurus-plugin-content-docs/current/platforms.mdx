@@ -1,0 +1,100 @@
+---
+title: 各平台功能对照
+description: iPhone、iPad、Mac、Android、F-Droid 版和手表各有哪些功能，以及为什么不一样。
+source: 4114220ed845
+---
+
+TigerDuck 在每个平台上的功能不完全相同。有些是系统的限制，有些是还没做到。这一页列出目前正式版的差别，换设备或选版本之前可以先看一下。
+
+表格里写“有”代表功能完整，“部分”代表少了一些东西，下面会说明。
+
+## 学习 {/* #study */}
+
+| 功能 | iPhone、iPad | Mac | Android | F-Droid |
+|---|---|---|---|---|
+| [首页的时光机](./home.mdx#time-slider) | 有 | 没有 | 有 | 有 |
+| [编辑首页](./home.mdx#edit) | 有 | 没有 | 有 | 有 |
+| [课表](./class-table.mdx) | 有 | 有 | 有 | 有 |
+| [导出课表](./class-table.mdx#export) | 有 | 没有 | 有 | 有 |
+| [作业列表](./assignments.mdx) | 有 | 部分 | 有 | 有 |
+| [课程教材](./assignments.mdx#course-pages) | 有 | 有 | 有 | 有 |
+| [行事历](./calendar.mdx) | 有 | 部分 | 有 | 有 |
+| [历年成绩](./scores.mdx) | 有 | 部分 | 有 | 有 |
+| [教学评价](./course-evaluation.mdx) | 有 | 没有 | 没有 | 没有 |
+
+## 校园和朋友 {/* #campus */}
+
+| 功能 | iPhone、iPad | Mac | Android | F-Droid |
+|---|---|---|---|---|
+| [公告](./bulletins.mdx) | 有 | 部分 | 有 | 有 |
+| [邮箱](./mail.mdx) | 有 | 没有 | 有 | 有 |
+| [图书馆](./library.mdx) | 有 | 没有 | 有 | 有 |
+| [空教室](./empty-classrooms.mdx) | 有 | 没有 | 有 | 有 |
+| [信息系统](./information-system.mdx) | 有 | 部分 | 有 | 有 |
+| [社团](./clubs.mdx) | 有 | 没有 | 有 | 有 |
+| [课表分享](./class-table-sharing.mdx) | 有 | 部分 | 有 | 有 |
+| [笔友](./pen-pals.mdx) | 有 | 部分 | 没有 | 没有 |
+
+## 工具和同步 {/* #tools */}
+
+| 功能 | iPhone、iPad | Mac | Android | F-Droid |
+|---|---|---|---|---|
+| [小组件](./widgets.mdx) | 有 | 有 | 有 | 有 |
+| [实时活动、实时更新](./live-activities.mdx) | 有 | 没有 | 有 | 有 |
+| [作业到期提醒](./notifications.mdx#assignments) | 有 | 没有 | 有 | 有 |
+| [公告通知](./notifications.mdx#bulletins) | 有 | 没有 | 有 | 没有 |
+| [新邮件通知](./notifications.mdx#mail) | 有 | 没有 | 有 | 有 |
+| [手表](./watch.mdx) | Apple Watch | 没有 | Wear OS | 没有 |
+| [TigerSync](./tigersync.mdx) | 有 | 有 | 有 | 没有 |
+
+## 为什么不一样 {/* #why */}
+
+### Mac {/* #mac */}
+
+Mac 版适合坐在电脑前查课表、作业和教材。邮箱、图书馆、空教室和社团目前只有手机版有，教学评价只有 iPhone 和 iPad 版有，Mac 也不会发通知。
+
+标示“部分”的功能，差别在这里：
+
+| 功能 | Mac 上少了什么 |
+|---|---|
+| 作业列表 | 没有作业页，点作业会用浏览器打开 Moodle |
+| 行事历 | 事件不能点开，“还要上课？”要在手机上设置 |
+| 历年成绩 | 没有学分统计和单一课程的详细数据 |
+| 公告 | 不能用处室和类别筛选，也不会显示“重要” |
+| 信息系统 | 用你的浏览器打开，不会自动登录 |
+| 课表分享 | 不能用相机扫描，改用图片或链接导入 |
+| 笔友 | 可以查看，配对要在 iPhone 或 iPad 上进行 |
+
+### iPad {/* #ipad */}
+
+iPad 和 iPhone 是同一个 App，功能几乎相同。差别是 iPad 没有[翻面打开入馆证](./library.mdx#flip)，也没有灵动岛，不过多了特大尺寸的小组件。
+
+### Android {/* #android */}
+
+Android 版和 iPhone 版分开开发，目前还没有教学评价和笔友。
+
+Android 允许 App 在后台定时运行，所以[作业到期提醒](./notifications.mdx#assignments)和[实时更新](./live-activities.mdx)由手机自己计时，不开 TigerSync 也能用。iPhone 上的同样功能要靠服务器推送，所以需要 TigerSync。
+
+### F-Droid {/* #fdroid */}
+
+F-Droid 的规范不允许使用 Google 的服务，而 Android 的推送和手表同步都建立在上面。所以 F-Droid 版没有公告通知和 Wear OS，也不会把课表和作业上传到服务器。
+
+:::tip[该选 Google Play 还是 F-Droid]
+
+想要公告通知、手表或多台设备同步，选 Google Play 版。手机没有 Google 服务，或不想用到它们，选 F-Droid 版。两个版本的差别也写在[安装与登录](./getting-started.mdx#fdroid)。
+
+:::
+
+## 手表 {/* #watch */}
+
+| 功能 | Apple Watch | Wear OS |
+|---|---|---|
+| 现在和下一节课 | 有 | 有 |
+| 今天的课 | 有 | 有 |
+| 虚拟入馆证 | 有 | 有 |
+| 表盘上的“下一堂课” | 有 | 有 |
+| 智能叠放或功能块 | 有 | 有 |
+| 在手表上请求同步 | 有 | 打开手机上的 TigerDuck |
+| 作业、成绩、公告 | 没有 | 没有 |
+
+手表要搭配手机使用，做法写在[手表](./watch.mdx)。

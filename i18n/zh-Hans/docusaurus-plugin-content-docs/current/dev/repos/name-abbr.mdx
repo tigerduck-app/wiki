@@ -1,0 +1,53 @@
+---
+title: name-abbr
+description: 台科大课程名称与教室名称的缩写对照表。
+source: 7aaaccb74a90
+---
+
+课表格子很小，英文课名常常放不下。这个 repo 提供两份 JSON 对照表，两个 App 用它缩短名称。数据来自学校的课程查询系统，包含台大、台师大的三校课程。
+
+教室表另外收录拼音与英译字段，不少项目目前还是空的，欢迎补齐；发现不好读的课名缩写也可以直接改。
+
+| 项目 | 内容 |
+|---|---|
+| 语言 | JSON 数据，Python 更新脚本 |
+| 许可证 | MIT |
+| 版本 | 没有版本号 |
+| 使用处 | 以 submodule 打包进两个 App |
+| Repo | [tigerduck-app/name-abbr](https://github.com/tigerduck-app/name-abbr) |
+
+## 在你的项目使用 {/* #use */}
+
+它是纯数据，没有函数库接口。用 submodule 引入后自行读取 JSON：
+
+```bash
+git submodule add https://github.com/tigerduck-app/name-abbr
+```
+
+`class-name-abbr.json` 以英文课程全名为 key：
+
+```json
+{ ".NET Programming": ".NET Prog" }
+```
+
+`classroom-name-abbr.json` 以教室代号为 key：
+
+```json
+{
+  "115研讨室": {
+    "shortened_name": "115研讨室",
+    "pinyin": "115 Yan Tao Shi",
+    "translated": "115 Seminar Room"
+  }
+}
+```
+
+查不到的名称请保留原文。
+
+## 改之前要知道 {/* #before */}
+
+每学期用 `python3 update_abbr.py --semester <学期代码>` 补新名称。脚本只添加缺少的项目，手动修过的缩写不会被覆盖。
+
+## 文档 {/* #docs */}
+
+[README](https://github.com/tigerduck-app/name-abbr/blob/main/README.md)。

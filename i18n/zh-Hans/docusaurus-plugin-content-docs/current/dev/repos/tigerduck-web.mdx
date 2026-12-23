@@ -1,0 +1,28 @@
+---
+title: tigerduck-web
+description: TigerDuck 官网 tigerduck.app。
+source: 6b7748123d0d
+---
+
+官方网站：功能介绍、下载页、TigerSync 说明、隐私权政策与删除账号说明。首页有一支用示范数据运作的手机模拟器。它是纯静态的单页应用，没有服务器端程序。
+
+用户多半从这里下载 App；数据处理方式的对外说明，也就是隐私权政策，也放在这个网站。首页的贡献者名单由定时任务定期从组织的 repo 刷新。
+
+| 项目 | 内容 |
+|---|---|
+| 语言 | TypeScript、React、Vite |
+| 许可证 | AGPL-3.0 |
+| 版本 | 不发布版本，`main` 即正式版 |
+| 部署 | Cloudflare Workers 静态资源，[tigerduck.app](https://tigerduck.app) |
+| Repo | [tigerduck-app/tigerduck-web](https://github.com/tigerduck-app/tigerduck-web) |
+
+## 改之前要知道 {/* #before */}
+
+- 界面文字与隐私权政策在 `src/lib/messages.ts`，目前是中文和英文。政策内容必须和程序实际行为相符。
+- 商店链接一律走 `/download/apple`、`/download/android` 这类转址，不要直接写商店网址。
+- 模拟器的示范数据和标签用 `npm run sync-demo` 从 App repo 复制。
+- 提交前跑 `npm run typecheck`、`npm test` 和 `npm run build`。
+
+## 文档 {/* #docs */}
+
+[README](https://github.com/tigerduck-app/tigerduck-web/blob/main/README.md)、[AGENTS.md](https://github.com/tigerduck-app/tigerduck-web/blob/main/AGENTS.md)。

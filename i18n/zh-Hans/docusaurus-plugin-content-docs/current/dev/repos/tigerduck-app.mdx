@@ -1,0 +1,29 @@
+---
+title: tigerduck-app
+description: iPhone、iPad、Mac 与 Apple Watch 的 TigerDuck App。
+source: c0da8fa6dba6
+---
+
+Apple 平台的 App 都在这个 repo：iPhone 与 iPad App、原生 Mac App（不是 Catalyst）、Apple Watch App，以及小组件和实时活动的 extension。用户是台科大学生，通过 App Store 或 TestFlight 安装。
+
+需要学校账号的功能（选课列表、成绩、图书馆、校园邮箱等）由 App 直接连学校系统；同步与推送则靠 [tigerduck-backend](./tigerduck-backend.mdx)。界面字符串与名称简称来自另外两个 repo，和 Android 版共用。Mac 版的页面布局另外放在 `Platform/Mac/`，部分功能只在 iPhone 与 iPad 上提供。
+
+| 项目 | 内容 |
+|---|---|
+| 语言 | Swift、SwiftUI |
+| 许可证 | AGPL-3.0 |
+| 版本 | 4.2.11；需要 iOS 18、macOS 14、watchOS 11 以上 |
+| 发布 | App Store、TestFlight |
+| Repo | [tigerduck-app/tigerduck-app](https://github.com/tigerduck-app/tigerduck-app) |
+
+## 改之前要知道 {/* #before */}
+
+- `app-translation/` 与 `name-abbr/` 是 submodule，没抓下来会构建失败。
+- 同一条规则只放一个地方（账号退出登录、课程保存、台北时间等），`tools/check_architecture.py` 会拦下第二份实现。
+- 添加或移动 Swift 文件后，要更新 Mac 目标的文件列表（`tools/check_macos_sources.py`）。
+- 注释用英文，只写原因；CI 会检查。
+- 后端不必在本地运行，App 默认连正式服务。
+
+## 文档 {/* #docs */}
+
+[README](https://github.com/tigerduck-app/tigerduck-app/blob/dev/README.md)、[AGENTS.md](https://github.com/tigerduck-app/tigerduck-app/blob/dev/AGENTS.md)（各子文件夹另有自己的一份）、[docs/decisions](https://github.com/tigerduck-app/tigerduck-app/tree/dev/docs/decisions)。
