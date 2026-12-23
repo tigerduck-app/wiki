@@ -24,6 +24,6 @@ Remove a line once its change is out and the page is right.
 | When this happens | Change |
 |---|---|
 | The backend turns on `feeds_require_session` | `bulletins.mdx`: Android needs a sign-in to read bulletins, and F-Droid has none. `platforms.mdx`, `tigersync.mdx`, `getting-started.mdx` and `notifications.mdx` mention F-Droid bulletins too. |
-| The first iPhone release after v4.2.11 is out | `tigersync.mdx#switch`, `tigersync.mdx#features` and `notifications.mdx#assignments` already say that due reminders need 「所有課程」: check them against it. |
+| The first iPhone release after v4.2.11 is out | `tigersync.mdx#switch`, `tigersync.mdx#features`, `notifications.mdx#assignments` and `live-activities.mdx#requirements` already say that due reminders need 「所有課程」 and 「作業」, and Live Activities need 「所有課程」: check them against it. |
 | Android releases pen pals or course evaluation | `pen-pals.mdx`, `course-evaluation.mdx`, `class-table.mdx#switch`, `class-table-sharing.mdx`, `platforms.mdx`. |
 | Wear OS shows the changed room in a course's details | `watch.mdx#today`: drop the notice. |
