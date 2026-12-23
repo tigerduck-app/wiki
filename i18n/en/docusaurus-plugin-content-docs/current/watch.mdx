@@ -1,0 +1,479 @@
+---
+title: Watch
+description: The pages TigerDuck has on Apple Watch and Wear OS, how to put it on your watch face, how data gets there from your phone, and what to do when it's empty.
+platforms: [ios, android]
+source: 88a180aafd63
+---
+
+When you're walking between two buildings with your hands full and can't easily take out your phone, raise your wrist to see which classroom your next class is in. TigerDuck on your watch can also show your virtual pass for the library, and you can put your next class right on the watch face.
+
+You don't sign in separately on the watch. Your class table is sent over from your phone automatically.
+
+<Platform is="mac">
+
+A watch has to be paired with a phone. A Mac can't send data to a watch.
+
+</Platform>
+
+<Platform is="fdroid">
+
+:::warning[The F-Droid version doesn't support watches]
+
+Sending data between a phone and a Wear OS watch requires Google Play services, which F-Droid's rules don't allow, so the F-Droid version has no watch features. To use TigerDuck on a watch, install the Google Play version instead.
+
+:::
+
+</Platform>
+
+## What you need {/* #requirements */}
+
+| | Apple Watch | Wear OS |
+|---|---|---|
+| Watch system | watchOS 11 or later | Wear OS 3 or later |
+| Phone system | iOS 18 or later | Android 10 or later |
+| TigerDuck on your phone | App Store version | Google Play version |
+
+TigerDuck on the watch is an extension of the phone app and can't be used on its own. First install TigerDuck on your phone and sign in to the school system.
+
+## Set it up for the first time {/* #setup */}
+
+<Platform is="ios">
+
+:::steps
+
+1. **Sign in to TigerDuck on your iPhone**
+
+   Open the **Class table** tab and make sure your class table is there.
+
+2. **Install TigerDuck on your watch**
+
+   If your Apple Watch is set to install apps automatically, TigerDuck appears by itself. If it doesn't, open the Watch app on your iPhone, find TigerDuck near the bottom, and tap **Install**.
+
+3. **Open TigerDuck on your watch**
+
+   The first time you open it, it asks your iPhone for the class table, so keep the two devices close together.
+
+4. **Check that your class table has synced**
+
+   When you see a class under **NOW** or **NEXT**, you're done.
+
+:::
+
+</Platform>
+
+<Platform is="android">
+
+:::steps
+
+1. **Sign in to TigerDuck on your phone**
+
+   Open the **Class table** tab and make sure your class table is there.
+
+2. **Install TigerDuck on your watch**
+
+   Search for TigerDuck in the Google Play Store on your watch and install it.
+
+3. **Open TigerDuck on your watch**
+
+   The first time you open it, it asks your phone for the class table, so keep the two devices connected.
+
+4. **Check that your class table has synced**
+
+   When you see a class under **NOW** or **NEXT**, you're done.
+
+:::
+
+</Platform>
+
+<Platform is="mac fdroid">
+
+The watch features need an iPhone, or an Android phone with the Google Play version.
+
+</Platform>
+
+## The four pages {/* #pages */}
+
+When you open TigerDuck on your watch, you first see **Now & Next**. Swipe left or right to reach the other pages. From left to right, they are:
+
+| Page | What it's for |
+|---|---|
+| Virtual pass | Shows your QR code for the library |
+| **Now & Next** | Your current class and your next one |
+| **Today** | All of today's classes |
+| **Settings** | Shows whether you're signed in and when the watch last synced |
+
+### Now & Next {/* #now */}
+
+This page has two cards. **NOW** is the class in progress, with its name, classroom, time, progress, and how long until it ends. **NEXT** is the class after that. When today's classes are over, it changes to the next day that has classes, marked **Tomorrow** or with the day of the week.
+
+Cancelled classes are skipped, and temporary changes of classroom and time are updated too, as long as the watch has synced with your phone.
+
+<Platform is="android">
+
+When the watch hasn't synced for more than 6 hours, the **Last synced** time appears at the very bottom to remind you that what's on the screen may not be up to date.
+
+</Platform>
+
+### Today {/* #today */}
+
+This page lists today's classes in order of time. Tap a class to see its classroom and instructor.
+
+<Platform is="ios">
+
+The details page also shows the class time and periods. Cancelled classes aren't listed.
+
+</Platform>
+
+<Platform is="android">
+
+Classes that are over are dimmed, the class in progress is highlighted, and cancelled classes aren't listed.
+
+:::warning[When a classroom changes temporarily, go by the one in the list]
+
+The details page you tap into shows the course's usual classroom. If the classroom has changed for that day, go by what **Today** and **Now & Next** show.
+
+:::
+
+</Platform>
+
+### Virtual pass {/* #library */}
+
+Swipe to the leftmost page to find the pass, and enter the library without taking out your phone. How to sign in to the library, make the QR code bigger, and whether it works without your phone nearby are all covered in [Library](./library.mdx#watch).
+
+## Put it on your watch face {/* #complication */}
+
+TigerDuck has a watch face complication called **Next class**. You see it when you raise your wrist, without opening the app.
+
+<Platform is="ios">
+
+:::steps
+
+1. **Touch and hold the watch face, then tap Edit**
+
+2. **Swipe to Complications**
+
+   The positions you can change on the watch face are outlined.
+
+3. **Tap a position**
+
+4. **Turn the Digital Crown to find "Next class" from TigerDuck**
+
+5. **Press the Digital Crown to save**
+
+   Press it again to go back to the watch face.
+
+:::
+
+The watch face and the position decide which kind you can use:
+
+| Shape | What it shows |
+|---|---|
+| Circular | Classroom, with your progress around the edge during class |
+| Rectangular | Course name, classroom and time, with progress and a countdown during class |
+| One line of text | Classroom and time |
+| Corner | Classroom, with progress or the time in an arc beside it |
+
+To see the most information at a glance, choose a watch face with a rectangular position.
+
+</Platform>
+
+<Platform is="android">
+
+:::steps
+
+1. **Touch and hold the watch face**
+
+2. **Start editing**
+
+   This is usually a pencil icon.
+
+3. **Swipe to the complication settings and tap a position**
+
+4. **Choose "Next class" from TigerDuck**
+
+:::
+
+Button names may differ a little between watch brands. The watch face decides which kind you can use:
+
+| Shape | What it shows |
+|---|---|
+| Short text | Classroom and time |
+| Long text | Course name, classroom and class time |
+| Progress ring | Classroom, with a ring around it showing how much of the class has passed |
+
+On Wear OS 4 or later, the progress ring moves forward smoothly by itself. On earlier versions it updates only about every 15 minutes, so it moves in jumps.
+
+</Platform>
+
+<Platform is="mac fdroid">
+
+Set this up on an Apple Watch, or on a Wear OS watch used with the Google Play version.
+
+</Platform>
+
+### See it without changing your watch face {/* #smart-stack */}
+
+<Platform is="ios">
+
+If you don't want to change your current watch face, you can add **Next class** to the Smart Stack. Turn the Digital Crown up on the watch face to open it.
+
+:::steps
+
+1. **Open the Smart Stack and scroll to the bottom**
+
+2. **Tap Edit**
+
+3. **Tap the button that adds a widget, then choose "Next class" from TigerDuck**
+
+4. **Tap Done**
+
+   To keep it at the top, tap the pin next to it while you're editing.
+
+:::
+
+In the 30 minutes before a class, TigerDuck tells the system that this widget is important right now, and the watch may move it to the front automatically.
+
+:::tip[Live Activities from your iPhone appear here too]
+
+When a class is about to start or an assignment is almost due, the countdown on your iPhone appears in the Smart Stack on your watch automatically. You have to enable this on your iPhone first. See [Live Activities and Live Updates](./live-activities.mdx) for how.
+
+:::
+
+</Platform>
+
+<Platform is="android">
+
+If you don't want to change your current watch face, you can add the **Next class** tile and see it by swiping left or right on the watch face.
+
+:::steps
+
+1. **On the watch face, swipe to any tile**
+
+2. **Touch and hold it, then tap the add button**
+
+3. **Choose "Next class" from TigerDuck**
+
+:::
+
+The tile shows when the current class ends or when the next one starts, along with the course name, classroom and instructor. The bottom line is the class after that. It changes by itself when a class starts and ends, and tapping it opens TigerDuck on your watch.
+
+</Platform>
+
+<Platform is="mac fdroid">
+
+This feature needs a watch.
+
+</Platform>
+
+## How data gets there from your phone {/* #sync */}
+
+The watch doesn't connect to the school's systems to get your class table. All the class data is sent by your phone. This is also why you don't enter your school system password on the watch.
+
+| Sent to the watch | Not sent to the watch |
+|---|---|
+| This semester's class table | Class tables from past semesters |
+| Cancelled classes, room changes and time changes | Assessment markers and notes |
+| Holidays, and the first and last day of the semester | Assignments, announcements and grades |
+| Language, accent color and interface style | Imported class tables and pen pals' class tables |
+| Your library account (if you're signed in) | Club activities |
+
+<Platform is="ios">
+
+Your phone sends new content at these times:
+
+- When you open TigerDuck on your iPhone
+- When your class table, the holidays or the course changes are updated
+- When you open TigerDuck on your watch and more than 10 minutes have passed since it last asked
+
+To update right away, swipe to **Settings** on your watch and tap **Sync now**. Your iPhone has to be nearby.
+
+</Platform>
+
+<Platform is="android">
+
+Your phone sends new content at these times:
+
+- When you open TigerDuck on your phone
+- When your class table, the holidays or the course changes are updated
+- When you open TigerDuck on your watch and the data on it is more than 10 minutes old
+
+The watch has no sync button. To update right away, open TigerDuck on your phone.
+
+</Platform>
+
+<Platform is="mac fdroid">
+
+The Mac and F-Droid versions don't send data to a watch.
+
+</Platform>
+
+### When your phone isn't with you {/* #offline */}
+
+Your class table is stored on the watch, so you can leave your phone in your dorm:
+
+| Feature | Without your phone |
+|---|---|
+| **Now & Next** and **Today** | Work, and show the class table from the last sync |
+| **Next class** on the watch face | Works, and moves on to the next class on time |
+| Cancelled classes or room changes that were just announced | Don't appear until your phone sends them |
+| Virtual pass | The watch needs its own network connection, see [Library](./library.mdx#watch) |
+
+:::info[Open TigerDuck on your phone once before you go out]
+
+If you plan to go out with only your watch, open TigerDuck on your phone first so that the watch gets the latest class table and changes.
+
+:::
+
+## Settings on the watch {/* #settings */}
+
+<Platform is="ios">
+
+The **Settings** page on the watch shows whether you're signed in, when it last synced, and the app version. **Sync now** is here too.
+
+The accent color, language and interface style on the watch follow your iPhone, so change them on your iPhone. If your accent color is a gradient, you can also decide whether the watch uses it:
+
+| Setting | Where | Default |
+|---|---|---|
+| **Gradient on Apple Watch** | **Settings** > **Appearance** > **Gradient usage** on your iPhone | Off |
+
+You see this option on your iPhone only when an Apple Watch is paired with it.
+
+</Platform>
+
+<Platform is="android">
+
+The **Settings** page on the watch shows whether you're signed in, when it last synced, and the app version. It also has two things you can adjust:
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Screen padding** | 12 dp | How far the content is from the edge of the screen, 0 to 24 |
+| **Library QR padding** | 0 dp | How much blank space is left around the QR code, 0 to 24 |
+
+Tap the plus and minus signs or turn the crown to adjust them. If text is cut off at the edge of a round watch, increase **Screen padding**.
+
+The accent color, language and interface style on the watch follow your phone, so change them on your phone. If your accent color is a gradient, you can also decide whether the watch uses it:
+
+| Setting | Where | Default |
+|---|---|---|
+| **Gradient on Wear OS** | **Settings** > **Appearance** > **Gradient usage** on your phone | Off |
+
+You see this option only after your phone has connected to a watch.
+
+</Platform>
+
+<Platform is="mac fdroid">
+
+The Mac and F-Droid versions have no watch settings.
+
+</Platform>
+
+## Nothing shows on the watch {/* #troubleshooting */}
+
+First check what the watch says, because each message means something different:
+
+<Platform is="ios">
+
+| Text on the watch | What it means |
+|---|---|
+| "Open TigerDuck on your phone to sync." | The watch has never received a class table |
+| "Not signed in. Open TigerDuck on your phone." | You haven't signed in on your iPhone yet, or you've signed out |
+| "No upcoming classes." | You really have no classes soon, for example during a holiday or after the semester ends. On the **Today** page, it can also mean the watch hasn't synced yet |
+
+:::steps
+
+1. **Bring your iPhone close to the watch**
+
+   Make sure Bluetooth is on for both.
+
+2. **Open TigerDuck on your iPhone**
+
+   Make sure you're signed in and that your courses appear in the **Class table** tab.
+
+3. **Tap "Sync now" on the watch**
+
+   On the watch, swipe to **Settings** on the far right. After you tap it, check whether **Last synced** has changed to **Just now**.
+
+4. **Close TigerDuck on the watch and open it again**
+
+5. **Reinstall TigerDuck on the watch**
+
+   If it's still empty, remove it in the Watch app on your iPhone and install it again. This doesn't affect the data on your iPhone.
+
+:::
+
+</Platform>
+
+<Platform is="android">
+
+| Text on the watch | What it means |
+|---|---|
+| "Open TigerDuck on your phone to sync." | The watch hasn't received a class table, or you haven't signed in on your phone yet |
+| "No courses synced." | You're signed in on your phone, but you have no courses this semester yet |
+| "No upcoming classes." | The watch has synced, and you have no classes for the next week, for example during a holiday or after the semester ends |
+| "No classes today" | You have no classes today. If **Now & Next** tells you to open TigerDuck on your phone, the watch hasn't synced yet |
+
+To find out which one it is, swipe to **Settings** on the far right and check whether it says **Signed in** or **Signed out**, and the **Last synced** time.
+
+:::steps
+
+1. **Check that your phone has the Google Play version**
+
+   The F-Droid version doesn't send data to a watch.
+
+2. **Check that the watch and phone are connected**
+
+   You can see the connection status in your watch brand's app, such as Galaxy Wearable or Pixel Watch.
+
+3. **Open TigerDuck on your phone**
+
+   Make sure you're signed in and that your courses appear in the **Class table** tab. Opening the app sends the data again.
+
+4. **Open TigerDuck on the watch again**
+
+   If it has never synced, tapping the message on the screen opens TigerDuck's Google Play page on your phone, where you can check whether it's installed.
+
+5. **Reinstall TigerDuck on the watch**
+
+   Try this step only if it's still empty. It doesn't affect the data on your phone.
+
+:::
+
+</Platform>
+
+<Platform is="mac fdroid">
+
+Check that your phone is an iPhone, or that it has the Google Play version of TigerDuck.
+
+</Platform>
+
+## Questions and answers {/* #faq */}
+
+:::qa[Can I see assignments on the watch?]
+
+Not currently. The watch only has your classes and the virtual pass.
+
+:::
+
+:::qa[Can I see my roommate's or pen pal's class table on the watch?]
+
+Not currently. The watch shows only your own class table. The [widgets](./widgets.mdx#class-table) on your phone can show someone else's.
+
+:::
+
+:::qa[When does the watch change after I edit a course's name or color on my phone?]
+
+It updates quickly while the phone and watch are connected. If it doesn't change, open TigerDuck on your phone once.
+
+:::
+
+:::qa[What happens to the data on the watch after I sign out on my phone?]
+
+Your class table is cleared once the watch connects to your phone. Your library account is separate: it's deleted from the watch only when you sign out of the library on your phone.
+
+:::
+
+:::qa[Can I use an Apple Watch with an Android phone?]
+
+No, an Apple Watch can only be paired with an iPhone. In the same way, a Wear OS watch needs an Android phone.
+
+:::

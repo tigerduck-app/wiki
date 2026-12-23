@@ -1,0 +1,470 @@
+---
+title: Install and sign in
+description: Which version to download, what the app asks the first time you open it, how to sign in, and what happens when sign-in fails, when you sign out and when you delete your account.
+source: ef336e5a5e5c
+---
+
+Install TigerDuck, sign in once with your school account, and your class table, assignments and grades appear on their own. This page starts with the download and goes on to what to do when sign-in fails, what signing out clears, and how to delete your account.
+
+## Choose a version {/* #download */}
+
+| Where to download | Devices | Minimum system version |
+|---|---|---|
+| [App Store](https://tigerduck.app/download/apple) | iPhone, iPad | iOS 18, iPadOS 18 |
+| [App Store](https://tigerduck.app/download/apple) | Mac | macOS 14 |
+| [App Store](https://tigerduck.app/download/apple) | Apple Watch | watchOS 11 |
+| [Google Play](https://tigerduck.app/download/android) | Android phones, Wear OS watches | Android 10, Wear OS 3 |
+| [F-Droid](https://tigerduck.app/download/fdroid) | Android phones | Android 10 |
+| [TestFlight](https://tigerduck.app/download/testflight) | Test version for iPhone and other Apple devices | See the notes on TestFlight |
+
+For most people, the App Store or Google Play is the right choice. [Features by platform](./platforms.mdx) lists what each platform has. The watch app comes with the phone app, and [Watch](./watch.mdx) explains how to set it up.
+
+TestFlight has the version that is still being tested. New features show up there first, and you are also more likely to run into problems. This guide describes the official release, so the screens in the test version may look different.
+
+### How the F-Droid version differs {/* #fdroid */}
+
+F-Droid's store policy doesn't allow apps to use services provided by Google, and push notifications and watch sync on Android are both built on those services. So the F-Droid version doesn't have:
+
+- The Wear OS watch app
+- Push notifications for new announcements
+- TigerSync's course sync, which keeps your class table and assignments the same on different devices
+- Other push notifications that the server sends on its own
+
+The class table, assignments, grades, library pass and School Mail are all still there. [Assignment due reminders](./notifications.mdx) and [Live Updates](./live-activities.mdx) are timed by the phone itself, so they aren't affected either. Choose this version if your phone doesn't have Google services, or if you'd rather not use them.
+
+:::info[Can I switch from one version to the other?]
+
+To your phone, the F-Droid version and the Google Play version are two different apps. You can install both at once, but they don't share data. When you switch, you have to sign in again in the new one, and the courses you added and the colors you changed don't come along.
+
+:::
+
+## The first time you open the app {/* #onboarding */}
+
+<Platform is="ios">
+
+The first time you open TigerDuck, you see these screens in order:
+
+:::steps
+
+1. **Welcome to TigerDuck**
+
+   A short introduction to the app, with links to the website and GitHub.
+
+2. **Privacy & terms**
+
+   Open **Privacy Policy** and **Delete Account** and read them, then check both boxes. You can't go on until you do.
+
+3. **TigerSync**
+
+   Decide whether to sync your class table and assignments. The screen lists what is uploaded, and [the section below](#tigersync) explains how to choose.
+
+4. **Apple Watch support**
+
+   Introduces the watch app. There is nothing to do here. iPad skips this page.
+
+5. **Sign in**
+
+   Enter your student ID and your school system password, then tap **Sign in to school system**. If you want to look around first, choose **Skip for now**.
+
+6. **Notification & reminder permissions**
+
+   After you tap **Allow**, the system asks you once more. If you choose **Skip for now**, you can still turn notifications on later in Settings.
+
+7. **You're all set!**
+
+   Tap **Start using TigerDuck** to go to Home.
+
+:::
+
+</Platform>
+
+<Platform is="android">
+
+The first time you open TigerDuck, you see these screens in order:
+
+:::steps
+
+1. **Welcome to TigerDuck**
+
+   A short introduction to the app, with links to the website and GitHub.
+
+2. **Privacy & terms**
+
+   Open **Privacy Policy** and **Delete Account** and read them, then check both boxes. You can't go on until you do. **Usage analytics (optional)** on the same page is unchecked by default. If you check it, the app shares anonymous records of the pages you view, which helps the developers improve the app.
+
+3. **TigerSync**
+
+   Decide whether to sync your class table and assignments. The screen lists what is uploaded, and [the section below](#tigersync) explains how to choose.
+
+4. **Wear OS support**
+
+   Introduces the watch app. There is nothing to do here.
+
+5. **Sign in**
+
+   Enter your student ID and your school system password, then tap **Sign in to school system**. If you want to look around first, choose **Skip for now**.
+
+6. **Notification & reminder permissions**
+
+   Each permission has its own **Allow** button, which turns green once you allow it.
+
+7. **You're all set!**
+
+   Tap **Start using TigerDuck** to go to Home.
+
+:::
+
+</Platform>
+
+<Platform is="fdroid">
+
+The first time you open TigerDuck, you see these screens in order:
+
+:::steps
+
+1. **Welcome to TigerDuck**
+
+   A short introduction to the app, with links to the website and GitHub.
+
+2. **Privacy & terms**
+
+   Open **Privacy Policy** and **Delete Account** and read them, then check both boxes. You can't go on until you do.
+
+3. **F-Droid build notice**
+
+   Lists the features this version doesn't have.
+
+4. **Sign in**
+
+   Enter your student ID and your school system password, then tap **Sign in to school system**. If you want to look around first, choose **Skip for now**.
+
+5. **Notification & reminder permissions**
+
+   Each permission has its own **Allow** button, which turns green once you allow it.
+
+6. **You're all set!**
+
+   Tap **Start using TigerDuck** to go to Home.
+
+:::
+
+</Platform>
+
+<Platform is="mac">
+
+The Mac app has no introduction pages. The first time you open it, you see the sign-in window:
+
+:::steps
+
+1. Enter your student ID and your school system password.
+2. Decide whether to turn on **Enable TigerSync**.
+3. Click **Sign in**. If you want to look around first, choose **Skip for now**.
+
+:::
+
+</Platform>
+
+You can get into the app without signing in, but your class table, assignments and Scores are all empty. When you're ready, sign in from **Settings** > **Account**.
+
+## Sign in {/* #sign-in */}
+
+TigerDuck uses the account you already have at school, so there is nothing to register. Your account is your student ID and your password is your school system password, the same pair you use for the course selection system.
+
+:::info[Where your password goes]
+
+Your school system password is stored encrypted on your device, and the app signs in to the school directly. **It is never sent to TigerDuck's server.** It is kept on the device so that the app can sign you in again automatically when your sign-in expires.
+
+When you sign in, the app sends your student ID, your Moodle access token and device information to TigerDuck's server, which uses them to create your TigerDuck account. The [privacy policy](https://tigerduck.app/privacy-policy) lists everything the server keeps.
+
+:::
+
+### Why there are several accounts {/* #accounts */}
+
+After you sign in to the school system, Library and School Mail still ask you to sign in again. The school keeps a separate password for each of these three systems, so knowing one doesn't get you into the other two.
+
+| Account | Where it is used | Password |
+|---|---|---|
+| School system | Class table, assignments, Scores, Moodle, Information System | Your school system password |
+| Library system | Virtual pass | The library's own password, your national ID number by default |
+| School Mail | Sending and receiving school mail | Your mail password. Many people set it to the same one as the school system, but the two are changed separately |
+
+<Platform is="ios android fdroid">
+
+All three accounts are in **Settings** > **Account**. You sign in to and out of each one separately, and they don't affect each other. If you only need your class table, the school system is enough. Sign in to the other two when you need them.
+
+The School Mail sign-in screen fills in your school system account and password for you, but **it doesn't submit them automatically**. You have to tap the sign-in button yourself. Your mail password isn't always the same as your school system password, and the school locks an account after repeated wrong passwords, which cuts off even the campus Wi-Fi. So TigerDuck doesn't guess for you.
+
+[Library](./library.mdx#sign-in) explains how to sign in to the library, and [School Mail](./mail.mdx) explains how to sign in to your mail.
+
+</Platform>
+
+<Platform is="mac">
+
+The Mac app has no Library or School Mail, so you only need to sign in to the school system. Your account is in **Settings** > **Account**.
+
+</Platform>
+
+### What is downloaded after you sign in {/* #first-download */}
+
+Once you're signed in, TigerDuck first builds the class table for the current semester and gets your assignments from Moodle. Then it fills in your courses from every past semester in the background. The school has no single place that holds a complete class table, so the app connects to the course selection system, the grades system, Moodle and the course search system, and pieces the data together. [Where your class table comes from](./class-table.mdx#sources) explains what each system provides.
+
+Past semesters have to be looked up one course at a time, so the more courses you have taken, the longer it takes. If a past semester is empty right after you sign in, check again in a little while and it will be there.
+
+## Should you turn on TigerSync {/* #tigersync */}
+
+<Platform is="ios mac android">
+
+The first time you sign in, **Enable TigerSync** is on by default. It stores your course and assignment data on TigerDuck's server, so when you sign in on another device you see the same class table, colors and assignment status. Your password is not part of it.
+
+</Platform>
+
+<Platform is="ios">
+
+Leave it on if you want to get due reminders for assignments, or see Live Activities on the Lock Screen. iOS doesn't let apps update on a schedule in the background, so TigerDuck's server has to send these notifications on time, and to do that it first needs to know which courses and assignments you have.
+
+</Platform>
+
+<Platform is="android">
+
+On Android, due reminders and Live Updates are timed by the phone itself, so they work as usual even with TigerSync off. What you lose is syncing between devices.
+
+</Platform>
+
+<Platform is="mac">
+
+If you use both an iPhone and a Mac, leave it on. Otherwise course names, colors and assignment status won't match on the two.
+
+</Platform>
+
+<Platform is="fdroid">
+
+The F-Droid version doesn't upload your class table or assignments. It doesn't ask you about TigerSync the first time you open it, and TigerSync shows as off in **Settings**.
+
+</Platform>
+
+<Platform is="ios mac android">
+
+Either choice is fine for now. You can change it at any time in **Settings** > **TigerSync**, or turn off only some of the items. [TigerSync](./tigersync.mdx) has the details.
+
+</Platform>
+
+## Permissions the app needs {/* #permissions */}
+
+<Platform is="ios">
+
+| Permission | When the app asks | What it is for |
+|---|---|---|
+| Notifications | The first time you open the app | Due reminders, Live Activities, announcement and mail notifications |
+| Camera | The first time you scan a class table | Scanning the QR code of a class table that a classmate shares |
+| Add to Photos | The first time you export a class table image | Saving the image to **Photos**. TigerDuck can't see the photos you already have |
+
+You can use TigerDuck without allowing any of these. You only miss the features that need them.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+For reminders to arrive on time, the notification permission alone isn't enough, so TigerDuck lists four items:
+
+| Permission | What it is for | If you don't allow it |
+|---|---|---|
+| Notification permission | Showing all notifications and Live Updates | You get no notifications at all |
+| Exact alarms | Sending reminders at the exact time | Reminders may be a few minutes to more than ten minutes late |
+| Background activity restriction | Keeping the system from stopping TigerDuck in the background | Reminders are delayed, and some phones stop the app completely |
+| Status bar chip | Showing the class countdown as a chip in the status bar | You can still see Live Updates when you pull down the notification shade |
+
+Not every phone has all four. An item that your Android version doesn't have shows "Not available on this system version", and you can ignore it. The app asks for the camera only the first time you scan the QR code of a class table that a classmate shares.
+
+</Platform>
+
+<Platform is="ios android fdroid">
+
+:::tip[If you skipped this at first]
+
+Go to **Settings** > **Notifications** > **Notification permission settings** to see the current status of each permission. The app can't ask a second time for a permission you have already denied, so tapping it takes you to the system settings, where you can turn it on.
+
+:::
+
+</Platform>
+
+<Platform is="mac">
+
+The Mac app doesn't send notifications, so it doesn't ask for permission to.
+
+</Platform>
+
+## If you can't sign in {/* #sign-in-problems */}
+
+Start with what the screen says. Different messages point to problems in different places.
+
+| What happens | Cause | What to do |
+|---|---|---|
+| You see "Sign-in failed. Please verify your account and password." | The school doesn't accept this account and password | Enter them again, and watch for uppercase and lowercase letters. If that doesn't work, try the password on the school system's website |
+| You see "Sign-in failed:" followed by an explanation | The explanation is the reason the school's system gave | Do what the explanation says |
+| You see that the app can't connect, or a network error | Your phone has no internet connection, or the school's system can't be reached | Try another network, or check the status of the school's systems |
+| Your account and password are right, but you still can't sign in | The school's sign-in page is under maintenance, or it asks for a check that you are human | Try again later |
+
+:::warning[Don't keep retrying]
+
+The school's systems count wrong passwords, and too many of them lock your account. Once your account is locked, you can't get into any system that uses it, **including the campus Wi-Fi**. After two or three wrong tries in a row, stop and check your password on the school's website.
+
+:::
+
+### Is the school's system down? {/* #server-status */}
+
+The sign-in screen has **Check server status**. Tap it to open a web page that shows whether Moodle, the course selection system and other services can be reached right now. To see it again after you sign in, look for the same option in **Settings** > **About**. When the school's system is down, all TigerDuck can do is wait for it to come back.
+
+### If the school checks that you are human {/* #captcha */}
+
+One of the school's sign-in servers runs reCAPTCHA in the background, and only a real person using a browser can pass it. When the school sends your sign-in there, TigerDuck can't get in, and it doesn't send your password either. Sign in to the school system in a browser first to make sure the account itself is fine, then come back to the app a little later and try again.
+
+### The "Auto sign-in failed" banner {/* #auto-sign-in */}
+
+Your sign-in at the school expires every so often. When it does, TigerDuck signs in again with the password stored on your device, and you don't notice a thing. Only one case needs you: you changed your password at the school, and the device still has the old one.
+
+When that happens, "Auto sign-in failed" appears at the top of the page, along with the reason the school gave.
+
+:::steps
+
+1. **Tap Sign in again**
+
+   Your student ID is already filled in.
+
+2. **Enter your new password**
+
+   Once you're signed in, the banner disappears and your data starts updating again.
+
+:::
+
+Until you sign in, the class table and assignments you have already downloaded are still there, but they don't update.
+
+:::info[Why doesn't it try a few more times?]
+
+Every sign-in with a wrong password brings your account one step closer to being locked. So after the school refuses, TigerDuck waits longer and longer before it tries again: 10 seconds, 1 minute, 5 minutes, then once every 6 hours. When you enter a password yourself, this limit doesn't apply and the app sends it right away.
+
+If the only problem is that you have no internet connection, the banner doesn't appear, and the app recovers on its own once you're back online.
+
+:::
+
+## Sign out {/* #sign-out */}
+
+Go to **Settings** > **Account** and choose **Sign out** on your school system account.
+
+If the device has anything you can't get back after signing out, TigerDuck asks you first and tells you what you would lose, such as changes that weren't synced with TigerSync, or class tables you imported with a share code. If there is nothing like that, it signs you out right away without asking.
+
+| Deleted from the device | Kept |
+|---|---|
+| Your school system password | Your library sign-in |
+| The class table of every semester, course colors and custom course names | Your School Mail sign-in |
+| Assignments, Scores and Moodle files | Accent color, language and other appearance settings |
+| Class tables imported with a share code | The layout of Home and the bottom bar |
+
+TigerDuck's server stops sending push notifications to this device. Once you sign out on your last device too, the server deletes your Moodle access token. Course data that is already synced stays, so you can get it back the next time you sign in.
+
+<Platform is="ios mac">
+
+:::warning[After you sign in again, remember to turn TigerSync back on]
+
+Signing out also turns off TigerSync. When you later sign in from Settings, it stays off, and due reminders and Live Activities stop along with it. After you sign in, go to **Settings** > **TigerSync** and turn it on once.
+
+:::
+
+</Platform>
+
+## Delete your account {/* #delete-account */}
+
+Removing the app only clears the data on that device. The account created on TigerDuck's server when you signed in, and the data you synced, **don't disappear when you sign out or remove the app**. The app currently has no button that deletes your account either, so you need to email the development team:
+
+:::steps
+
+1. **Sign out on every device**
+
+   Signing out makes the server stop sending push notifications and delete your Moodle access token.
+
+2. **Remove the app**
+
+   This clears the rest of the data on the device.
+
+3. **Email a deletion request**
+
+   The address is on the [Delete account](https://tigerduck.app/delete-account) page. Include your student ID in the email, and say that you want all your data deleted.
+
+:::
+
+**Settings** > **About** > **Others** > **Delete account** opens the same web page.
+
+:::info[This has nothing to do with your school account]
+
+Only your TigerDuck account is deleted. Your school account is managed by the school's Computer Center and isn't affected. If you want to use TigerDuck again later, sign in again.
+
+:::
+
+## Report a problem {/* #report */}
+
+If the app crashes, if some data is wrong, or if there is a feature you want, tell us:
+
+| Where | Good for |
+|---|---|
+| [Discord](https://tigerduck.app/discord) | Talking to the developers directly, or seeing whether others have the same problem |
+| [Feedback form](https://tigerduck.app/support-form) | Sending a report without signing up for anything |
+| **Feedback / Report issue** in **Settings** > **About** | Following the progress, if you have a GitHub account |
+
+Your report is much faster to handle if you include your phone model, system version and TigerDuck version. The version is in **Settings** > **About**. Copy the number in parentheses too, because that is what tells one update from another.
+
+:::danger[Don't post your password]
+
+The development team doesn't need your password and will never ask you for it. Before you take a screenshot, cover personal data such as your student ID and grades. Everyone can see what you post on GitHub and Discord.
+
+:::
+
+## What to read next {/* #next */}
+
+- To learn how to read and edit your class table, see [Class table](./class-table.mdx).
+- To put the features you use most on Home, see [Home](./home.mdx).
+- To change the colors or the tabs at the bottom, see [Appearance and customization](./customization.mdx).
+- To get a reminder before an assignment is due, see [Notifications](./notifications.mdx).
+- For more tips, see [Things you may not know](./tips.mdx).
+
+## Questions and answers {/* #faq */}
+
+:::qa[Is TigerDuck the school's official app?]
+
+No. TigerDuck is developed by NTUST students and isn't affiliated with the school. So if your school account is locked or you forget your password, contact the school's Computer Center. TigerDuck's development team has no access to fix it.
+
+:::
+
+:::qa[What if I forget my school system password?]
+
+Reset it on the school's website. TigerDuck can't reset your password and can't see it. After you change it, come back to the app and sign in with the new one.
+
+:::
+
+:::qa[How do I move my data to a new phone?]
+
+If your old phone has TigerSync on, keep **Enable TigerSync** on when you sign in on the new one. Your course colors, the course names you changed and your assignment status then appear. Before you switch, open TigerDuck on the old phone once so that it uploads your last changes.
+
+<Platform is="fdroid">
+
+The F-Droid version has no sync. Your class table is downloaded from the school again, but you have to redo the courses you added and the colors you changed.
+
+</Platform>
+
+:::
+
+:::qa[Can I sign in with two student IDs on one device?]
+
+No, you can only be signed in with one student ID at a time. When you sign in with another, the first one is signed out. To see a classmate's class table, [share class tables](./class-table-sharing.mdx) instead.
+
+:::
+
+:::qa[What is "Use custom API endpoint" on the sign-in screen?]
+
+It is for development and testing, and makes the app connect to a different TigerDuck server. You can ignore it in normal use. Don't enter an address that someone gives you, because your student ID and Moodle access token are sent there when you sign in.
+
+:::
+
+:::qa[Can I use the app without signing in?]
+
+You can open the app and look around, but your class table, assignments and Scores have content only after you sign in.
+
+:::

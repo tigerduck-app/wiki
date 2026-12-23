@@ -1,0 +1,569 @@
+---
+title: Live Activities and Live Updates
+description: The countdown that appears by itself for classes and for assignments that are almost due. Where it shows up, what has to be turned on, and what to check when it doesn't appear.
+platforms: [ios, android, fdroid]
+source: 22c3bca5099c
+---
+
+When a class is about to start, a countdown appears on your phone by itself, with the classroom and how many minutes are left. Once the class starts, it changes to a countdown to the end of the class. It also appears when an assignment is almost due, to tell you how long you have left to submit it. You don't have to open TigerDuck for any of this.
+
+This feature is called **Live Activities** on iPhone and iPad, and **Live Updates** on Android. They look alike but work in completely different ways, so what you need to turn on is different too.
+
+<Platform is="mac">
+
+TigerDuck for Mac doesn't have this feature. If you also use an iPhone, macOS 26 or later can show the iPhone's Live Activities in the menu bar. [See below](#where) for how.
+
+</Platform>
+
+## When it appears {/* #when */}
+
+There are three scenarios, and you can turn each one off separately.
+
+| Scenario | When it appears | Counts down to |
+|---|---|---|
+| **Class starting soon** | Some time before class, which you can adjust | The start of class |
+| **In class** | As soon as class starts | The end of class |
+| **Assignment** (**Assignments** on Android) | Some time before the deadline, which you can adjust | The deadline |
+
+<Platform is="ios">
+
+By default, it appears 1 hour before class and 8 hours before an assignment is due.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+By default, it appears 15 minutes before class and 8 hours before an assignment is due.
+
+</Platform>
+
+### What it shows {/* #content */}
+
+| | In class and before class | Assignment |
+|---|---|---|
+| Title | Course name | Assignment name |
+| Other information | Classroom, time, teacher | Course name |
+
+<Platform is="ios">
+
+During class and for assignments, there is also a progress bar, so you can see at a glance how much time has passed.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+During class, there is also a progress bar, so you can see at a glance how much of the class has passed.
+
+</Platform>
+
+When a class moves to another classroom or time at short notice, the countdown shows the new classroom and time. If it's a room you've never been to, check here and you won't go to the wrong place.
+
+<Platform is="ios">
+
+A classroom or time that has changed is shown in a different color. If the class has an assessment that day, there is a dashed line under the course name.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+If the class has an assessment that day, the course name is underlined.
+
+</Platform>
+
+### When several things happen at once {/* #priority */}
+
+<Platform is="mac">
+
+Your Mac shows the Live Activities from your iPhone, so the iPhone decides the order.
+
+</Platform>
+
+<Platform is="ios">
+
+iPhone and iPad can show several Live Activities at the same time. For example, while you are in class, **Class starting soon** for your next class may appear as well, and each one counts down to its own time.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+Android shows only one at a time, in this order:
+
+1. An assignment that is almost due
+2. The class you are in
+3. Your next class today
+
+Assignments come first, so if an assignment is almost due while you are in class, the countdown changes from the end of class to the deadline. If you don't want this, turn off **Assignments** under **Display scenarios**, and it will always show classes.
+
+</Platform>
+
+### When it disappears {/* #end */}
+
+It disappears by itself when the time is up. In these cases it disappears early, or never appears:
+
+- Today is a holiday, or the semester hasn't started (except on a day you marked in [Calendar](./calendar.mdx) as having class as usual)
+- The class is cancelled
+- You have submitted the assignment, ignored it, or marked it as complete
+
+<Platform is="ios">
+
+:::info[You submitted the assignment, but the countdown is still there?]
+
+When you submit an assignment on the Moodle website, your iPhone doesn't know right away. Open TigerDuck and let it update your assignments once, and the Live Activity disappears.
+
+:::
+
+</Platform>
+
+<Platform is="android fdroid">
+
+:::info[You submitted the assignment, but the countdown is still there?]
+
+When you submit an assignment on the Moodle website, your phone doesn't know right away. Open TigerDuck and let it update your assignments once, and the Live Update disappears or changes to the next thing.
+
+:::
+
+</Platform>
+
+## Where it appears {/* #where */}
+
+<Platform is="ios">
+
+| Device | Where it appears |
+|---|---|
+| iPhone with Dynamic Island | Dynamic Island and Lock Screen |
+| Other iPhone models | Lock Screen |
+| iPad | Lock Screen |
+
+The Dynamic Island has three looks:
+
+| Look | What it shows |
+|---|---|
+| Normal | The classroom on the left and the countdown on the right. If there is no classroom, the left side shows an icon |
+| Expanded, when you touch and hold it | As much as the Lock Screen: course name, progress bar, classroom, time, and teacher |
+| Shared with another app | Only a small icon |
+
+Tap an assignment countdown to go straight to that assignment. Tap a class countdown to open TigerDuck.
+
+:::tip[You can see it on Apple Watch and Mac too]
+
+This is a feature of Apple's systems, so there is nothing to set up in TigerDuck:
+
+- **Apple Watch**: Live Activities from your iPhone appear automatically in the Smart Stack on your watch.
+- **Mac**: On macOS 26 or later, once you have set up **iPhone Mirroring**, your iPhone's Live Activities appear in the menu bar. For the steps, see [Apple's instructions](https://support.apple.com/en-us/120684).
+
+:::
+
+</Platform>
+
+<Platform is="mac">
+
+TigerDuck for Mac doesn't create Live Activities itself. The ones in the menu bar come from your iPhone. You need to:
+
+:::steps
+
+1. **Update your Mac to macOS 26 or later**
+
+2. **Set up iPhone Mirroring**
+
+   After that, whenever your iPhone is on, its Live Activities appear in the Mac's menu bar. For the detailed steps, see [Apple's instructions](https://support.apple.com/en-us/120684).
+
+3. **Turn on TigerDuck's Live Activities on your iPhone**
+
+   The next section lists what to turn on. Switch this page to iPhone to read it.
+
+:::
+
+</Platform>
+
+<Platform is="android fdroid">
+
+Every Android phone shows the Live Update in the notification shade, with the countdown, classroom, and teacher, plus a progress bar during class. Tap a class countdown to open the class table, or an assignment countdown to open that assignment.
+
+Some phones with Android 16 or later also show a chip in the status bar at the very top of the screen, so you can see the countdown without pulling down the notification shade.
+
+</Platform>
+
+### Which phones have the chip {/* #phones */}
+
+<Platform is="ios mac">
+
+The chip is an Android feature. The iPhone's counterpart is the Dynamic Island, which most models since iPhone 14 Pro have.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+The chip didn't exist before Android 16, and each brand has changed it in its own way, so the result differs even between phones that all run Android 16:
+
+| Phone | Version needed | What the chip looks like |
+|---|---|---|
+| Google Pixel | Android 16 | A chip in the status bar, with a countdown that updates every second |
+| Samsung | One UI 8.5 or later | A chip in the status bar that appears only after you leave TigerDuck |
+| Xiaomi, Redmi, POCO | HyperOS 3 or later | A chip next to the camera, with the countdown in minutes |
+| OPPO, OnePlus, realme | ColorOS 16 or an equivalent version | Turn on [the switch in the system](#oppo) first. The countdown is in minutes |
+| vivo | OriginOS 6 | A chip next to the camera, with the countdown in minutes |
+| HONOR | MagicOS 10 | A chip next to the camera that shrinks to a small icon from time to time and then expands again |
+| Phones with Android 15 or earlier | | No chip, only the notification |
+
+TigerDuck has actually been tested on Pixel (emulator), Samsung Galaxy A26, POCO C85, OPPO Reno11, vivo V60 Lite, and HONOR X6d. Brands that aren't in the table usually have the chip too, as long as their system follows the Android 16 standard.
+
+What happens when you tap the chip also depends on the phone. POCO, OPPO, and HONOR first expand it into a card, while vivo opens TigerDuck directly.
+
+:::info[My Samsung has Android 16 too. Why is there no chip?]
+
+Samsung didn't open the chip to other apps until One UI 8.5. A phone that stays on One UI 8.0 has no setting that turns it on, so you can only see the countdown in the notification shade. If **Status bar chip** in **Notification permission settings** says "Not available on this system version", this phone doesn't have the feature.
+
+:::
+
+</Platform>
+
+## What you need to turn on {/* #requirements */}
+
+<Platform is="ios">
+
+Live Activities need all of these. If one is missing, they don't appear:
+
+| Requirement | Where | Default |
+|---|---|---|
+| **Sync course information** | **Settings** > **TigerSync** | On |
+| **All courses** | **Settings** > **TigerSync** > **Synced content** | On |
+| **Assignments** (only needed for assignment countdowns) | **Settings** > **TigerSync** > **Synced content** | On |
+| **Enable Live Activity** | **Settings** > **Notifications** > **Live Activity** | On |
+| The system permission for Live Activities | Check it in **Settings** > **Notifications** > **Notification permission settings** | On |
+
+:::steps
+
+1. **Check that TigerSync is on**
+
+   Go to **Settings** > **TigerSync** and turn on **Sync course information**. While this switch is off, **Live Activity** under **Notifications** is grayed out and says "Turn on TigerSync first".
+
+2. **Turn on Enable Live Activity**
+
+   Go to **Settings** > **Notifications** > **Live Activity**.
+
+3. **Check the system permission**
+
+   Go to **Settings** > **Notifications** > **Notification permission settings** and look at the **Live Activity** row. If it isn't allowed, tap it to go to the system settings.
+
+:::
+
+:::tip[You can use Live Activities without getting notifications]
+
+On iPhone, the permission for notifications and the permission for Live Activities are separate. Even if you turn off TigerDuck's notifications, Live Activities still appear as usual.
+
+:::
+
+</Platform>
+
+<Platform is="mac">
+
+Set this up on your iPhone or Android phone.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+Once you sign in to the school system, Live Updates are on by default, and they don't need TigerSync. But a Live Update is itself a notification, so you have to allow TigerDuck to send notifications first.
+
+Go to **Settings** > **Notifications** > **Notification permission settings** to see all the related permissions in one place:
+
+| Permission | If it isn't allowed |
+|---|---|
+| **Notification permission** | Nothing appears at all |
+| **Status bar chip** | You only get the countdown in the notification shade, with no chip |
+| **Exact alarms** | The countdown may appear or change late, by a few minutes to more than ten minutes |
+| **Background activity restriction** | If background activity is restricted, there may be delays |
+
+Tap any row to open the matching system setting. Older versions of Android don't have some of these, and the row says "Not available on this system version". You can ignore it.
+
+</Platform>
+
+### The switch on OPPO, OnePlus, and realme {/* #oppo */}
+
+<Platform is="ios mac">
+
+Only Android phones need this step.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+ColorOS has a chip switch for each app, and it is **off** when the phone leaves the factory. Until you turn it on, you only see an ordinary notification.
+
+:::steps
+
+1. **Open Settings > Notifications > Notification permission settings**
+
+2. **Tap Status bar chip**
+
+   This takes you to TigerDuck's notification page in the system settings, where the row you need to turn on flashes.
+
+3. **Turn on the switch for Live Updates**
+
+   When you return to TigerDuck, **Status bar chip** changes to **Allowed**.
+
+:::
+
+</Platform>
+
+## How it works {/* #how */}
+
+### Why iPhone needs a server {/* #server */}
+
+<Platform is="ios">
+
+iOS doesn't let apps update data on a schedule in the background. While TigerDuck isn't open, it can't show the countdown to the end of class at 9:10 by itself, and it can't put the countdown away when class ends. A server has to do this through Apple's push notification service, so the server must know when your classes are and when your assignments are due.
+
+The whole process goes like this:
+
+:::steps
+
+1. **The app gives the server what comes next**
+
+   When you open TigerDuck and the data has changed, the app uploads the Live Activities to show in the next 48 hours, including course names, classrooms, teachers, times, and assignment names. The new content replaces all of the old content.
+
+2. **The server checks once more before the time comes**
+
+   Nothing is sent for holidays, cancelled classes, or assignments you have already submitted. If the classroom or time has changed, the new one is used.
+
+3. **The iPhone receives the push notification, and the Live Activity appears**
+
+   The countdown starts on the Lock Screen and in the Dynamic Island.
+
+4. **When the countdown ends, the server tells the iPhone to put it away**
+
+:::
+
+This is also why **Sync course information** and **All courses** have to be on. When you turn off **Sync course information**, the app asks the server to cancel every Live Activity that hasn't been sent yet, and any that are showing are put away too. Your **Enable Live Activity** setting isn't changed, so everything goes back to how it was when you turn TigerSync on again.
+
+:::warning[If you don't open TigerDuck for more than two days]
+
+The server never has more than 48 hours of content. If you don't open the app for too long, later Live Activities may not appear. Open it once to catch up.
+
+:::
+
+The [privacy policy](https://tigerduck.app/privacy-policy) says what data the server keeps.
+
+</Platform>
+
+<Platform is="mac">
+
+TigerDuck's server sends the iPhone's Live Activities through Apple's push notification service. The Mac only displays what comes from the iPhone.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+Only iPhone and iPad need a server, because iOS doesn't let apps update data on a schedule in the background.
+
+Android lets apps set system alarms, so Live Updates **run entirely on your phone**. TigerDuck sets itself an alarm for the next time a class starts, a class ends, or an assignment is due, and updates the countdown when the time comes. It appears on time even without an internet connection, and the alarms are set again after you restart the phone.
+
+</Platform>
+
+<Platform is="fdroid">
+
+The F-Droid version can't use Google's push notification service, but Live Updates never needed it, so they behave the same as in the Play version. The only difference is that the settings don't sync to your other devices through TigerSync.
+
+</Platform>
+
+## Settings {/* #settings */}
+
+<Platform is="ios">
+
+Everything is in **Settings** > **Notifications** > **Live Activity**.
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Enable Live Activity** | On | The main switch |
+| **In class** | On | Counts down to the end of class during class |
+| **Class starting soon** | On | Counts down before class |
+| **Assignment** | On | Counts down before the deadline |
+| **Assignment warning** | 8 hours | How long before the deadline it appears, from 1 to 8 hours |
+| The time for **Class starting soon** | 1 hour | How long before class it appears, from 5 minutes to 4 hours |
+| **Reset to defaults** | | Changes the scenarios and times back to the defaults above |
+
+**Settings** > **Appearance** > **Gradient usage** also has **Gradient in Live Activities**, which is off by default. It only has an effect when your accent color is a gradient.
+
+You can also turn Live Activities on or off quickly from the menu at the top right of Home.
+
+</Platform>
+
+<Platform is="mac">
+
+The Mac doesn't have these settings.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+Everything is in **Settings** > **Notifications** > **Notification switches and settings** > **Live Updates**.
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Enable Live Updates** | On | The main switch |
+| **In class** | On | Counts down to the end of class during class |
+| **Class starting soon** | On | Counts down before class |
+| **Assignments** | On | Counts down before the deadline |
+| **Assignment warning** | 8 hours | How long before the deadline it appears, from 1 to 8 hours |
+| The time for **Class starting soon** | 15 minutes | How long before class it appears, from 5 minutes to 4 hours |
+| **Reset to defaults** | | Changes everything back to the defaults |
+
+For each scenario, you can choose whether it makes a sound when it appears. The switches are in the **Sound** section:
+
+| Sound | Default |
+|---|---|
+| **Play sound for In class** | Off |
+| **Play sound for Class starting soon** | On |
+| **Play sound for Assignment warning** | On |
+
+The sound plays once, at the moment the scenario starts, and the countdown after that stays silent. There is also no sound when the countdown changes from your class to an assignment, so you don't have to worry about it going off in the middle of class.
+
+You can also turn Live Updates on or off quickly from the menu at the top right of Home.
+
+:::tip[To see the classroom on the lock screen]
+
+**Show detailed content on lock screen** is off by default, so the lock screen only says that there is a notification, without the course name or classroom. Turn it on, and you don't have to unlock your phone on the way to class. If you still can't see them after that, go to the system's notification settings and allow TigerDuck to show content on the lock screen.
+
+:::
+
+</Platform>
+
+### Settings on several devices {/* #sync */}
+
+<Platform is="ios android">
+
+**Display scenarios** and **Timing** sync to your other devices through [TigerSync](./tigersync.mdx), while the main switch is set separately on each device. This way your iPhone can show the countdown and your iPad not, and both still have the same time settings.
+
+</Platform>
+
+<Platform is="mac">
+
+The Mac has no Live Activities, so there are no settings to sync.
+
+</Platform>
+
+<Platform is="fdroid">
+
+The F-Droid version doesn't have TigerSync, so all settings stay on this phone.
+
+</Platform>
+
+## If it doesn't appear {/* #troubleshooting */}
+
+First check whether it should appear at all: today may be a holiday, the class may be cancelled, you may have already submitted the assignment, or it may be earlier than the time set under **Timing**. If it's none of these, check the following in order.
+
+<Platform is="ios">
+
+:::steps
+
+1. **Check Sync course information and All courses**
+
+   Both **Sync course information** in **Settings** > **TigerSync** and **All courses** in **Synced content** have to be on. Signing out of the school system also turns off **Sync course information**, and it **doesn't turn on by itself when you sign in again**. You have to turn it on yourself.
+
+2. **Check the main switch and the scenarios**
+
+   In **Settings** > **Notifications** > **Live Activity**, both **Enable Live Activity** and the scenarios you want to see have to be on.
+
+3. **Check the system permission**
+
+   In **Settings** > **Notifications** > **Notification permission settings**, **Live Activity** has to be **Allowed**.
+
+4. **Open TigerDuck once and wait until it finishes updating**
+
+   The app uploads the content for the next 48 hours again. If you changed phones, signed in again, or haven't opened TigerDuck for several days, this is usually the problem.
+
+5. **Make sure your iPhone has an internet connection**
+
+   Live Activities arrive as push notifications, so you don't get them if there is no connection at that time.
+
+:::
+
+| What you see | Possible cause |
+|---|---|
+| Classes appear, but assignments don't | **Assignment** under **Display scenarios** or **Assignments** in TigerSync's **Synced content** is off, or the server has confirmed that you already submitted the assignment |
+| It appears only when you open the app | The server didn't receive the data. Start with steps 4 and 5 |
+| It's on the Lock Screen but not in the Dynamic Island | This iPhone doesn't have a Dynamic Island |
+| The countdown ended but didn't disappear | The push notification that ends it wasn't delivered. Open TigerDuck to clear it |
+
+</Platform>
+
+<Platform is="mac">
+
+If nothing shows in the menu bar, first check the Lock Screen of your iPhone. If it's on the iPhone but not on the Mac, the problem is the connection between the two. See [Apple's instructions](https://support.apple.com/en-us/120684). If it isn't on the iPhone either, switch this page to iPhone and follow the steps there.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+:::steps
+
+1. **Check Notification permission**
+
+   It's in **Settings** > **Notifications** > **Notification permission settings**. Without this permission, nothing appears.
+
+2. **Check the main switch and the scenarios**
+
+   They're in **Settings** > **Notifications** > **Notification switches and settings** > **Live Updates**.
+
+3. **Check the system's notification categories**
+
+   Go to TigerDuck's notification page in the system settings and make sure the **Live Updates** category isn't turned off.
+
+4. **Allow Exact alarms, and lift the Background activity restriction**
+
+   These two decide whether it can appear on time.
+
+5. **Open TigerDuck once**
+
+   The app sets its next alarms again.
+
+:::
+
+:::warning[On vivo and OPPO, there is one more place to check]
+
+By default, the systems of these two brands restrict apps from running in the background, which delays alarms or even deletes them, and TigerDuck can't always tell. If the countdown is often late, go to TigerDuck's battery usage page in the system settings and allow it to run in the background. The systems on OnePlus and realme are similar to OPPO's, so you can try this there too.
+
+:::
+
+| What you see | Possible cause |
+|---|---|
+| No chip | You can still see the countdown in the notification shade. Either the phone doesn't support the chip or **Status bar chip** isn't allowed. Check [which phones have the chip](#phones) |
+| No chip while you are in TigerDuck | Samsung shows it only after you leave TigerDuck |
+| It appears a few minutes late | **Exact alarms** or **Background activity restriction** |
+| The chip updates only once a minute | The chip on Xiaomi, OPPO, and vivo can only show minutes. This is normal |
+| The chip shrinks to a small icon | HONOR's system is designed this way. It expands again after a few minutes |
+| It shows an assignment during class | Assignments that are almost due come first. See [When several things happen at once](#priority) |
+
+</Platform>
+
+## Questions and answers {/* #faq */}
+
+:::qa[How is this different from assignment notifications?]
+
+An assignment notification is a message that alerts you once, at the time you set. Live Activities and Live Updates stay on the screen and count down until the deadline. You can use both at the same time. The settings for assignment notifications are described in [Notifications](./notifications.mdx).
+
+:::
+
+:::qa[Does it use a lot of battery?]
+
+The phone's system works out most of the countdown numbers itself, so TigerDuck doesn't have to keep running in the background.
+
+:::
+
+:::qa[Can I show only classes, and not assignments?]
+
+Yes. Turn off **Assignment** (**Assignments** on Android) under **Display scenarios**. You can turn off each of the three scenarios separately.
+
+:::
+
+:::qa[Does it show club activities?]
+
+Not at the moment. It only shows classes and assignments. You can see club activities in the [Class table](./class-table.mdx#clubs).
+
+:::
+
+:::qa[I'm signed in on both iPhone and Android. Why do they start at different times?]
+
+Their defaults are different: 1 hour before class on iPhone, and 15 minutes before class on Android. Once you change **Timing**, the new time syncs to your other devices through [TigerSync](./tigersync.mdx). In the F-Droid version it stays on this phone.
+
+:::

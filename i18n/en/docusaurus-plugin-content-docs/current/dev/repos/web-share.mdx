@@ -1,0 +1,27 @@
+---
+title: web-share
+description: The share.tigerduck.app page that share QR codes and links point to.
+source: 561ba651083f
+---
+
+The class table share codes and pen pal invitations that TigerDuck creates are all links under `share.tigerduck.app`. On a phone with the app installed, the link opens the app directly. You see this page only if the app isn't installed or you open the link on a computer. It has an open button, store links, or a QR code to scan with a phone.
+
+The users are students who receive something shared. The page shows what was shared: for a class table code, the sharer's student ID, the semester and the number of courses; for a pen pal invitation, it asks the backend who sent it, and offers no button if the code is no longer valid.
+
+| Item | Details |
+|---|---|
+| Language | TypeScript |
+| License | AGPL-3.0 |
+| Version | 1.0.0 |
+| Deployment | Cloudflare Workers static assets, share.tigerduck.app |
+| Repository | [tigerduck-app/web-share](https://github.com/tigerduck-app/web-share) |
+
+## Before you make changes {/* #before */}
+
+- **Privacy**: the path of a class table link contains the student ID and course codes. The whole site uses only static files, does no analytics and keeps no request logs, and class table codes are decoded only in the browser. Don't add anything that would send the path elsewhere.
+- The format of class table codes is agreed between the two apps ([decision 0023](https://github.com/tigerduck-app/tigerduck-app/blob/dev/docs/decisions/0023-class-table-share-code.md)), and shared test codes pin it down in the tests.
+- The association files under `.well-known` must be live before the matching app version is released; run `npm run check` before you deploy.
+
+## Documentation {/* #docs */}
+
+[README](https://github.com/tigerduck-app/web-share/blob/main/README.md).

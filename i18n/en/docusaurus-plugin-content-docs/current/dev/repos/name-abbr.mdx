@@ -1,0 +1,53 @@
+---
+title: name-abbr
+description: Tables of short forms for NTUST's course names and classroom names.
+source: 7aaaccb74a90
+---
+
+The cells of a class table are small, and English course names often don't fit. This repository provides two JSON lookup tables that the two apps use to shorten names. The data comes from the school's course search system and includes the NTU System courses of NTU and NTNU.
+
+The classroom table also has fields for pinyin and an English translation. Many entries are still empty, and help filling them in is welcome. If you find a short course name that is hard to read, you can edit that directly too.
+
+| Item | Details |
+|---|---|
+| Language | JSON data, Python update script |
+| License | MIT |
+| Version | No version number |
+| Used in | Bundled into both apps as a submodule |
+| Repository | [tigerduck-app/name-abbr](https://github.com/tigerduck-app/name-abbr) |
+
+## Use it in your project {/* #use */}
+
+It is pure data, with no library interface. Include it as a submodule and read the JSON yourself:
+
+```bash
+git submodule add https://github.com/tigerduck-app/name-abbr
+```
+
+`class-name-abbr.json` uses the full English course name as the key:
+
+```json
+{ ".NET Programming": ".NET Prog" }
+```
+
+`classroom-name-abbr.json` uses the classroom code as the key:
+
+```json
+{
+  "115研討室": {
+    "shortened_name": "115研討室",
+    "pinyin": "115 Yan Tao Shi",
+    "translated": "115 Seminar Room"
+  }
+}
+```
+
+If a name isn't in the table, keep the original.
+
+## Before you make changes {/* #before */}
+
+Every semester, run `python3 update_abbr.py --semester <semester code>` to add new names. The script adds only missing entries, and doesn't overwrite short forms that were edited by hand.
+
+## Documentation {/* #docs */}
+
+[README](https://github.com/tigerduck-app/name-abbr/blob/main/README.en.md).

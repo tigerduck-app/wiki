@@ -1,0 +1,288 @@
+---
+title: Calendar
+description: The calendar puts assignment due times, the school calendar, holidays and semester dates in one month view, and you can set the holidays when you still have class.
+source: 6c1f176470a7
+---
+
+When an assignment is due is written on Moodle. What the school has planned this month is in the school calendar. When a long weekend starts and ends is something you have to look up somewhere else. TigerDuck puts all these dates in one month view, so you can tap a day to see what's on.
+
+<Simulator screen="calendar" alt="The Calendar page, with a month view at the top and the selected day's events listed below">Tap the **More** tab at the bottom, then tap **Calendar**</Simulator>
+
+## What's on the calendar {/* #sources */}
+
+Small dots appear under each date in the month view. Each color stands for a different kind of event:
+
+| Kind | Color | What it is | Where it comes from |
+|---|---|---|---|
+| Moodle | Blue | The due time of every assignment this semester | Moodle |
+| School | Orange | Activities and important dates on the school calendar | The calendar file the school publishes |
+| Holiday | Green | Days without classes | TigerDuck's server |
+| Semester | Indigo | The first and last day of the semester | TigerDuck's server |
+
+When a day has several kinds of events, the dots appear side by side, up to three. A dot stands for a kind of event, not a number of events, so a day with three assignments due still has only one blue dot.
+
+### Moodle assignments {/* #why-moodle */}
+
+The app asks Moodle directly for your assignments this semester and puts every one that has a due time on the calendar. If your instructor gave you an individual extension, you see the extended time. Assignments without a due time have no date to go on, so they appear only in the assignment list. See [Assignments and Moodle](./assignments.mdx).
+
+### The school calendar {/* #why-school */}
+
+Every academic year the school publishes a calendar file (ICS) on its website. The app first asks TigerDuck's server where that web page is, then downloads this academic year's file from the school's website and puts each activity in it on its date. An activity that lasts several days appears on every one of them.
+
+The app gets only the current academic year's file and switches to the new academic year every August, so if you go to earlier or later months, you won't see school activities there.
+
+### Holidays and semester dates {/* #why-holidays */}
+
+The school's file has only the names and dates of activities, and the app can't tell for certain from a name alone which days have no classes. So TigerDuck's server keeps separate data that states exactly which day each holiday and each semester starts and ends.
+
+Other features use this data too, not only the calendar. The class table uses it to work out which week it is, widgets and class countdowns use it to decide whether there are classes today, and exporting your class table relies on it to leave out holidays. It's stored on your device, so the app knows whether today is a holiday even without a network connection.
+
+### What doesn't appear here {/* #not-shown */}
+
+The calendar shows what happens on a particular day. For your regular weekly classes and changes to them, look at the class table:
+
+| What you're looking for | Where to look |
+|---|---|
+| Weekly classes | [Class table](./class-table.mdx) |
+| Cancelled classes, room changes, exams | [Course changes on the class table](./class-table.mdx#changes) |
+| Club sessions and activities | [Club activities on the class table](./class-table.mdx#clubs) |
+| Online quizzes on Moodle | The course page on Moodle. The calendar takes in only Moodle's "assignments" |
+| Your own plans | You can't currently add them. Use your phone's own calendar |
+
+The calendar has no filters or settings. All four kinds of events are shown together.
+
+## Look at a day {/* #browse */}
+
+<Platform is="ios android fdroid">
+
+You have to sign in to the school system before you can use the calendar. Once you've signed in, these actions get you to the day you want:
+
+| Action | Result |
+|---|---|
+| Tap a date | All of that day's events are listed below |
+| Swipe left or right on the month view | Goes to the previous or next month |
+| Tap the arrows on either side of the month | Goes to the previous or next month |
+| Tap **Today** at the top right | Goes back to today and selects it |
+
+</Platform>
+
+<Platform is="mac">
+
+| Action | Result |
+|---|---|
+| Click a date | All of that day's events are listed below |
+| Click the arrows on either side of the month, or press <kbd>⌘</kbd> <kbd>←</kbd> or <kbd>⌘</kbd> <kbd>→</kbd> | Goes to the previous or next month |
+| Click **Today** in the toolbar | Goes back to today and selects it |
+
+</Platform>
+
+<Platform is="ios mac">
+
+Each row of the month view starts on Sunday.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+Each row of the month view starts on Monday.
+
+</Platform>
+
+:::info[You changed the month, but the list below stayed the same?]
+
+Changing the month moves only the month view. The list below is still for the day you selected before. The date is written above the list, and the list updates when you tap a new date.
+
+:::
+
+### Open an assignment {/* #open-assignment */}
+
+<Platform is="ios android fdroid">
+
+If an assignment has an arrow on its right, tap it to open the assignment page, where you can see the instructions, attachments and submission status. The list shows only the assignment's name, not which course it's for. If you can't remember, tap it to find out.
+
+An assignment without an arrow can't be tapped, usually because its course isn't on your current class table.
+
+</Platform>
+
+<Platform is="mac">
+
+The calendar on the Mac lists only the names and due times of assignments, and you can't click to open them. To see what an assignment asks for, click it in the list on Home, which opens Moodle in your browser.
+
+</Platform>
+
+:::warning[If an assignment is due at 00:00, submit it the day before]
+
+00:00 is the start of a day. When an instructor sets the due time to 00:00 on the 25th, the assignment is listed under the 25th, but it's due the moment the night of the 24th passes midnight. When you see 00:00, treat it as due the day before.
+
+:::
+
+## Holidays {/* #holidays */}
+
+On a day marked with a green **Holiday** on the calendar, TigerDuck assumes you have no classes and stops reminding you to go to class. The days before the semester starts and after it ends work the same way. This way, you don't wake up during a long weekend to a countdown for a class that isn't happening.
+
+:::warning[For sudden closures, check the school's announcements]
+
+Holidays come from TigerDuck's server. When classes are cancelled at short notice, such as for a typhoon, the calendar may not show it right away. Go by the school's announcements to know whether you have to come to campus.
+
+:::
+
+### When you still have class on a holiday {/* #still-have-class */}
+
+Some classes meet even on a holiday. For example, the instructor and students may have agreed to meet during a long weekend, or a graduate seminar may not take the day off. When this happens, you can turn that holiday back into a class day.
+
+<Platform is="ios android fdroid">
+
+:::steps
+
+1. **Tap the holiday**
+
+   Tap a date with a green dot in the month view.
+
+2. **Turn on "Still have class?"**
+
+   The switch is in the list below, right next to the holiday's name. It's off by default.
+
+:::
+
+This switch affects the following places:
+
+</Platform>
+
+<Platform is="ios">
+
+| Place | When off (default) | When on |
+|---|---|---|
+| Class table | The whole column for that day turns gray | Looks the same as usual |
+| **Pin today's courses** at the top of the class table | Doesn't list that day's classes | Lists that day's classes |
+| Timeline on Home | Skips that day's classes | Shows that day's classes |
+| [Live Activities](./live-activities.mdx) for classes | Don't appear | Appear as usual |
+| [Widgets](./widgets.mdx) and [Apple Watch](./watch.mdx) | Treat the day as having no classes | Show that day's classes |
+| [Export ICS](./class-table.mdx#export) | Leaves out that day's classes | Keeps that day's classes |
+
+</Platform>
+
+<Platform is="android">
+
+| Place | When off (default) | When on |
+|---|---|---|
+| **Pin today's courses** at the top of the class table | Doesn't list that day's classes | Lists that day's classes |
+| Timeline on Home | Skips that day's classes | Shows that day's classes |
+| [Live Updates](./live-activities.mdx) for classes | Don't appear | Appear as usual |
+| [Widgets](./widgets.mdx) and [Wear OS watches](./watch.mdx) | Treat the day as having no classes | Show that day's classes |
+| [Export ICS](./class-table.mdx#export) | Leaves out that day's classes | Keeps that day's classes |
+
+The class table grid doesn't change for holidays. Classes on that day are still drawn on it as usual.
+
+</Platform>
+
+<Platform is="fdroid">
+
+| Place | When off (default) | When on |
+|---|---|---|
+| **Pin today's courses** at the top of the class table | Doesn't list that day's classes | Lists that day's classes |
+| Timeline on Home | Skips that day's classes | Shows that day's classes |
+| [Live Updates](./live-activities.mdx) for classes | Don't appear | Appear as usual |
+| [Widgets](./widgets.mdx) | Treat the day as having no classes | Show that day's classes |
+| [Export ICS](./class-table.mdx#export) | Leaves out that day's classes | Keeps that day's classes |
+
+The class table grid doesn't change for holidays. Classes on that day are still drawn on it as usual.
+
+</Platform>
+
+<Platform is="mac">
+
+The **Still have class?** switch isn't in the Mac version, so set it on your iPhone, iPad or Android device. When TigerSync is on, the setting syncs to your Mac, and today's schedule and the next class on Home follow it. The class table on the Mac doesn't mark holidays.
+
+</Platform>
+
+A few things are useful to know first:
+
+- **A long holiday shares one switch.** A holiday that lasts several days is a single setting. Turn it on for one of the days, and the whole holiday goes back to having classes.
+- **It brings back the whole day's classes.** You can't keep just one course. Every class you would normally have that day comes back.
+- **Assignments aren't affected.** If an assignment is due on a holiday, you still get reminders as usual.
+- **It affects only your own class table.** On a holiday, other people's class tables are always treated as having no classes, because your device doesn't know whether they have class that day.
+
+:::tip[Set your holidays before you export your class table]
+
+An exported ICS file doesn't update by itself. If you have class on a holiday this semester, turn on **Still have class?** in the calendar before you export, so that those days' classes are in the file.
+
+:::
+
+## Update the calendar {/* #refresh */}
+
+<Platform is="ios">
+
+Every time you launch the app, TigerDuck gets your assignments and the school calendar again. To update right away, pull down on the Calendar page and let go.
+
+Holidays and semester dates are checked every time you return to the app, so you don't have to update them yourself.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+TigerDuck gets your assignments and the school calendar again the first time you open the calendar after launching the app, and when you come back after being away for a while. To update right away, pull down on the Calendar page.
+
+Holidays and semester dates are checked every time you return to the app, and pulling down updates them too.
+
+</Platform>
+
+<Platform is="mac">
+
+Every time you launch the app, TigerDuck gets your assignments and the school calendar again. To update right away, click **Refresh** or press <kbd>⌘</kbd> <kbd>R</kbd>.
+
+Holidays and semester dates are checked every time you return to the app, so you don't have to update them yourself.
+
+</Platform>
+
+When the school's website or Moodle can't be reached, the calendar keeps what it got last time and updates once the connection is back.
+
+## Put it in another calendar {/* #export */}
+
+You can't currently export TigerDuck's calendar, and it has no address you can subscribe to. There are two ways to do it, depending on what you want in Google Calendar or Apple Calendar:
+
+- **Your weekly classes**: [export an ICS file](./class-table.mdx#export) from the class table. It includes classrooms and instructors, and leaves out holidays.
+- **The school calendar**: the school's calendar web page itself offers an ICS file for each academic year. Download it and import it.
+
+There is currently no way to export assignment due times.
+
+## Questions and answers {/* #faq */}
+
+:::qa[Why is an assignment I've already submitted still there?]
+
+The calendar records due times. An assignment stays on its day whether or not you've submitted it, and so do assignments you've ignored. To see only what you haven't submitted yet, look at the [assignment list](./assignments.mdx#read).
+
+:::
+
+:::qa[Why does the same holiday appear twice?]
+
+The orange **School** entry comes from the school's calendar file, and the green **Holiday** entry comes from TigerDuck's server. When the school's file lists the same day, both appear together. The green one is what actually decides whether you get class reminders that day.
+
+:::
+
+:::qa[Why are there still no classes when I turn on "Still have class?" during winter or summer break?]
+
+This switch can only turn a holiday during the semester back into a class day. Days before the semester starts or after it ends aren't class days to begin with, so turning it on doesn't bring any classes.
+
+:::
+
+:::qa[Why can't I find last year's assignments?]
+
+The calendar has only this semester's assignments. You can see earlier ones on the course pages on Moodle.
+
+:::
+
+:::qa[Do I keep my "Still have class?" settings when I change phones?]
+
+<Platform is="ios mac android">
+
+When TigerSync is on, the settings follow your account and come back when you sign in to the same account on your new phone. If you turn TigerSync off, the settings are stored only on this device and are cleared when you sign out of the school system.
+
+</Platform>
+
+<Platform is="fdroid">
+
+The F-Droid version has no sync feature, so the settings are stored only on this phone and are cleared when you sign out of the school system.
+
+</Platform>
+
+:::

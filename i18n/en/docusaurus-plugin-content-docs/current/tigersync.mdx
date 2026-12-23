@@ -1,0 +1,403 @@
+---
+title: TigerSync
+description: What TigerSync syncs, what the server still receives after you turn it off, how changes from two devices are merged, and how to delete your data from the server.
+platforms: [ios, mac, android]
+source: d44d9a456319
+---
+
+TigerSync shows the same class table and the same assignment status on your phone, tablet and computer. Rename a course, change its color or mark an assignment as complete on your iPhone, and the change is there when you open TigerDuck on your Mac. It works on Apple devices and on the Google Play version for Android, and the two sync with each other as well.
+
+This page also explains what data the server stores, why your password isn't part of it, and how to turn sync off and delete the data when you don't want it.
+
+## When you need it {/* #when */}
+
+**You have a phone, and also a computer or a tablet.** You check your phone in class, then do your assignments on a Mac or an iPad back at the dorm. Without TigerSync, each device gets the class table from the school on its own, and the names and colors you changed and the courses you added by hand stay only on the device where you made the change.
+
+**You got a new phone.** After you sign in to the school system on the new phone, the courses you added, the courses you deleted, your course colors, the names you changed and your assignment marks all come back from the server, so you don't have to set them up again. This also works when you move from Android to iPhone, or the other way around.
+
+**You use an iPhone or iPad and want due reminders for assignments.** TigerDuck's server sends these reminders, and it first needs to know which assignments you have, so they need TigerSync. [Features that need TigerSync](#features) explains why.
+
+<Platform is="fdroid">
+
+The F-Droid version doesn't have TigerSync's sync features. See [The F-Droid version](#fdroid).
+
+</Platform>
+
+## What is synced {/* #what */}
+
+Each of these types of data has its own switch, so you can keep only the parts you want to sync. Every switch **is on by default**.
+
+| Switch | Data it syncs |
+|---|---|
+| Assignments | Your assignment list (including descriptions and submission status), and what you marked as complete or ignored |
+| All courses | The class table of every semester: course codes, names, teachers, credits, classrooms and class times, including the courses you added or deleted by hand |
+| Course colours | The color you chose for each course |
+| Custom course names | The course names you changed |
+| Assignment due reminders | Whether reminders are on, and how long before the due time they come |
+| Live Activity or Live Updates | Which situations to show, and how early to show them |
+
+**Course colours** turns on and off together with **All courses**, because without synced courses there is nothing to apply the colors to. Ignoring all assignments of a course syncs only when both **Assignments** and **All courses** are on.
+
+<Platform is="mac">
+
+On the Mac, **Synced content** has only the three class table switches. Assignment marks have no switch of their own and sync along with **Sync course information**.
+
+</Platform>
+
+<Platform is="android">
+
+On Android, the phone itself sends due reminders and Live Updates, so these two switches are called **Assignment due reminder settings** and **Live Updates settings**. They only decide whether the **settings** match your other devices. If you turn them off, reminders still go off as usual.
+
+</Platform>
+
+### Data without its own switch {/* #follows-master */}
+
+Some smaller pieces of data have no switch of their own and sync whenever TigerSync is on:
+
+- Your answers to "Still have class?" on holidays
+- The clubs you subscribe to, with their colors and order
+
+<Platform is="ios mac">
+
+Apple devices also sync these:
+
+- Club events you ignored
+- The layout of Home and the tab bar (between iPhone and iPad, not the Mac)
+- Class table display settings, such as whether to show classrooms and the course name size
+- The nickname you set for yourself, and your pen pals' nicknames, groups and order
+
+</Platform>
+
+### Data that is never synced {/* #never */}
+
+| Data | Where it is stored |
+|---|---|
+| Your school system password | Only on your device. **It is never sent to TigerDuck's server** |
+| Your library account and password | Only on your device and the watch paired with it |
+| Your School Mail password and mail | Only on your device. The app connects directly to the school's mail server |
+| Scores | Only on your device |
+| Class tables imported with a share code | Only on the device where you imported them |
+| Appearance, app icon and language | Set separately on each device |
+| Which announcements you have read | Recorded separately on each device |
+
+So after you switch to a new phone, you need to sign in to Library and School Mail again, and import again any class tables you had imported.
+
+:::info[One kind of course name doesn't sync]
+
+Course names sync by the course's ID on Moodle. If you added a course yourself and it can't be found on Moodle, for example one you didn't get into and only sit in on, the course itself syncs, but a name you changed stays only on this device.
+
+:::
+
+## Turn it on or off {/* #switch */}
+
+In the App Store and Google Play versions, TigerSync **is on by default**. You can change it in Settings at any time.
+
+<Platform is="ios android">
+
+The first time you open the app, one page introduces TigerSync, and you can turn off **Enable TigerSync** right there.
+
+</Platform>
+
+:::steps
+
+1. **Open the TigerSync settings**
+
+   They are in **Settings** > **TigerSync**.
+
+2. **Turn Sync course information on or off**
+
+   This is the main switch for all of TigerSync. When it is off, this device no longer uploads anything and no longer receives changes from your other devices.
+
+3. **To turn off only some parts, use Synced content**
+
+   Keep **Sync course information** on, and under **Synced content** turn off the items you don't want to sync.
+
+:::
+
+Each device has its own switches. If you turn sync off on your phone, your Mac keeps syncing. To stop completely, turn it off on every device.
+
+<Platform is="ios">
+
+When you turn off **Sync course information**, due reminders and Live Activities on this device stop too. Their two rows in Settings are dimmed and say "Turn on TigerSync first".
+
+Turning off only some items under **Synced content** can also disable other features. The server sends both due reminders and Live Activities, and without the data it doesn't know when to send them:
+
+| Turn off | What this device stops uploading | What stops working |
+|---|---|---|
+| All courses | Your class table | Due reminders, Live Activities |
+| Assignments | Your assignment list and marks | Due reminders, the assignment countdown in Live Activities |
+
+</Platform>
+
+<Platform is="android">
+
+If you turn off all six items under **Synced content**, **Sync course information** turns off by itself too, because there is nothing left to sync.
+
+</Platform>
+
+<Platform is="ios mac">
+
+If you have [pen pals](./pen-pals.mdx) and this is the last device with sync on, the app first asks "Turn off Sync course information?" and warns you that "All pen pals will be paused."
+
+:::warning[After you sign out and sign in again, TigerSync is off]
+
+When you sign out of the school system on an Apple device, TigerSync turns off as well, and **it doesn't turn on by itself the next time you sign in**. If your class table doesn't sync or you get no due reminders after signing out and in again, first go to **Settings** > **TigerSync** and turn on **Sync course information**.
+
+:::
+
+</Platform>
+
+:::danger[When the last device turns sync off, the server deletes the data]
+
+When none of your devices syncs a type of data any more, the server deletes that type: courses (with their colors, changed names and deletion records), the assignment list, and assignment marks. The data on your devices isn't affected. If you turn sync on again later, your device uploads it once more.
+
+Reminder settings, clubs, layouts and similar settings aren't deleted with them. They are kept until you ask us to [delete your account](#delete-account).
+
+:::
+
+## What is still sent when sync is off {/* #minimum */}
+
+The first row of the TigerSync settings is **Essential information**. It is always on, and you can't turn it off. Semester start and end dates, the calendar and announcements are all downloaded from TigerDuck's server. Without them, the class table wouldn't know which week it is, and the announcements page would be empty. When sync is off and you open the status dot next to the title, TigerSync shows **Minimal**, which refers to this state.
+
+Besides these public downloads, the server still receives a few kinds of information:
+
+| Information | When | What it is for |
+|---|---|---|
+| Student ID, Moodle token, device information | When you sign in to the school system, and later whenever the token is renewed | Confirming who you are and creating your TigerDuck account |
+| Push credentials, notification permission status, interface language | When the app registers this device with the server | Sending push notifications |
+| Your announcement notification rules | When you set up announcement notifications | Picking the announcements to send you |
+| Course codes | When the class table updates | Looking up cancelled classes and room changes for those courses. They aren't stored |
+| Connection logs, crash diagnostics | While you use the app | Finding the cause of sign-in and sync problems |
+
+Signing in creates an account on the server, whether TigerSync is on or not. After you turn sync off, **your class table, assignments and settings are no longer uploaded**.
+
+The [privacy policy](https://tigerduck.app/privacy-policy) has the full list and says how long each item is kept.
+
+## Features that need TigerSync {/* #features */}
+
+| Feature | When TigerSync is off |
+|---|---|
+| Due reminders on iPhone and iPad | Not sent |
+| Live Activities on iPhone and iPad | Don't appear |
+| Due reminders and Live Updates on Android | Work as usual |
+| Pen pals (iPhone, iPad, Mac) | All paused |
+| Announcement notifications and new mail notifications | Work as usual |
+
+<Platform is="ios">
+
+**Due reminders and Live Activities** have to appear at an exact time, such as ten minutes before class. iOS doesn't let apps update themselves on a schedule in the background, so the only way is for the server to send a push notification at that time. To work out the times, the server needs to know your class table and assignments first, so these two features can't do without TigerSync.
+
+Reminders are sent to each device separately, so **every iPhone or iPad that should get reminders needs TigerSync turned on**. Both features need **All courses** under **Synced content**. Due reminders and the assignment countdown in Live Activities also need **Assignments**. [Notifications](./notifications.mdx#assignments) lists the exact conditions.
+
+</Platform>
+
+<Platform is="android">
+
+Android lets apps set alarms on the phone themselves, so the phone works out and shows both **due reminders and Live Updates**. They need neither the server nor TigerSync.
+
+</Platform>
+
+<Platform is="mac">
+
+TigerDuck on the Mac doesn't send notifications, so there are no reminders that need TigerSync.
+
+</Platform>
+
+<Platform is="ios mac">
+
+The class table that **pen pals** see comes from the synced copy on the server, not directly from your device. You and your pen pal each need at least one device with **Sync course information** and **All courses** on. If either of you turns them off, sharing pauses. While it is paused, the name stays in the list, and sharing resumes when sync is turned on again.
+
+</Platform>
+
+:::info[Cancelled classes and room changes on the class table]
+
+[Course changes](./class-table.mdx#changes) come from what teachers announce on Moodle. The server can read those announcements only with the Moodle token of a student who takes the course, so at least one student in the course has to have TigerSync on. Even if yours is off, you still see the changes as long as someone else in the course has it on.
+
+:::
+
+## How changes from two devices are merged {/* #merge */}
+
+The rule is that **the last change wins**, and each field counts separately. If you rename a course on your phone and change the color of the same course on your Mac, both changes are kept. Only when you rename it on both devices does the later name win.
+
+Changes you make without an internet connection aren't lost. The app records them on the device, sends them once it can connect, and tells the server how long ago you made them, so a change that arrives late doesn't overwrite a newer one. The server only looks at how much time has passed, not at the device's clock, so it doesn't matter if your phone's time is wrong.
+
+The app gets the latest data from the server when you open it. If you made a change on one device and want to see it on another, open TigerDuck on the other one.
+
+<Platform is="ios">
+
+The layout of Home and the tab bar are exceptions. Each is replaced as a whole, not merged item by item. If you changed them on both your iPhone and your iPad, the later version wins.
+
+</Platform>
+
+### "Sync Conflict" when you turn sync back on {/* #conflict */}
+
+If you turn off a type of data for a while and then turn it on again, this device and the server may no longer have the same content. TigerDuck doesn't know which copy you want, so it shows "Sync Conflict" and lists the differences, such as "Courses: 2 local-only, 1 server-only" (2 courses only on this device, 1 only on the server) or "Course colours: different on server".
+
+| Option | Result |
+|---|---|
+| Use Server | This device switches to the server's content, and changes on this device that haven't been sent are discarded |
+| Use Local | This device's content replaces what is on the server, and your other devices change to match later |
+
+Only the types in the list are affected. For example, if the window only says that course colors are different, your courses and assignments don't change. Until you choose, changes to these types aren't sent, and the server's content doesn't overwrite them either.
+
+:::tip[If you don't know which to choose]
+
+Think about which device you have been making changes on lately. If it was the other one, choose **Use Server**. If you tidied up your class table on this one a moment ago, choose **Use Local**.
+
+:::
+
+If the server or this device has no courses at all, there are no two copies of your courses to compare, so the app doesn't ask about them.
+
+### Two different marks on the same assignment {/* #marks-conflict */}
+
+The other kind of "Sync Conflict" is only about assignments: the same assignment is marked as complete on this device but ignored on the server. The window lists the assignment's name and the mark on each side, such as "Local: Completed → Server: Ignored". Here too, choose **Use Server** or **Use Local**.
+
+## How your data is protected {/* #security */}
+
+:::info[Your school password isn't on the server]
+
+When you sign in to the school system, the app signs in to the school directly. Your password is stored encrypted on your device and never passes through TigerDuck's server. What the server gets is the access token that Moodle gives the app after you sign in, called the **Moodle token**.
+
+:::
+
+The server needs the Moodle token to check your assignments and courses on Moodle for you while the app isn't open. This keeps reminders on time and your devices in step. The server also uses the token to confirm with Moodle that the person signing in really is the owner of the student ID.
+
+- The token is stored encrypted with rotating keys.
+- As soon as Moodle rejects the token, the server marks it as invalid and stops using it.
+- After you sign out on all your devices, the server deletes it.
+- When none of your devices has TigerSync on, the server doesn't use it to get data from Moodle.
+
+TigerSync's server is run by TigerDuck's student team and isn't a school service. For support and debugging, the project's maintainers can see synced data in an internal admin panel. The content isn't given to anyone outside the project. If you don't want your class table and assignments stored here, turn off **Sync course information**.
+
+## Check the sync status {/* #status */}
+
+**TigerSync status** in **Settings** > **TigerSync** shows whether this device has registered with the server. When something goes wrong, **Recent error** appears as well.
+
+If you see "Auto sign-in failed", tap **Sign in again** next to it and sign in to the school system once more to recover.
+
+**Device ID** is this device's number on the server. Include it when you report a sync problem, so the development team can find the cause more easily.
+
+<Platform is="android">
+
+Tap **Device ID** to copy it.
+
+</Platform>
+
+## Sign out or delete your account {/* #leave */}
+
+Signing out, removing the app and deleting your account are three different things, and each affects different data:
+
+| Action | Data on this device | Data on the server |
+|---|---|---|
+| Sign out | Your class table, assignments and other school data are cleared | Push notifications to this device stop. **Synced data is still there** |
+| Remove the app | Everything is cleared | Synced data is still there |
+| Email us to delete your account | Not affected | Your account and synced data are deleted |
+
+### Sign out of the school system {/* #sign-out */}
+
+Sign out in **Settings** > **Account**. Data you synced is still on the server, and you get it back the next time you sign in with the same student ID.
+
+If some data hasn't been synced to the server, the app asks you before signing out and tells you "Data not synced with TigerSync will be deleted." If you imported someone else's class table, it also warns you that "Imported class tables will be deleted too." If nothing would be lost, it signs you out right away without asking.
+
+Library and School Mail have their own accounts and stay signed in when you sign out of the school system.
+
+### Delete your account {/* #delete-account */}
+
+The app has no button that deletes your account directly. **Delete Account** at the bottom of **Settings** > **TigerSync** opens [a page that explains how to delete your account](https://tigerduck.app/delete-account). Follow these steps in order:
+
+:::steps
+
+1. **Sign out in the app**
+
+   Sign out of the school system in **Settings** > **Account**. Do this on every device you have signed in on. After you sign out on the last one, the server deletes the Moodle token.
+
+2. **Remove the app**
+
+   This also clears the data on this device.
+
+3. **Email a deletion request**
+
+   Write to tigerduckapp@gmail.com. Include your student ID, say that you want all your data deleted, and state whether you want a record of the deletion.
+
+:::
+
+:::danger[Don't skip step 3]
+
+Signing out and removing the app **don't delete your account or synced data from the server**. If you don't send the email, this data is kept indefinitely.
+
+:::
+
+After your data is deleted from the server, it stays in encrypted backups for some time: off-site backups are kept for 3 years and cloud backups for 30 days, and the data is cleared only when they expire. Deleting your TigerDuck account doesn't affect your school account either.
+
+## The F-Droid version {/* #fdroid */}
+
+<Platform is="ios mac android">
+
+F-Droid is another app store for Android. TigerDuck installed from there has no sync, so install the Google Play version if you want to sync between devices.
+
+</Platform>
+
+<Platform is="fdroid">
+
+F-Droid's store policy doesn't allow services provided by Google, so this version can't sync course information or receive push notifications from the server. In **Settings** > **TigerSync**, **Sync course information** and **Receive additional server notifications** are both grayed out and say "Not available on F-Droid".
+
+- Your class table and assignments **aren't uploaded**. They stay on this phone.
+- **Essential information** works as usual, so you can see semester dates, the calendar and announcements.
+- The phone itself handles due reminders, Live Updates and new mail notifications, so they aren't affected.
+
+:::info[Signing in still creates an account]
+
+When you sign in to the school system, the F-Droid version also sends your student ID, Moodle token and device information to the server and creates a TigerDuck account. The server has your student ID, your name, the encrypted Moodle token and connection logs, but not your class table or assignments. To have these records deleted, send an email as described in [Delete your account](#delete-account).
+
+:::
+
+</Platform>
+
+## Questions and answers {/* #faq */}
+
+:::qa[What if the class table is different on my two devices?]
+
+Check these things in order:
+
+- Both devices are signed in with the same student ID
+- Both devices have **Sync course information** and **Synced content** > **All courses** on
+- You have opened TigerDuck on both devices, and both can connect to the internet
+- There is no "Sync Conflict" that you haven't answered yet
+
+<Platform is="ios mac">
+
+On an Apple device where you signed out and signed in again, TigerSync is off, and you have to turn it on yourself.
+
+</Platform>
+
+:::
+
+:::qa[Why do I have to sign in with my school account?]
+
+TigerSync uses your student ID to tell which devices belong to the same person. TigerDuck has no separate account or password. Your account is created automatically when you sign in to the school system.
+
+:::
+
+:::qa[What if I chose "Use Server" or "Use Local" by mistake?]
+
+There is no button to undo this choice. If you chose **Use Server**, the colors, course names and marks that were on this device have been replaced. If you chose **Use Local**, the ones on the server and your other devices have been replaced. Courses that are in the school's course selection system come back after the class table updates, but you have to set up the courses you added, the colors and the course names again.
+
+:::
+
+:::qa[Does it use a lot of data?]
+
+No. Everything that syncs is text, and a class table or assignment list that hasn't changed isn't sent again every time. Course materials, course videos and mail attachments never go through TigerSync.
+
+:::
+
+:::qa[Does my class table still update if I turn TigerSync off?]
+
+Yes. The app gets your class table and assignments directly from the school, so they update as usual without TigerSync. What you lose is syncing between devices and the [features that need TigerSync](#features).
+
+:::
+
+:::qa[Can my classmates see my class table?]
+
+TigerSync only syncs between your own devices. Others can see your class table only if you share it with a [share code](./class-table-sharing.mdx) or become [pen pals](./pen-pals.mdx) with them.
+
+:::

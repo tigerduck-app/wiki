@@ -1,0 +1,617 @@
+---
+title: Notifications
+description: Which notifications TigerDuck sends, who sends them, where to turn them on or off, and what to check when a reminder doesn't arrive.
+platforms: [ios, android, fdroid]
+source: 394817f355e4
+---
+
+TigerDuck notifies you when an assignment is almost due, when the school posts an announcement you care about, or when new mail arrives. This page lists who sends each kind of notification, whether it's on by default, what it needs, and where to check when one doesn't arrive.
+
+<Platform is="mac">
+
+TigerDuck on the Mac doesn't send any notifications, and its settings have no notification options. Use TigerDuck on your phone for these.
+
+</Platform>
+
+## What notifications there are {/* #overview */}
+
+Notifications come from two places. Some are pushed to your device by **TigerDuck's server**, and others are worked out and shown by **your own device**. Once you know who sends a notification, you know what to check when it doesn't arrive: the server side, or your phone's permissions and power-saving settings.
+
+<Platform is="ios">
+
+| Notification | Sent by | Default | What it needs |
+|---|---|---|---|
+| [Due reminders](#assignments) | Server | On | Sign in to the school system and turn on TigerSync |
+| [Announcement notifications](#bulletins) | Server | You choose rules first | Sign in to the school system |
+| [New mail notifications](#mail) | Your device | On | Sign in to School Mail |
+| [Live Activities](#live-activities) | Server | On | Sign in to the school system and turn on TigerSync |
+| [Extra notifications from the developers](#server) | Server | On | Nothing |
+| [Account and sync problems](#server) | Server | Can't be turned off | Turn on TigerSync |
+
+</Platform>
+
+<Platform is="android">
+
+| Notification | Sent by | Default | What it needs |
+|---|---|---|---|
+| [Due reminders](#assignments) | Your phone | On | Sign in to the school system |
+| [Announcement notifications](#bulletins) | Server | You choose rules first | Sign in to the school system |
+| [New mail notifications](#mail) | Your phone | On | Sign in to School Mail |
+| [Live Updates](#live-activities) | Your phone | On | Sign in to the school system |
+| [Extra notifications from the developers](#server) | Server | On | Nothing |
+
+</Platform>
+
+<Platform is="fdroid">
+
+| Notification | Sent by | Default | What it needs |
+|---|---|---|---|
+| [Due reminders](#assignments) | Your phone | On | Sign in to the school system |
+| [New mail notifications](#mail) | Your phone | On | Sign in to School Mail |
+| [Live Updates](#live-activities) | Your phone | On | Sign in to the school system |
+
+The F-Droid store's rules don't allow Google's push service, so **you don't get any notification that the server sends**, including announcement notifications and the extra notifications from the developers. Your phone handles the three above by itself, so they work the same as in the Google Play version.
+
+</Platform>
+
+<Platform is="ios android fdroid">
+
+These switches are in **Settings** > **Notifications**, except the one for the developers' extra notifications, which is in **Settings** > **TigerSync**. You can also turn due reminders and Live Activities (Live Updates on Android) on or off from **More actions** at the top right of Home.
+
+</Platform>
+
+:::info[There are no class reminders]
+
+TigerDuck doesn't send a notification for each class. If you want to know where your next class is before it starts, use **Class starting soon** in [Live Activities or Live Updates](#live-activities). It appears by itself before class, then changes to the current class once class starts.
+
+:::
+
+## Turn on notification permission {/* #permission */}
+
+The first time you open TigerDuck, it asks whether you want to allow notifications. If you didn't allow them then, follow the steps below to turn them on.
+
+<Platform is="ios">
+
+:::steps
+
+1. **Open Settings > Notifications > Notification permission settings**
+
+   There are two rows here, **Notification permission** and **Live Activity**. They are two separate permissions, and you can turn on only one of them if you like.
+
+2. **Tap the row that says "Not allowed · Tap to open settings"**
+
+   This takes you straight to TigerDuck's page in the system settings.
+
+3. **Turn on Notifications**
+
+   Go back to TigerDuck. The row now says **Allowed**.
+
+:::
+
+:::info[Why you can't turn it on inside the app]
+
+iOS shows the permission prompt only once. After you decline, the app can't ask a second time, so only you can turn it on, in the system settings. While the permission is off, the notifications section in TigerDuck's **Settings** shows "Notifications are off. Tap to open System Settings."
+
+:::
+
+</Platform>
+
+<Platform is="android fdroid">
+
+:::steps
+
+1. **Open Settings > Notifications > Notification permission settings**
+
+   This page lists the system permissions TigerDuck needs. Each row has a dot in front of it.
+
+2. **Tap a row with a red dot**
+
+   This takes you straight to the matching page in the system settings.
+
+3. **Turn it on, then go back to TigerDuck**
+
+   When the dot is green, the permission is set.
+
+:::
+
+A gray dot means "Not available on this system version", and there's nothing you need to do. The four permissions do different things:
+
+| Permission | If it's off |
+|---|---|
+| Notification permission | No notifications or Live Updates appear at all |
+| Exact alarms | Reminders may be anywhere from a few minutes to more than 10 minutes late |
+| Background activity restriction | The system may delay reminders or stop background updates |
+| Status bar chip | Live Updates don't shrink into a small chip in the status bar, but you can still see them when you pull down the notification shade |
+
+If a permission you allowed before gets turned off, "Notification-related permissions turned off" appears the next time you open the app. If you turned it off on purpose, choose **Don't remind me about this again**.
+
+</Platform>
+
+<Platform is="mac">
+
+The Mac doesn't send notifications, so there are no permissions to set.
+
+</Platform>
+
+### Exact alarms and background activity restriction {/* #android-power */}
+
+<Platform is="ios mac">
+
+Only Android has these two settings. You don't need to do anything on Apple devices.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+On Android, due reminders are alarms that your phone sets itself, so the system's power saving directly affects whether they arrive on time.
+
+**Exact alarms** lets TigerDuck ask for "exactly this time". Without this permission, the system handles the alarm together with other apps' work, and if your phone is lying untouched, the alarm may go off more than 10 minutes late. Starting with Android 14, newly installed apps don't have this permission by default, so you need to turn it on yourself. TigerDuck also uses it to check for new mail.
+
+**Background activity restriction** decides whether the app can work when it isn't open. Tap this row to open the system's battery optimization list, find TigerDuck, and set it to unrestricted.
+
+:::warning[Some phone brands are especially strict]
+
+Phones from brands such as Xiaomi, OPPO, and Huawei stop background apps more aggressively than standard Android does. If you use one of these phones, take extra care to make sure background activity isn't restricted. Each brand names the option a little differently, so try searching for "battery" in the system settings.
+
+Also, this row only checks whether the app is **forbidden** to run in the background. If the dot is green but reminders still often come late, go to the system settings and change TigerDuck to unrestricted.
+
+:::
+
+</Platform>
+
+## Due reminders {/* #assignments */}
+
+Assignment due times are on Moodle, and when you're busy it's easy to forget to look. TigerDuck reminds you at several points before the deadline, and tapping the notification opens that assignment.
+
+<Platform is="ios android fdroid">
+
+:::steps
+
+1. **Open Settings > Notifications > Assignment due reminders**
+
+2. **Make sure Assignment due reminders at the top is on**
+
+   It's on by default.
+
+3. **Choose how far ahead to be reminded**
+
+   You can choose more than one time. You get one reminder at each of them.
+
+:::
+
+</Platform>
+
+| Times you can choose | Default |
+|---|---|
+| 48, 24, 8, 2, and 1 hour before, and 30 minutes before | On |
+| 16 and 4 hours before, and 15, 10, and 5 minutes before | Off |
+
+:::tip[If you get too many reminders]
+
+By default, you get at most six reminders for one assignment. If you usually submit early, 48 hours and 24 hours are enough. If you usually do your work on the last day, you can turn off 48 hours and keep 8 hours, 2 hours, and 30 minutes. Once you submit, all the remaining reminders are canceled automatically.
+
+:::
+
+<Platform is="ios">
+
+TigerDuck's server schedules and sends the reminders, because iOS doesn't let an app update itself on a timetable in the background. So this device has to meet all of these conditions:
+
+- **Sync course information** is on in **Settings** > **TigerSync**
+- **All courses** and **Assignments** are on in **Synced content**, so that the server knows which courses you take and what assignments you have
+- **Assignment due reminders** is on in **Synced content**
+
+Reminders are marked as Time Sensitive notifications, so they reach you even when you use a Focus or Scheduled Summary, and you don't find out only after the assignment is overdue. Once the deadline passes, any reminders still in Notification Center are removed automatically.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+Your phone works out and sends the reminders itself, so they **don't need TigerSync**. While your phone is online, TigerDuck updates your assignments in the background about every 15 minutes, then sets the alarms again from the latest due times. The alarms also come back automatically after a restart, and you don't need to open the app first.
+
+At most 60 reminders are scheduled at a time. If you have a lot of assignments, TigerDuck first makes sure that each one has the reminder closest to its deadline, then schedules the earlier ones.
+
+</Platform>
+
+<Platform is="ios android">
+
+The reminder switch and times sync through [TigerSync](./tigersync.mdx). If you change them on one device, your other devices change too.
+
+</Platform>
+
+### When you don't get a reminder {/* #assignment-cancel */}
+
+You get no more reminders for an assignment if any one of these is true:
+
+- You submitted it on Moodle. For a group assignment, a submission by another member of your group counts too
+- You marked it as complete in TigerDuck, or ignored it
+- You ignored all assignments in that course
+- Moodle no longer accepts submissions for it
+- Due reminders are off
+
+If the teacher changes the deadline or gives you an extension, the old reminders are canceled and new ones are scheduled for the new time.
+
+:::warning[A saved draft doesn't count as submitted]
+
+For some assignments on Moodle, you have to press a submit button after you upload your file. If the assignment stays a draft, TigerDuck treats it as not submitted and keeps reminding you. If you get a reminder in this situation, first check on Moodle whether it was really submitted.
+
+:::
+
+### A last check before sending {/* #assignment-check */}
+
+You may have submitted the assignment from your computer a moment ago, and TigerDuck doesn't know yet. So before a reminder appears, TigerDuck asks Moodle whether the assignment really hasn't been submitted. If it has, you aren't disturbed.
+
+This also means that **reminders may not appear when Moodle can't be reached**. When TigerDuck can't check, it chooses not to send the reminder, because missing one is better than pushing you to submit something you already submitted.
+
+<Platform is="ios">
+
+When the server can't reach Moodle, it tries again every minute. Only after 10 minutes without a result does it give up on that reminder.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+The check has to finish within a few seconds. If your phone has no network at the moment of the reminder, that reminder doesn't appear, but TigerDuck tries again at the next time you chose.
+
+</Platform>
+
+:::danger[Don't rely on reminders alone]
+
+A lost connection, Moodle maintenance, or a phone with a dead battery can all keep a reminder from appearing. For important assignments, also check the due time yourself in the [assignment list](./assignments.mdx#read) or the [calendar](./calendar.mdx).
+
+:::
+
+## Announcement notifications {/* #bulletins */}
+
+The school posts a lot of announcements, and most of them don't concern you. With announcement notifications, you set rules first, such as only scholarships or only announcements from a certain office, and you get a push notification only when one matches.
+
+<Platform is="ios android">
+
+The server checks the school's announcements about every 10 minutes, then sends push notifications based on your rules. A notification shows the title and a summary, and you can tap it to read the original.
+
+:::steps
+
+1. **Open Settings > Notifications > Bulletin notifications**
+
+   You need to sign in to the school system before you can set this up.
+
+2. **Turn on push notifications**
+
+   On iPhone and iPad, tap **Turn on bulletin push**. On Android, turn on **Push notifications**.
+
+3. **Create a rule**
+
+   Tap **Add rule**, then choose offices (under **Department**) and categories. You can also tap **Apply default rules**, which selects free lunches, scholarships, fees, exams, and maintenance for you.
+
+:::
+
+When one rule has both offices and categories, you decide how the two work together:
+
+| Mode | Which announcements you're notified about |
+|---|---|
+| Match all | Ones that match both the office and the category, such as scholarship announcements from the Office of Academic Affairs |
+| Match any | Ones that match at least one of the two, such as every announcement from the Office of Academic Affairs, plus every scholarship announcement |
+
+If you leave offices or categories empty, that side means "all". For more examples, see [how to write rules](./bulletins.mdx#rules). You can create up to 32 rules, and you're notified when an announcement matches any one of them.
+
+:::warning[No rules, no notifications]
+
+If push notifications are on but you don't have a single rule, **you won't get any announcements at all**. When announcement notifications don't arrive, first check whether your list of rules is empty.
+
+:::
+
+Announcement notifications don't need TigerSync. Rules belong only to the device you set them on and don't sync to your other devices, so set them up separately on your phone and your tablet.
+
+</Platform>
+
+<Platform is="fdroid">
+
+The F-Droid version doesn't support push notifications for announcements. To see new announcements, open the announcements page and pull down, or see [Announcements](./bulletins.mdx) to learn how to find what you want with filters.
+
+</Platform>
+
+<Platform is="mac">
+
+The Mac doesn't get push notifications for announcements. Set them up on your phone.
+
+</Platform>
+
+## New mail notifications {/* #mail */}
+
+After you sign in to [School Mail](./mail.mdx), TigerDuck checks whether your school mailbox has new mail. Your device connects directly to the school's mail server to do this, without going through TigerDuck's server, so neither your mail password nor the content of your mail leaves your device.
+
+<Platform is="ios">
+
+The trade-off is that iOS decides how often to check. When the app isn't open, **there are usually several hours between checks**, so this doesn't suit urgent mail you're waiting for. When you open TigerDuck, it checks right away, and it keeps updating while you're on the School Mail page.
+
+If the system's **Background App Refresh** is off, or Low Power Mode is on, background checks stop, and TigerDuck checks only when you open the app.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+When the app isn't open, TigerDuck checks about every 15 minutes. This needs the **Exact alarms** permission. If you haven't allowed it, the notification settings show "Allow exact alarms so TigerDuck can check for mail on time."
+
+</Platform>
+
+<Platform is="ios android fdroid">
+
+The switch is in **Settings** > **Notifications** > **New mail notifications**. It's on by default after you sign in to School Mail. When more than 5 new emails arrive at once, they're combined into one notification that tells you how many there are.
+
+:::info[If you get "School mail sign-in failed"]
+
+If you've changed your password, the school's mail server refuses the sign-in. TigerDuck notifies you with "School mail sign-in failed", then **stops checking for new mail**. If it kept trying the wrong password, the school might lock your account, and you couldn't even use campus Wi-Fi. To start the checks again, open TigerDuck and sign in to School Mail with your new password.
+
+:::
+
+</Platform>
+
+<Platform is="mac">
+
+The Mac has no School Mail, so it has no new mail notifications either.
+
+</Platform>
+
+### Choose which mail doesn't notify you {/* #mail-mute */}
+
+<Platform is="ios android fdroid">
+
+School mailboxes often get a lot of announcement mail. Instead of turning notifications off completely, you can silence only the mail that isn't important. It still appears in your mailbox as usual.
+
+| Setting | Default | What it does |
+|---|---|---|
+| Quiet hours | Off | You aren't notified about mail that arrives during this time. When you turn it on, it starts out as every day from 23:00 to 07:00 |
+| NTUST Bulletin Board | Off | You aren't notified about mail sent by the school's bulletin board |
+| Moodle submission receipts | Off | You aren't notified about the confirmation mail Moodle sends after you submit an assignment |
+| Custom mute rules | None | You choose which mail doesn't notify you, by sender, recipient, or subject |
+
+When quiet hours end, you **don't get the notifications you missed**, so remember to open your mailbox in the morning and take a look.
+
+These settings are stored only on this device, and they go back to the defaults after you sign out of School Mail.
+
+</Platform>
+
+<Platform is="mac">
+
+The Mac has no new mail notifications, so there's nothing to set.
+
+</Platform>
+
+## Live Activities and Live Updates {/* #live-activities */}
+
+Before class, during class, and when an assignment is almost due, a card that updates itself appears on your lock screen. On iPhone it's called a Live Activity, and on Android it's called a Live Update. [Live Activities and Live Updates](./live-activities.mdx) explains how to use them and set them up.
+
+## Moodle notifications {/* #moodle */}
+
+<Platform is="ios android fdroid">
+
+**Settings** > **Notifications** > **Moodle notifications** is different from the kinds above. It changes **your notification preferences on Moodle**, such as which things Moodle emails you about. Moodle sends these notifications, and TigerDuck has nothing to do with them.
+
+Normally you can change these only in the preferences on the Moodle website. Changes you make here are saved straight to Moodle, so the settings on the website change too. Gray items are locked on Moodle and can't be changed.
+
+</Platform>
+
+<Platform is="mac">
+
+The Mac doesn't have this page. Change these settings on your phone or on the Moodle website.
+
+</Platform>
+
+## Notifications from the developers and about your account {/* #server */}
+
+<Platform is="ios android">
+
+**Receive additional server notifications** is for notifications that the developers send from time to time. They don't include ads or spam. The switch is in **Settings** > **TigerSync**, not in the notification settings, and it's on by default. You get these even if you aren't signed in.
+
+</Platform>
+
+<Platform is="ios">
+
+**Account and sync problems** are reminders that your sign-in has stopped working, and they have no switch. When you get one, take care of it. Otherwise the server can't get your new assignments, and your due reminders stop too:
+
+| Notification | What happened |
+|---|---|
+| Background sync paused | The connection to Moodle has expired, and the server can't update your assignments anymore |
+| TigerSync paused | This device's sign-in on TigerDuck's server is no longer valid, and the app can't restore it by itself |
+
+The fix is the same for both: open TigerDuck and sign in again. "TigerSync paused" is sent only during the day, at most once every seven days.
+
+</Platform>
+
+<Platform is="fdroid">
+
+The F-Droid version doesn't get notifications sent by the server. **Receive additional server notifications** in **Settings** > **TigerSync** is grayed out.
+
+</Platform>
+
+<Platform is="mac">
+
+The Mac doesn't get these notifications.
+
+</Platform>
+
+## Sound and vibration {/* #sound */}
+
+<Platform is="ios">
+
+Notifications use the system's default sound, and TigerDuck has no sound settings. To turn the sound off, go to **Notifications** in the system **Settings** app, choose TigerDuck, and change it there.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+Android splits TigerDuck's notifications into several channels. You can set the sound and vibration of each one separately, or turn it off completely. Change them on TigerDuck's notification page in the system settings:
+
+| Channel | What it's for |
+|---|---|
+| Assignment due reminders | Reminders when an assignment is almost due |
+| School bulletins | Announcements that match your rules |
+| School mail | New mail |
+| Live Updates | Countdown cards for classes and assignments |
+| Server notifications (sound), Server notifications (silent) | Extra notifications from the developers |
+| System notifications | Account and sync problems |
+
+For example, if you want assignment reminders to make a sound and announcements to stay quiet, set **School bulletins** to silent. You don't have to turn announcements off in TigerDuck.
+
+To choose whether Live Updates make a sound, go to **Settings** > **Notifications** > **Notification switches and settings** > **Live Updates** and change the options under **Sound**. By default, **Class starting soon** and **Assignment warning** make a sound, and **In class** doesn't.
+
+:::info[The "Vibration" setting has nothing to do with notifications]
+
+**Vibration** in **Settings** > **Other settings** changes the haptic feedback you feel while you use the app, such as when you switch tabs or pull to refresh. To change how notifications vibrate, use the channel settings in the system.
+
+:::
+
+</Platform>
+
+<Platform is="mac">
+
+The Mac doesn't send notifications, so it doesn't have these settings.
+
+</Platform>
+
+## If a notification doesn't arrive {/* #troubleshooting */}
+
+First make sure that [notification permission](#permission) is on, then find the kind that didn't arrive below.
+
+### An assignment reminder didn't appear {/* #missing-assignment */}
+
+<Platform is="ios">
+
+Check these in order:
+
+:::steps
+
+1. **Make sure Sync course information is on**
+
+   It's in **Settings** > **TigerSync**. After you sign out and sign in again, it's off, and you have to turn it on yourself. This one is easy to miss.
+
+2. **Make sure All courses, Assignments, and Assignment due reminders are all on in Synced content**
+
+3. **Check whether TigerSync status shows an error**
+
+   If it shows "Auto sign-in failed", tap **Sign in again**.
+
+4. **Make sure that reminder time is selected**
+
+   Look in **Settings** > **Notifications** > **Assignment due reminders**.
+
+:::
+
+If all of these are fine, the reminder may have been canceled during the [check before sending](#assignment-check). For example, the assignment was already marked as complete, or Moodle couldn't be reached at that moment.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+Check these in order:
+
+:::steps
+
+1. **Make sure Assignment due reminders is on and that reminder time is selected**
+
+   Look in **Settings** > **Notifications** > **Assignment due reminders**.
+
+2. **Make sure Exact alarms and Background activity restriction are both green**
+
+   Look in **Settings** > **Notifications** > **Notification permission settings**.
+
+3. **Make sure the system's Assignment due reminders channel isn't turned off**
+
+   It's on TigerDuck's notification page in the system settings.
+
+4. **Open TigerDuck and update your assignments once**
+
+   For an assignment that was posted a short time ago, reminders are scheduled only after your phone has updated.
+
+:::
+
+If all of these are fine, the reminder may have been canceled during the [check before sending](#assignment-check). For example, the assignment was already marked as complete, or your phone had no network at that moment.
+
+</Platform>
+
+<Platform is="mac">
+
+The Mac doesn't remind you about assignments. Turn on due reminders on your phone.
+
+</Platform>
+
+### A reminder came too late {/* #late */}
+
+<Platform is="ios">
+
+It's normal for new mail notifications to be a few hours late, because iOS decides how often to check. See [New mail notifications](#mail). Due reminders are pushed by the server. If your device has no network at the time, you get the reminder once it's connected again, but if the deadline has already passed by then, the reminder isn't sent.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+Check the power-saving settings first. Turn on **Exact alarms**, then change TigerDuck's battery usage to unrestricted. [Exact alarms and background activity restriction](#android-power) explains how.
+
+</Platform>
+
+<Platform is="mac">
+
+The Mac doesn't send notifications, so it doesn't have this problem.
+
+</Platform>
+
+### An announcement notification didn't appear {/* #missing-bulletin */}
+
+<Platform is="ios android">
+
+First check whether you've created any rules. Open **Settings** > **Notifications** > **Bulletin notifications**, and make sure that push notifications are on, that the list has at least one rule, and that the rule isn't marked **Disabled**. If you've changed to a new phone, your rules don't come with you, and you need to set them up again.
+
+</Platform>
+
+<Platform is="fdroid mac">
+
+This version doesn't support push notifications for announcements. Open the announcements page to read them.
+
+</Platform>
+
+## Questions and answers {/* #faq */}
+
+:::qa[Why did I get a reminder for an assignment I already submitted?]
+
+First check on Moodle whether the assignment's status is "Submitted". An assignment that's still a draft counts as not submitted. If you're sure you've submitted it, go back to TigerDuck and update your assignments once, and the status changes.
+
+:::
+
+:::qa[I also get reminders for assignments that don't need a file. What can I do?]
+
+Some assignments are only there for the teacher to record grades, so there was never anything to upload. Mark the assignment as complete or ignore it, and you won't be reminded again.
+
+:::
+
+<Platform is="ios">
+
+:::qa[Can I get only assignment reminders without turning on TigerSync?]
+
+No. The server sends the reminders, and without your class table and assignments, it doesn't know when to remind you. If you don't want to sync, open the [assignment list](./assignments.mdx#read) and check it yourself. Assignments you haven't finished are sorted by due time.
+
+:::
+
+</Platform>
+
+:::qa[Will I be notified about a canceled class or a room change?]
+
+No. [Course changes](./class-table.mdx#changes) are marked on your class table, but you don't get a notification. Look at your class table before you head out and you'll know.
+
+:::
+
+:::qa[Will my phone and tablet both go off?]
+
+Yes, each device sends its own notifications. If you don't want both to go off, turn off TigerDuck's notifications in the system settings on one of them.
+
+<Platform is="ios android">
+
+If you turn off due reminders inside TigerDuck instead, that setting syncs through [TigerSync](./tigersync.mdx), and they turn off on the other device too.
+
+</Platform>
+
+:::
+
+:::qa[Will my watch get notifications?]
+
+TigerDuck on the watch doesn't send notifications itself. Whether your phone's notifications appear on your watch depends on the system settings of the phone and the watch.
+
+:::

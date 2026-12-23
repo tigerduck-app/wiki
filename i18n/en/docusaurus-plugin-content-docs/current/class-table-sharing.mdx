@@ -1,0 +1,361 @@
+---
+title: Share a class table
+description: How to send your class table to others as a QR code or a link, how to import someone else's, and what data a share code contains.
+source: 6757899ed6ac
+---
+
+When you want to compare free periods with a classmate or find a time to discuss a report, you can turn your class table into a QR code or a link and send it. Once they import it, your class table appears in their TigerDuck, and they can switch to it at any time.
+
+A share code never expires, and you don't need TigerSync to make or import one. It records your class table at the moment you create it and doesn't change when you add or drop courses later. If you want someone to always see your latest class table, see [Pen pals](./pen-pals.mdx).
+
+## Make a share code {/* #make */}
+
+<Platform is="ios">
+
+:::steps
+
+1. **Open the export page**
+
+   Go to **Settings** > **Pages** > **Class table** and tap **Export class table**.
+
+2. **Choose a semester**
+
+   Tap **Semester** and choose one semester, or choose **All semesters**.
+
+3. **Send it**
+
+   Let the other person scan the QR code on your screen, or tap **Copy link** at the top right and paste the link into a chat.
+
+:::
+
+:::warning["Share class table" on the class table page is a different feature]
+
+**Share class table** in **More actions** on the class table page opens the invitation QR code for [Pen pals](./pen-pals.mdx). It expires after 10 minutes and only takes effect when both people agree. To make a share code that you can use for a long time and that anyone can import, use **Export class table** in the settings.
+
+:::
+
+</Platform>
+
+<Platform is="mac">
+
+:::steps
+
+1. **Open the share window**
+
+   On the class table page, click **Share class table** in the toolbar.
+
+2. **Choose a semester**
+
+   Click **Semester** and choose one semester, or choose **All semesters**.
+
+3. **Send it**
+
+   Let the other person scan the QR code on your screen, or click **Copy link** and paste the link into a chat.
+
+:::
+
+</Platform>
+
+<Platform is="android fdroid">
+
+:::steps
+
+1. **Open the share page**
+
+   On the class table page, tap **More actions** at the top right and choose **Share class table**.
+
+2. **Choose a semester**
+
+   Tap **Semester** and choose one semester, or choose **All semesters**.
+
+3. **Send it**
+
+   Let the other person scan the QR code on your screen, or tap **Copy link** and paste the link into a chat.
+
+:::
+
+</Platform>
+
+If you only want to find a time to meet this semester, the current semester is enough. **All semesters** also includes your past class tables, which is useful for students in lower years who want to see the order you took your courses in. It includes at most the 24 most recent semesters.
+
+Courses you added yourself are shared too, but courses you deleted from the class table aren't. So before you share, take a look at the class table for that semester: the courses you see there are the courses the other person gets. Club activities aren't included in a share code.
+
+### Compatible with TAT {/* #tat */}
+
+**Compatible with TAT** switches to the share code format of another app, "TAT". **Turn it on only if the other person uses TAT**. If they use TigerDuck, leave it off.
+
+| | Regular share code | Compatible with TAT |
+|---|---|---|
+| What the other person can import it with | TigerDuck | TAT and TigerDuck |
+| Semesters | One semester or all semesters | One semester only |
+| Contents | Student ID, course codes, time shared | Student ID, course codes, weekdays and periods of the classes |
+| If they don't have the app installed | They see a page for downloading TigerDuck | TigerDuck's page doesn't open |
+| Checks whether the content is damaged | Yes | No |
+
+You can't turn on this switch when **All semesters** is selected. The TAT format also has no room for course codes that aren't nine characters long, so those courses are skipped.
+
+It works the other way around too: TigerDuck can import a QR code that a classmate made with TAT.
+
+## What's in a share code {/* #contents */}
+
+A share code contains only these items:
+
+- Your student ID
+- The semesters you chose, and the course codes in each one
+- The time you created the share code
+
+Course names, class times, and classrooms aren't in it, and neither are the course names and colors you changed. When the other person imports it, TigerDuck uses the course codes to look these details up in the school's public course search system.
+
+This keeps the QR code small. Share codes are often captured in screenshots, forwarded, or scanned from across a table. The more data a QR code holds, the denser its squares are and the harder it is to scan. Course names and classrooms have to be looked up anyway, and the times come back in the same lookup, so they don't need to take up space.
+
+:::danger[Anyone who has the link can see your student ID]
+
+Your student ID is written directly in the share code, and anyone can read it without signing in. **A share code doesn't expire, and you can't take it back**. Once you send it to a group or post it in a public place, anyone can see your student ID and which courses you take. If you only want certain people to see it, let them scan the QR code on your screen, or use [Pen pals](./pen-pals.mdx) instead.
+
+:::
+
+## If the other person doesn't have TigerDuck {/* #without-app */}
+
+Share links start with `share.tigerduck.app`. If TigerDuck is installed on the phone, tapping the link opens the app. If it isn't, a share page opens in the browser and shows:
+
+- Your student ID
+- Which semesters you shared, and how many courses there are in total
+- When you shared it
+
+The page doesn't show course names or what the class table looks like. To see the class table, they still have to install TigerDuck.
+
+:::info[Open the link again after installing]
+
+App stores don't pass the share code on to a newly installed app. After the other person installs TigerDuck and signs in, ask them to go back to the chat and tap the same link again.
+
+:::
+
+If you open the link on a computer, the page shows a QR code. Scan it with a phone to continue.
+
+Apps such as LINE and Instagram have their own built-in browsers, which can't always open TigerDuck. When someone taps the link in LINE, the page switches to the phone's browser automatically. In other apps, a message asks them to open the page in the phone's browser themselves.
+
+<Platform is="android fdroid">
+
+On some phones, scanning a QR code with the camera opens the browser first instead of going straight to TigerDuck. If this happens, tap the button on the page to go to the app. The same page also has a button for the F-Droid version, so choose the version you have installed.
+
+</Platform>
+
+The share page doesn't send its content to a server. The student ID and courses are decoded in the other person's browser. When you paste the link into a chat, the preview only shows a fixed introduction and doesn't show your student ID.
+
+## Import someone else's class table {/* #import */}
+
+You may receive a QR code, a screenshot, or a link. You can import all three.
+
+<Platform is="ios">
+
+| What you have | What to do |
+|---|---|
+| A QR code on someone's screen | Touch and hold the **Home** tab at the bottom, choose **Scan**, then point the camera at the QR code |
+| A screenshot in your photos | Open the same scan screen and tap **Choose from photos** |
+| A link you copied | Open the same scan screen and tap **Enter link** |
+| A link in a chat | Tap the link |
+
+:::tip[You can also scan with the built-in camera]
+
+When the iPhone's **Camera** app scans a share code, it opens TigerDuck's import screen directly. This way, TigerDuck doesn't need camera permission.
+
+:::
+
+If you've removed **Home** from the tab bar, you don't have this menu. Instead, choose **Share class table** from **More actions** on the class table page, then tap **Scan** at the top left.
+
+</Platform>
+
+<Platform is="mac">
+
+| What you have | What to do |
+|---|---|
+| An image of a QR code | On the class table page, click **Add class table** in the toolbar and choose the image file |
+| A link in a chat | Click the link |
+
+The Mac app doesn't scan with the camera. If someone only shows you the QR code on their screen, ask them to send you a link or a screenshot instead.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+| What you have | What to do |
+|---|---|
+| A QR code on someone's screen | Touch and hold the **Class table** tab at the bottom, choose **Add class table**, then point the camera at the QR code |
+| A screenshot in your photos | Open the same scan screen and tap **Choose from photos** |
+| A link you copied | Open the same scan screen and tap **Enter link** |
+| A link in a chat | Tap the link |
+
+You can also open the same scan screen by choosing **Add class table** from **More actions** on the class table page.
+
+</Platform>
+
+Whichever way you use, TigerDuck asks you to confirm first and doesn't import anything on its own:
+
+:::steps
+
+1. **Check whose class table it is**
+
+   The screen shows the student ID, the semester, the number of courses, and the time it was shared.
+
+2. **Choose a nickname**
+
+   **Nickname** is filled in with the other person's student ID at first. Change it to a name you'll recognize.
+
+3. **Tap Import**
+
+   TigerDuck looks up the times and classroom of each course, then opens the other person's class table when it's done.
+
+:::
+
+You need an internet connection to import. If you see "Couldn't load course details", the course search system can't be reached for the moment. Tap **Retry** to try again.
+
+It's fine if you tap a link before you've signed in. TigerDuck remembers it and opens the import screen after you sign in. Don't close the app in the meantime, or you'll have to tap the link again.
+
+## Does an imported class table update? {/* #copy */}
+
+**An imported class table is a copy**. If the other person adds or drops a course later, the courses you see don't change. To catch up with their changes, ask them for a new share code:
+
+:::steps
+
+1. Scan their new share code.
+2. When a message says that it "is already imported", tap **Update**.
+
+:::
+
+TigerDuck knows from the student ID that this is the same person, so it replaces the old content. The nickname you chose and its place in the list stay the same.
+
+The details of the courses can still update. When you refresh while viewing someone else's class table, TigerDuck looks up the same courses again, so a new classroom or a new time shows up.
+
+You can only view someone else's class table. You can't add or delete courses, and you can't see their assignments or club activities.
+
+### Share code or pen pal? {/* #or-pen-pal */}
+
+| | Share code | Pen pals |
+|---|---|---|
+| Direction | One way: only your class table goes to the other person | Both ways: you see each other's |
+| After you add or drop courses | Stays as it was when you shared it | Updates automatically |
+| Needs TigerSync | No | Both people have to turn it on |
+| Can be taken back | No | You can remove a pen pal at any time |
+| How long it's valid | No time limit | The invitation is valid for 10 minutes |
+| Devices | iPhone, iPad, Mac, Android | Pair on iPhone and iPad, view only on Mac |
+
+## Manage imported class tables {/* #manage */}
+
+The gestures for switching are on the [Class table](./class-table.mdx#switch) page. This section explains how to organize the list.
+
+<Platform is="ios android fdroid">
+
+After you import your first class table, **Class tables** appears in **Settings** > **Pages** > **Class table**. It has three sections:
+
+| Section | What happens to the class tables in it |
+|---|---|
+| Double-tap rotation | They come up when you double-tap the **Class table** tab, and are also listed when you touch and hold it |
+| Long-press menu | They're only listed when you touch and hold the **Class table** tab |
+| Other | They're kept in **Other** at the bottom of the touch-and-hold menu, so you need one more tap to see them |
+
+Drag the handle on the right to change the order or to move a class table to another section. Put classmates you make plans with every day in **Double-tap rotation**, and class tables you only look at now and then in **Other**. The menu stays short, and double-tapping doesn't switch to them. Your own class table is always at the top and can't be moved.
+
+Tap a name to rename it, and swipe left on a row to delete it.
+
+</Platform>
+
+<Platform is="mac">
+
+Switch to the class table first, then click **More actions** in the toolbar and choose **Rename** or **Remove class table**. The Mac app doesn't have the **Class tables** list, so you can't change the order.
+
+</Platform>
+
+<Platform is="ios">
+
+While you're viewing someone else's class table, you can also choose **Rename** or **Remove class table** from **More actions**.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+While you're viewing someone else's class table, you can also choose **Rename** or **Delete user** from **More actions**. **Delete user** only deletes this class table from your phone and doesn't affect the other person.
+
+</Platform>
+
+:::warning[Signing out deletes all imported class tables]
+
+Imported class tables are only stored on this device. They aren't synced through TigerSync, and they aren't restored to a new phone from a backup. They're deleted when you sign out of the school system, and you have to ask people to share them with you again.
+
+:::
+
+### Show one in a widget {/* #widget */}
+
+The widgets for today's schedule and the weekly class table can show someone else's class table instead. If you often wait for the same classmate to finish class, put their class table on your home screen so you don't have to open the app to check. To add a widget and switch its class table, see [Widgets](./widgets.mdx).
+
+## Send an image instead {/* #image */}
+
+<Platform is="ios android fdroid">
+
+If the other person doesn't use TigerDuck and only wants a quick look at which days you have class, an image is easiest. On the class table page, choose **Export screenshot** from **More actions** to save the semester you're viewing as an image. For details, see [Export your class table](./class-table.mdx#export).
+
+The image shows the course names and times, and also the classrooms if you show them on your class table. The other person doesn't need to install any app. But an image can't be imported into TigerDuck, and they can't use it to switch between class tables or compare them.
+
+:::warning[Your student ID is at the top right of the image]
+
+**Export screenshot** prints your student ID at the top right of the image. Before you post it in public, crop it out or cover it with a photo editor.
+
+:::
+
+</Platform>
+
+<Platform is="mac">
+
+You can't export a class table as an image on the Mac for now. Use your phone, or use the Mac's own screenshot feature.
+
+</Platform>
+
+## Questions and answers {/* #faq */}
+
+:::qa[Can a share code be used more than once?]
+
+Yes. Many people can import the same share code, and it doesn't expire, so you don't have to create a new one for each person. You only need to make another one when you've added or dropped courses and want to give others your new class table.
+
+:::
+
+:::qa[Will I know who imported my class table?]
+
+No. The import happens on the other person's device. TigerDuck doesn't notify you, and there's no list you can check.
+
+:::
+
+:::qa[Why do I see "Couldn't import the class table"?]
+
+The line below it tells you the reason:
+
+| Message | What to do |
+|---|---|
+| The share code is damaged or has been changed | The link may not have been copied in full. Ask the other person to send it again |
+| No class table share code was found in the image | The image is too blurry, or the QR code was cropped. Ask the other person to take another screenshot |
+| This is your own class table | The student ID in the share code is the same as the account you're signed in to. You don't need to import it |
+| This share code needs a newer version of the app | Update TigerDuck first, then import it again |
+
+Old share codes made with TigerDuck 2.4 to 2.6 can no longer be imported. Ask the other person to create a new one with the current version.
+
+:::
+
+:::qa[Does a share code prove whose class table it is?]
+
+No. A share code is only checked for damaged content. There's no way to confirm who made it. If you get a share code and don't know where it came from, don't assume from the student ID alone that it was sent by that person.
+
+:::
+
+:::qa[What if the other person gets a new student ID after I import their class table?]
+
+TigerDuck tells people apart by their student ID, so a new student ID becomes a separate class table and doesn't replace the old one. Delete the old one yourself.
+
+:::
+
+<Platform is="android fdroid">
+
+:::qa[I scanned a classmate's QR code, and it says I need a newer version?]
+
+Your classmate's iPhone may be showing a pen pal invitation, not a share code. The Android app doesn't have pen pals yet. Ask your classmate to go to **Settings** > **Pages** > **Class table** > **Export class table** and let you scan that QR code.
+
+:::
+
+</Platform>

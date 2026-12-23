@@ -1,0 +1,49 @@
+---
+title: live-updates-compat
+description: A library that makes the same Android Live Update display correctly on phones from different brands.
+source: 8ad0aace3178
+---
+
+Each brand's system draws Android 16 Live Updates differently: some don't read the countdown timer, some need vendor-specific fields, and some have the switch off by default. With this library, the app describes a notification once and the library handles the differences between models. TigerDuck for Android uses it, and other apps can too.
+
+The library only posts or removes what the app asks for; your app decides when to show something and what to show. When a countdown ends, the system removes the notification automatically, so that the countdown doesn't go negative while the background process is frozen.
+
+| Item | Details |
+|---|---|
+| Language | Kotlin |
+| License | Apache-2.0 |
+| Version | 0.3.0, the API may change before 1.0; minSdk 23 |
+| Distribution | Maven Central |
+| Repository | [tigerduck-app/live-updates-compat](https://github.com/tigerduck-app/live-updates-compat) |
+
+## Use it in your project {/* #use */}
+
+```kotlin
+dependencies {
+    implementation("app.tigerduck:live-updates-compat:0.3.0")
+}
+```
+
+```kotlin
+val update = LiveUpdate(
+    id = 1,
+    channelId = "live_updates",          // a channel your app has already created
+    title = "Data Structures",
+    text = "In class · 09:10–12:10",
+    countdownTo = classEnd.toEpochMilli(),
+    icon = LiveUpdateIcon(R.drawable.ic_notification),
+)
+
+LiveUpdates.post(context, update)
+LiveUpdates.cancel(context, id = 1)
+```
+
+`LiveUpdates.support(context)` tells you whether the user has to turn on a switch on this phone. Your app still requests the `POST_NOTIFICATIONS` permission itself. For Xiaomi, OPPO, vivo, Honor and similar brands, only the international versions of their systems are covered.
+
+## Before you make changes {/* #before */}
+
+Send PRs to `dev`. A merge into `main` releases the version in `gradle.properties`. What is needed most is test results from more phone models.
+
+## Documentation {/* #docs */}
+
+[README](https://github.com/tigerduck-app/live-updates-compat/blob/main/README.md), [CHANGELOG](https://github.com/tigerduck-app/live-updates-compat/blob/main/CHANGELOG.md).

@@ -1,0 +1,28 @@
+---
+title: tigerduck-app-android
+description: The TigerDuck app for Android and Wear OS.
+source: 6d865800a5f4
+---
+
+The Android phone app and the Wear OS app. The code is split into three Gradle modules: `app`, `wear` and `shared`. The phone app has two flavors, `play` and `fdroid`; the Wear OS app ships only with the Play version.
+
+It and the [Apple version](./tigerduck-app.mdx) are separate native implementations. Their features and behavior are kept as close as possible, and they share translations and short names. The `shared` module holds class table logic that both the phone and the watch need, such as working out the next class. As for notifications, the phone schedules assignment due reminders itself, while announcement and sync notifications reach the `play` version through the backend.
+
+| Item | Details |
+|---|---|
+| Language | Kotlin, Jetpack Compose |
+| License | AGPL-3.0 |
+| Version | 4.1.1 released, 4.2.0 on `dev`; requires Android 10 or later |
+| Distribution | Google Play, F-Droid, GitHub Releases |
+| Repository | [tigerduck-app/tigerduck-app-android](https://github.com/tigerduck-app/tigerduck-app-android) |
+
+## Before you make changes {/* #before */}
+
+- **Upgrade safety**: persisted data classes are read with Gson. A new non-null field can still be null when an old cache is read, even if it has a default value, and this has caused crashes after an upgrade in the past. Read [CLAUDE.md](https://github.com/tigerduck-app/tigerduck-app-android/blob/dev/CLAUDE.md) before you change a data model.
+- `fdroid` can't use Firebase or Google Play Services; code that does goes in `app/src/play/`.
+- After you change dependencies, regenerate the license list and commit it.
+- Discuss a PR on Discord before you open it, and don't change the version number.
+
+## Documentation {/* #docs */}
+
+[README](https://github.com/tigerduck-app/tigerduck-app-android/blob/dev/README.en.md), [CONTRIBUTING.md](https://github.com/tigerduck-app/tigerduck-app-android/blob/dev/CONTRIBUTING.md), [debug/DEBUG.md](https://github.com/tigerduck-app/tigerduck-app-android/blob/dev/debug/DEBUG.md).

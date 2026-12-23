@@ -1,0 +1,36 @@
+---
+title: moodle-selfhost
+description: Run a Moodle of the same version as NTUST's on your own computer, for development and testing.
+source: 1a4bacd35882
+---
+
+Students have no admin rights on NTUST's Moodle, so they can't create test courses or fill in data. This repository uses Docker to run a local Moodle pinned to the version that NTUST uses, over HTTPS. You can create courses, assignments, forums and grades in all kinds of states, for testing the two apps and the backend. It is for development only; don't put it on the internet.
+
+Outgoing notification and password reset emails are caught by a local Mailpit and never really sent. The seed data imitates NTUST's student IDs, course codes and various assignment states; running the seed again replaces all of it.
+
+| Item | Details |
+|---|---|
+| Language | Shell, PHP |
+| License | MIT |
+| Version | Moodle 4.5.15+ |
+| Deployment | The developer's own computer |
+| Repository | [tigerduck-app/moodle-selfhost](https://github.com/tigerduck-app/moodle-selfhost) |
+
+## Get started {/* #start */}
+
+```bash
+git clone --recurse-submodules https://github.com/tigerduck-app/moodle-selfhost.git
+cd moodle-selfhost
+./moodle up
+./moodle seed
+```
+
+## Before you make changes {/* #before */}
+
+- Sign-in works differently from NTUST: here it is Moodle's own form, without the school's SSO.
+- The Android debug build can connect with `./moodle app android`; iOS doesn't have this switch yet.
+- Don't put in any real data or tokens from NTUST's Moodle.
+
+## Documentation {/* #docs */}
+
+[README](https://github.com/tigerduck-app/moodle-selfhost/blob/main/README.en.md) and [docs/](https://github.com/tigerduck-app/moodle-selfhost/tree/main/docs).

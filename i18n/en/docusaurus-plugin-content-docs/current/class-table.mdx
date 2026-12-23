@@ -1,0 +1,458 @@
+---
+title: Class table
+description: Which systems TigerDuck's class table comes from, why it connects to them, and how to edit, switch, and export class tables.
+source: 235dc2660b58
+---
+
+After you sign in to the school system, TigerDuck builds your class table for this semester and every past one, so you don't have to type in a single course. You can rename courses, change their colors, add courses you'd like to sit in on, put club activities on the same table, or export the whole class table to another calendar.
+
+<Simulator screen="class-table" alt="The class table page, showing a week of courses and classrooms">Tap the **Class table** tab at the bottom</Simulator>
+
+## Where your class table comes from {/* #sources */}
+
+The first time you sign in, TigerDuck connects to several school systems. No single place at the school holds your complete class table. Each system knows only part of it, so TigerDuck has to piece their data together.
+
+| System | What TigerDuck learns from it |
+|---|---|
+| Course selection system | Which courses you are actually enrolled in this semester |
+| Grades system | Which courses you took in each past semester |
+| Moodle | Current information such as course announcements, materials, and the member list |
+| Course search system | The times, classroom, instructor, and credits of each course |
+
+### Why it connects to the course selection system {/* #why-selection */}
+
+During the add/drop period, your class table can change at any time, but the courses on Moodle aren't updated live. A course you just added or dropped may not show up there right away. The course selection system records what you're really enrolled in, so the class table for the current semester follows it.
+
+### Why it connects to the grades system {/* #why-transcript */}
+
+The course selection system only shows the semester that is currently open for selection. It doesn't show past ones.
+
+Moodle does keep past courses, but only the ones NTUST offers. If you've taken courses in the NTU System (NTU, NTNU and NTUST), the ones you took at NTU or NTNU don't appear on Moodle.
+
+The grades system lists every course you've taken, including NTU System courses. TigerDuck has to read this data to work out what your past class tables looked like.
+
+### Why it connects to Moodle {/* #why-moodle */}
+
+Everything current about a course is on Moodle, such as announcements, materials, assignments, the member list, and the forums. Once Moodle is connected, you can open a course on your class table and see all of this, without opening a web page and finding the course again.
+
+### Why it also checks the course search system {/* #why-course-query */}
+
+The systems above tell TigerDuck which courses you take. To find the weekday, periods, and classroom of each one, it looks them up one by one in the school's public course search system. This step doesn't need your account.
+
+:::info[Where your password goes]
+
+Your school system password is stored encrypted on your device, and the app signs in to the school directly. **Your password isn't sent to TigerDuck's server**. Your grades are also stored only on your device.
+
+When you sign in, the app sends your student ID, your Moodle access token, and device information to TigerDuck's server to create your TigerDuck account. The [privacy policy](https://tigerduck.app/privacy-policy) lists the data the server keeps.
+
+:::
+
+## The first time you sign in {/* #first-sign-in */}
+
+:::steps
+
+1. **Sign in to the school system**
+
+   Use your student ID and your school system password. Moodle, the course selection system, and the grades system all use the same account, so you only sign in once.
+
+2. **TigerDuck builds this semester's class table**
+
+   TigerDuck gets the courses you're enrolled in from the course selection system, then looks up the times and classroom of each one.
+
+3. **Past semesters are added in the background**
+
+   Starting from the year you entered the school, TigerDuck downloads the class table of every semester and stores it on your device. After that, you see the content right away when you switch semesters.
+
+:::
+
+:::tip[You switched to a past semester and it's empty?]
+
+Right after you sign in, past semesters are still downloading in the background. Every course in every semester has to be looked up once, so the more courses you've taken, the longer it takes. Look at the current semester first, then switch back a little later.
+
+:::
+
+## Update your class table {/* #refresh */}
+
+<Platform is="ios android fdroid">
+
+Each time you open the app, TigerDuck updates the class table for the current semester. If you've just added or dropped a course and want to see the result right away, pull down on the class table page to fetch it again.
+
+Tap the semester at the top left to switch to another one. Every semester since you entered the school is there.
+
+While the class table updates, a small dot appears next to the title. It disappears when the update is done. If the dot turns red, a system can't be reached. Tap the dot to see whether the problem is with the course selection system, the grades system, Moodle, or TigerSync.
+
+</Platform>
+
+<Platform is="mac">
+
+Each time you open the app, TigerDuck updates the class table for the current semester. If you've just added or dropped a course and want to see the result right away, click **Refresh** or press <kbd>⌘</kbd> <kbd>R</kbd> to fetch it again.
+
+Click the semester in the toolbar to switch to another one. Every semester since you entered the school is there. A manual update only updates the current semester.
+
+</Platform>
+
+:::info[When a school system is down for maintenance]
+
+When a school system can't be reached, your class table keeps the content from the last update and doesn't go blank. Update it again once the system is back.
+
+:::
+
+## Read the class table {/* #read */}
+
+<Platform is="ios android fdroid">
+
+The class table for the current semester shows the **seven days starting today**. If today is Wednesday, the Monday and Tuesday columns already show next week's classes. This way, cancelled classes and room changes in the next few days can be marked on the right date.
+
+A horizontal line marks the current time, and "W5" at the top left means week 5 of the semester.
+
+</Platform>
+
+### Course changes {/* #changes */}
+
+When an instructor announces a cancelled class, a room change, or an exam on Moodle, the class table marks it, so you don't have to go through the announcements one by one.
+
+<Platform is="ios android fdroid">
+
+| Change | How it looks on the class table |
+|---|---|
+| Cancelled class | The color fades, and the course name is crossed out |
+| Room change, new time, or online class | The text changes color, with a small icon next to it |
+| Assessment (exam, quiz, or whole-class presentations) | A dashed line under the course name |
+| Note | A speech bubble icon at the top right |
+
+Tap the course to see what changed.
+
+</Platform>
+
+<Platform is="mac">
+
+The class table on the Mac marks room changes and assessments. It doesn't show cancelled classes, new times, or notes for now, so check those on your phone.
+
+</Platform>
+
+These changes come from the course's announcements on Moodle. TigerDuck's server checks the announcements regularly, and a program finds what affects your classes and marks it on the class table. The server can only read a course's announcements if a student in that course has TigerSync turned on.
+
+Courses with recent announcements are checked about once an hour. Courses that haven't had an announcement for a long time may be checked only once a day, so a new announcement doesn't show up right away.
+
+:::warning[For important changes, read the announcement too]
+
+A program works out the changes, so it can miss some or get them wrong. For important things such as exams and cancelled classes, go by the instructor's announcement.
+
+:::
+
+## View a course {/* #course */}
+
+Tap or click a course to open its details:
+
+- Class times, classroom, instructor, credits, and enrollment
+- Assignments you haven't submitted yet
+- Announcements, materials, assignments, grades, members, and forums from Moodle
+- The syllabus (it only appears when the school provides one)
+
+:::tip[One tap to copy]
+
+In the details, tap the classroom, the instructor, or the course code to copy it to the clipboard. You don't have to type it again when you email the instructor or fill in a form.
+
+:::
+
+If two courses are at the same time, tapping that cell first asks which one you want to see.
+
+## Edit a course {/* #edit */}
+
+<Platform is="ios android fdroid">
+
+Touch and hold a course to open a menu where you can rename it, change its color, ignore its assignments, or delete it.
+
+</Platform>
+
+<Platform is="mac">
+
+Right-click a course to open a menu where you can rename it, change its color, ignore its assignments, or delete it. When you're viewing another semester, you can only change the color.
+
+</Platform>
+
+The names and colors you change are kept, and later updates to the class table don't overwrite them.
+
+### Ignore a course's assignments {/* #ignore-assignments */}
+
+You may not need reminders for some courses, such as one you only sit in on. Once you ignore a course's assignments, you no longer get reminders for the ones it has now or for any the instructor adds later. This option only appears in the current semester.
+
+<Platform is="ios mac">
+
+In the menu, choose **Ignore all course assignments**. To undo this, choose **Stop ignoring course assignments** in the same menu.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+In the menu, choose **Ignore assignments**. To undo this, choose **Stop ignoring assignments** in the same menu.
+
+</Platform>
+
+For the assignment list and other ways to mark assignments, see [Assignments and Moodle](./assignments.mdx).
+
+### Delete a course {/* #delete */}
+
+Deleting a course only removes it from your class table in TigerDuck. It doesn't affect your enrollment at the school. A deleted course doesn't come back when the class table updates.
+
+:::warning[TigerDuck doesn't ask you to confirm]
+
+The course is deleted as soon as you choose **Delete**. If you delete the wrong one, use [Add a course](#add) to put it back.
+
+<Platform is="ios android fdroid">
+
+If you've deleted a lot of courses, it's faster to [reset your class table](#reset).
+
+</Platform>
+
+:::
+
+## Add a course {/* #add */}
+
+You can add a course to your class table yourself, such as one you want to sit in on or one you're still thinking about taking, to see whether the times fit.
+
+<Platform is="ios android fdroid">
+
+Tap **More actions** at the top right, choose **Add course**, then enter a course code, a course name, or an instructor's name. Tap a search result to add it to your class table, and tap it again to undo this.
+
+</Platform>
+
+<Platform is="mac">
+
+Click **Add course** in the toolbar, then enter a course code, a course name, or an instructor's name. Click a search result to add it to your class table, and click it again to undo this.
+
+</Platform>
+
+:::danger[Adding a course here doesn't enroll you in it]
+
+Courses you add here only appear in TigerDuck. **TigerDuck doesn't enroll you in them**. To really enroll, you still have to use the school's course selection system.
+
+:::
+
+### Find courses with filters {/* #filters */}
+
+| Filter | What it does |
+|---|---|
+| Hide conflicts | Lists only courses that don't conflict with your current class table |
+| Periods | Finds only courses at certain times. **Select free periods** picks all your free periods at once |
+| Department, Level | Finds only courses from one department, or only undergraduate or graduate courses |
+| General education, GE type | Finds only general education (GE) courses. You can also choose a type |
+| EMI courses | Finds only courses taught entirely in English |
+| Intensive courses | Finds only courses taught in an intensive format |
+| Exclude NTU System courses | Leaves out courses at NTU and NTNU |
+
+:::tip[Want to fill a free period with a GE course?]
+
+Turn on **Hide conflicts** and **General education**, then choose the GE type you still need. What's left are the GE courses that fit your class table.
+
+:::
+
+You can also add a course that conflicts with another. The search result shows which course it conflicts with. One period holds at most two courses, and if you try to add a third, you see "Unable to add".
+
+## Switch class tables {/* #switch */}
+
+Besides your own class table, TigerDuck can hold other people's. When you want to find a time to eat together or discuss a report, switch to theirs to see whether they have class.
+
+<Platform is="ios mac">
+
+You can switch to two kinds of class tables: the ones you imported with a share code, and the ones your pen pals share with you.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+First import a class table with the share code a classmate gives you. After that, you can switch to it.
+
+</Platform>
+
+<Platform is="ios android fdroid">
+
+The fastest way is to use the **Class table** tab at the bottom of the screen:
+
+| Gesture | Result |
+|---|---|
+| Touch and hold the **Class table** tab | Lists all class tables so you can choose one |
+| Double-tap the **Class table** tab while on the class table page | Goes back to the last class table you viewed |
+| Double-tap again within 1.5 seconds | Moves on to the next class table in order |
+
+You decide which class tables double-tapping goes through. Go to **Settings** > **Pages** > **Class table** > **Class tables**, drag the people you check often to **Double-tap rotation**, and put the ones you only check now and then in **Long-press menu** or **Other**.
+
+:::info
+
+Double-tapping only works when you're already on the class table page. From another tab, it only opens the class table.
+
+:::
+
+</Platform>
+
+<Platform is="mac">
+
+Once you have someone else's class table, a name appears to the right of the title. Click it to choose which class table to view.
+
+</Platform>
+
+You can only view other people's class tables, not edit them. To send your class table to a classmate or import one, see [Share a class table](./class-table-sharing.mdx).
+
+## Club activities {/* #clubs */}
+
+<Platform is="ios android fdroid">
+
+After you subscribe to a club, its club sessions, meetings, and events appear on the same class table as your courses, so you can see at a glance whether you have something on in the evening.
+
+:::steps
+
+1. Tap **More actions** and choose **Subscribe to clubs**.
+2. Tap a club in the list to subscribe, and tap it again to unsubscribe.
+3. Drag your subscribed clubs to change their order, and tap a color swatch to change the color.
+
+:::
+
+If you don't want to go to one particular club session, touch and hold it and choose **Ignore activity**. It fades but doesn't disappear. If you change your mind, touch and hold it again to restore it.
+
+:::info[The club list won't open?]
+
+The school's club system has routine maintenance every day from 00:00 to 07:00, and the club list may not load during that time. Also, club activities are only added to the current semester, so you can't tap **Subscribe to clubs** when you've switched to another semester.
+
+:::
+
+</Platform>
+
+<Platform is="mac">
+
+The Mac app doesn't show club activities for now. Subscribe to clubs and view their activities on your phone.
+
+</Platform>
+
+## Export your class table {/* #export */}
+
+<Platform is="ios android fdroid">
+
+The export options are all in **More actions**. Which one to use depends on what you need it for:
+
+To let classmates see your class table in TigerDuck, see [Share a class table](./class-table-sharing.mdx).
+
+**Export screenshot** saves the semester you're viewing as an image. It's good for sending to family and friends or using as a wallpaper.
+
+**Export ICS** creates a calendar file that you can add to other calendars such as Google Calendar and Apple Calendar. Each course repeats every week until the last day of the semester, except on holidays, and the calendar also shows the classroom and the instructor.
+
+:::warning[An exported file doesn't update itself]
+
+The ICS file is your class table at the moment you export it. If you add or drop a course or a classroom changes later, the courses already in your other calendar don't change, and you have to export again. Club activities and course changes aren't included either.
+
+:::
+
+</Platform>
+
+<Platform is="mac">
+
+You can't export a class table on the Mac for now. Use your phone instead.
+
+</Platform>
+
+## Reset your class table {/* #reset */}
+
+<Platform is="ios android fdroid">
+
+If you've made a mess of your class table, or you want all the courses you deleted back at once, choose **Reset class table** from **More actions**. TigerDuck discards the changes you made to this semester and fetches it from the school again.
+
+:::danger[Resetting erases your changes]
+
+In the semester you're viewing, **the courses you added, the course names you changed, and the record of what you deleted are all lost**. Other semesters aren't affected.
+
+:::
+
+</Platform>
+
+<Platform is="mac">
+
+You can't reset a class table on the Mac for now. Use your phone instead.
+
+</Platform>
+
+## Display settings {/* #settings */}
+
+<Platform is="ios android fdroid">
+
+These options are in **Settings** > **Pages** > **Class table**. You can also get there from the class table page: open **More actions** and choose **Settings**.
+
+</Platform>
+
+<Platform is="mac">
+
+These options are under **Class table** in **Settings** > **General**.
+
+</Platform>
+
+| Setting | Default | What it does |
+|---|---|---|
+| Show classrooms | On | Shows the classroom in each cell |
+| Outline required courses | Off | Puts an outline around required courses so you can tell them from electives |
+| Show all periods | Off | Also lists the periods when you have no class |
+
+<Platform is="ios android fdroid">
+
+**Pin today's courses** is off by default. When you turn it on, the courses you have today are listed above the class table. If long course names take up several lines, or the text is too small to read, adjust **Course name size**.
+
+</Platform>
+
+## Questions and answers {/* #faq */}
+
+:::qa[Why isn't the course I just added showing up?]
+
+<Platform is="ios android fdroid">
+
+Pull down on the class table page to fetch it again.
+
+</Platform>
+
+<Platform is="mac">
+
+Press <kbd>⌘</kbd> <kbd>R</kbd> to fetch it again.
+
+</Platform>
+
+If it still isn't there, check the course selection system to see whether you got the course. The class table for the current semester follows the course selection system, so TigerDuck doesn't show a course that isn't there.
+
+:::
+
+:::qa[Do courses I took at NTU or NTNU show up?]
+
+Yes. NTU System courses from past semesters come from the grades system and appear on the same class table as your NTUST courses.
+
+:::
+
+<Platform is="ios mac">
+
+:::qa[Does a course stay on my class table after a late withdrawal (二次退選)?]
+
+No. Once the school's system marks the course as withdrawn, updating the class table removes it.
+
+:::
+
+</Platform>
+
+<Platform is="ios android fdroid">
+
+:::qa[Why can't I tap "Export ICS"?]
+
+This semester may not have start and end dates yet, or there may be no course on the class table with a scheduled time.
+
+:::
+
+</Platform>
+
+:::qa[Will the course names and colors I changed still be there on a new phone?]
+
+<Platform is="ios mac android">
+
+When TigerSync is on, course names, colors, and the courses you added or deleted are all synced. Sign in to the same account on the new phone and they come back.
+
+</Platform>
+
+<Platform is="fdroid">
+
+The F-Droid version doesn't have class table sync, so these changes are only stored on this phone.
+
+</Platform>
+
+:::

@@ -1,0 +1,28 @@
+---
+title: tigerduck-web
+description: The official TigerDuck website, tigerduck.app.
+source: 6b7748123d0d
+---
+
+The official website: feature introductions, the download page, an explanation of TigerSync, the privacy policy, and how to delete an account. The home page has a phone simulator that runs on demo data. The site is a purely static single-page application with no server-side code.
+
+Most users download the app from here. The public explanation of how data is handled, which is the privacy policy, is also on this site. A scheduled job regularly refreshes the list of contributors on the home page from the organization's repositories.
+
+| Item | Details |
+|---|---|
+| Language | TypeScript, React, Vite |
+| License | AGPL-3.0 |
+| Version | No versioned releases; `main` is the live version |
+| Deployment | Cloudflare Workers static assets, [tigerduck.app](https://tigerduck.app) |
+| Repository | [tigerduck-app/tigerduck-web](https://github.com/tigerduck-app/tigerduck-web) |
+
+## Before you make changes {/* #before */}
+
+- The interface text and the privacy policy are in `src/lib/messages.ts`, currently in Chinese and English. The policy must match what the code really does.
+- Store links always go through redirects such as `/download/apple` and `/download/android`; don't write a store URL directly.
+- The simulator's demo data and labels are copied from the app repository with `npm run sync-demo`.
+- Before you submit, run `npm run typecheck`, `npm test` and `npm run build`.
+
+## Documentation {/* #docs */}
+
+[README](https://github.com/tigerduck-app/tigerduck-web/blob/main/README.md), [AGENTS.md](https://github.com/tigerduck-app/tigerduck-web/blob/main/AGENTS.md).

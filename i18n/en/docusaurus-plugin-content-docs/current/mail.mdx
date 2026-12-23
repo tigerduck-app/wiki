@@ -1,0 +1,455 @@
+---
+title: School Mail
+description: "Read and send school mail in TigerDuck: how to sign in, search, and organize your mail, and why new mail notifications can come late."
+platforms: [ios, android, fdroid]
+source: a3ec2efa24d4
+---
+
+You can read, answer, and organize your school mail (Mail2000) right in TigerDuck, without opening the web version. After you sign in once, your phone notifies you when new mail arrives, so you don't have to keep signing in to the web version to wait for one email.
+
+<Simulator screen="mail" alt="The School Mail page, listing recently received mail">Tap the **Mail** tab at the bottom</Simulator>
+
+## Sign in to School Mail {/* #sign-in */}
+
+:::steps
+
+1. **Open the Mail tab**
+
+   If you haven't signed in yet, you see **Sign in to school mail** here. You can also sign in from **Settings** > **Account** > **School mail**.
+
+2. **Check the student ID and password**
+
+   If you're already signed in to the school system, TigerDuck fills in your student ID and your school system password for you. Many people use the same ones for their school mail.
+
+3. **Tap Sign in**
+
+   Once you're signed in, the same page lists your mail. You don't need to sign in again when you open the app later.
+
+:::
+
+### Why you sign in separately {/* #why-separate */}
+
+School mail is a separate system with its own sign-in. You set its password in the web version of the mailbox, and it isn't necessarily the same as your school system password. If you've ever changed only one of them, the two are different.
+
+TigerDuck fills in the password for you, but it doesn't submit it automatically. If the two passwords were different, signing in automatically would mean submitting a wrong password for you.
+
+:::warning[Don't keep trying passwords]
+
+If you enter a wrong password several times in a row, the school may **lock your account, and then you can't even use campus Wi-Fi**. When you see "Wrong student ID or password", first tap **Forgot your password? Go to mail.ntust.edu.tw**, check your password in the web version, then come back and sign in.
+
+:::
+
+### Where your password and mail are stored {/* #privacy */}
+
+Your mail password is encrypted and stored on your device. When you receive or send mail, your phone connects directly to the school's mail server. Your password, the content of your mail, and what you search for never go through TigerDuck's server.
+
+School Mail and the school system are two separate accounts. If you sign out of the school system, you stay signed in to School Mail, and the other way around.
+
+## Read mail {/* #read */}
+
+Tap an email to open it. This also marks it as read, and its notification disappears. If you want to deal with it later, you can mark it as unread again from **More actions**.
+
+While the School Mail page is open, it checks for new mail every 60 seconds. If you don't want to wait, pull down to update right away.
+
+### Folders {/* #folders */}
+
+You can switch folders above the list. Folders you created yourself in the web version are under **More…**.
+
+| Folder | What's in it |
+|---|---|
+| All mail | Inbox, Sent, Drafts, and the folders you created, combined and sorted by time |
+| Inbox | Mail that others sent you |
+| Sent | Mail you sent |
+| Drafts | Mail you haven't sent yet |
+| Junk | Mail that the school's server judged to be spam |
+| Trash | Mail you deleted |
+
+:::tip[Waiting for an email that doesn't come? Check "Junk" first]
+
+**All mail** doesn't include **Junk** and **Trash**, and mail that's sorted into **Junk** doesn't notify you either. If you're waiting for a sign-up confirmation or a verification code and it never arrives, remember to switch to that folder and look.
+
+:::
+
+### Show unread only {/* #unread */}
+
+Tap **Show unread only** at the top, and the list keeps only the mail you haven't read yet. Tap it again to go back.
+
+If you haven't tidied up for a long time and have a pile of mail you don't want to open one by one, **touch and hold** the same button and choose **Mark all as read**. It only handles mail that's already loaded in the current list. For older mail, scroll down first to load it, then do this again.
+
+### Search mail {/* #search */}
+
+Pull down at the top of the list, and **Search mail** appears. Type some text, then tap the search key on the keyboard. You can find sender names and addresses, subjects, and the text of emails. The search covers the folder you're in, so to search everything at once, switch to **All mail** first.
+
+The school's mail server doesn't accept searches in Chinese, and each search has to wait for its response. So TigerDuck downloads the text of your mail to your phone and searches it right there. This way you can search in Chinese, and the school's server doesn't know what you searched for.
+
+After you sign in for the first time, TigerDuck has to download the text of your whole mailbox, which takes a few minutes if you have a lot of mail. The dot next to the title shows the progress, such as "120/3,456". Until the download is done, a search may not find older mail.
+
+<Platform is="ios">
+
+The download runs only while you're on the School Mail page and TigerDuck is on the screen. If you switch to another tab or app, it pauses, then continues from there next time. It also pauses while your phone has **Low Data Mode** on. When you use School Mail for the first time, leave the page open a little longer.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+The download starts when you open the School Mail page and continues in the background after you leave, so you don't have to stay on this page.
+
+</Platform>
+
+:::info[Suddenly fewer search results?]
+
+When the school's server can't be reached, search looks only through mail that's already loaded in the list, and shows "The server can't run this search. Showing matches from loaded mail only." Once the connection is back, search again.
+
+:::
+
+### Why images don't appear {/* #images */}
+
+In some emails, the images are stored on the sender's website and are downloaded only when you open the email. The sender can use an image like this to know that you've read the email, so TigerDuck blocks them by default and shows "Remote images are blocked". Tap **Load images** only after you're sure you can trust the sender. This choice counts only this once, and the images are blocked again the next time you open the same email.
+
+Images that are attached to the email itself aren't affected and appear normally.
+
+### Attachments {/* #attachments */}
+
+Attachments are listed at the very bottom of the email.
+
+<Platform is="ios">
+
+Tap the eye icon to preview an attachment directly. Tap **Share or Save** to save it to **Files** or send it to another app.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+Tap **Open** to view an attachment right in TigerDuck. Formats that TigerDuck can't show are handed to another app. Tap **Save** to choose where to save it, or use the share button next to it to send it to another app.
+
+</Platform>
+
+If an attachment is a program, a document with macros, or a program whose file name looks like a document, TigerDuck asks "Open this attachment?" before it opens. If you aren't expecting this file, don't open it.
+
+### The text is too small or the layout is messy {/* #view */}
+
+Open **More actions** in an email to make the text larger or smaller. You can also switch to another view:
+
+| View | When it's useful |
+|---|---|
+| Formatted | For everyday reading. It keeps the original fonts, colors, and tables |
+| Plain text | When the layout is broken, or you only want to read the text |
+| Source | When you want to report a problem or check where an email came from |
+
+When the app is in dark mode, the colors in some emails are hard to read. Choose **View in light mode** to show the email on a white background instead.
+
+## Spot suspicious mail {/* #warnings */}
+
+Anyone can send mail to your school mailbox, including people who pretend to be a school office. TigerDuck marks suspicious things at the top of the email, so that you take another look before you tap.
+
+| What you see | What it means |
+|---|---|
+| **External** in the list | The sender's address isn't an NTUST address |
+| This sender isn't a school address | Same as above, and it also shows the real sender's address |
+| The name shows a different address than the real sender | The name contains one mail address, but the email was really sent from another |
+| The school never asks for your password by email. | The email mentions passwords, a disabled account, or mailbox storage, and the sender or a link is from outside the school |
+| These attachments could harm your device | An attachment is a program, a document with macros, or a file with a disguised name |
+| Did you mistype an address in the mail you just sent? | An email you sent was returned, and you may have mistyped a school mail address |
+
+**External** doesn't mean that an email is a scam. Mail about event sign-ups, internships, and schools abroad comes from outside the school, so it has this mark too. Be careful with mail that claims to be from a school office but has this mark.
+
+:::danger[Don't enter your school password through a link in an email]
+
+An email without a warning isn't necessarily safe. When an email says there's a problem with your account, **open the school's website yourself and sign in to check**. Don't get there through the link in the email.
+
+:::
+
+When you tap a link in an email, TigerDuck first asks "Open this link?" and shows the address it really goes to. If the link's text shows one website but the link goes to another, or if the address uses look-alike characters, you're warned here too.
+
+## Write mail {/* #compose */}
+
+Tap the button at the bottom right to write a new email. Type a few letters in **To**, and TigerDuck lists up to five suggestions, all of them people you've exchanged mail with. The people you contact more often and more recently come first. The list comes from the mail on your phone, and TigerDuck doesn't read your contacts.
+
+The body is plain text, with no formatting such as bold or colors. When you need to copy someone in, tap **Add Cc/Bcc**.
+
+### Reply and forward {/* #reply */}
+
+<Platform is="ios">
+
+In an email, tap **Reply options**, then choose the kind you want. You can also do this without opening the email: swipe left on it in the list, then tap **More actions**.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+There are three buttons at the top of an email. In order, they are **Reply**, **Reply all**, and **Forward**.
+
+</Platform>
+
+| Action | Who gets it | Attachments |
+|---|---|---|
+| Reply | Only the sender | Not included |
+| Reply all | The sender, with the other recipients in Cc | Not included |
+| Forward | You fill this in yourself | The original attachments are included |
+
+:::tip[Use "Reply all" when you discuss a group report]
+
+When a teacher writes back to your whole group and you choose **Reply**, only the teacher gets your answer. The other members won't know what you said.
+
+:::
+
+### Add attachments {/* #attach */}
+
+<Platform is="ios">
+
+With **Attach file**, you can choose files, and you can also choose photos.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+At the top, use the picture button to choose photos and the paper clip to choose files.
+
+</Platform>
+
+The limit for a whole email is 50 MB. Attachments are converted before they're sent, which makes them about a third larger, so it's best to keep your files within 35 MB in total. For larger files, you can upload them to a cloud drive and send the link.
+
+### Undo within five seconds of sending {/* #undo */}
+
+<Platform is="ios">
+
+After you tap **Send**, you aren't asked to confirm. The email waits for five seconds first, and "Sending…" appears at the bottom of the screen.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+After you tap **Send**, TigerDuck first asks "Send this mail?" Once you confirm, the email still waits for five seconds, and "Sending…" appears at the bottom of the screen.
+
+</Platform>
+
+If you tap **Undo** during this time, the email goes back to the editing screen, where you can add an attachment you forgot or fix a typo.
+
+:::warning[Leaving TigerDuck sends the email right away]
+
+If you switch to another app or go to the home screen before the five seconds are up, the email is sent immediately, and you can't undo it anymore. You also can't take an email back after it's sent.
+
+:::
+
+### Drafts {/* #drafts */}
+
+If you leave while you're still writing, TigerDuck asks whether you want to save the email as a draft. Drafts are stored on the school's server, so you can start an email on your phone and finish it in the web version on a computer. To continue on your phone, go to the **Drafts** folder and tap the email.
+
+Bcc recipients aren't saved in the draft. After you open the draft again, remember to fill them in again.
+
+### Name shown to recipients {/* #display-name */}
+
+To change the name people see when they get your mail, go to **Settings** > **Pages** > **School Mail** and edit **Name shown to recipients**. If you leave it empty, people see only your mail address. When you sign in, TigerDuck looks in the mail you sent recently for the name you used before, and fills it in for you.
+
+Before you write to a teacher, make sure this is your real name. TigerDuck doesn't have signatures at the moment, so write your department and year, student ID, and name at the end of the email yourself.
+
+## Organize mail {/* #organize */}
+
+You can handle mail right in the list, without opening it.
+
+<Platform is="ios">
+
+| Gesture | Result |
+|---|---|
+| Swipe right | Marks the email as read or unread |
+| Swipe left | Shows **Delete**, **Flag**, and **More actions** |
+| Swipe left all the way | Deletes the email directly |
+
+**More actions** has reply, forward, and **Move to…**.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+| Gesture | Result |
+|---|---|
+| Swipe right | Marks the email as read or unread |
+| Swipe left | Deletes the email, after asking you first |
+| Touch and hold | Opens a menu where you can mark the email as read or unread, flag it, move it, or delete it |
+
+You can mark mail as read or flag it even without a network. TigerDuck remembers this and tells the school's server once you're online again.
+
+</Platform>
+
+All of these actions sync to the school's server, so you see the same result when you open the web version. For now, you can't select several emails at once, and there's no archive. To put an email away, you can use **Move to…** to put it in another folder.
+
+### Flag an email {/* #flag */}
+
+For mail you need to look at again later, such as a scholarship deadline or an interview notice, you can add a flag so that it's easy to spot in the list. The school's server doesn't keep flags in some folders, and this option doesn't appear there.
+
+### Delete and restore {/* #delete */}
+
+Mail you delete goes to **Trash** first. If you delete something by mistake, find the email in **Trash** and use **Move to…** to put it back in your inbox.
+
+<Platform is="ios">
+
+When you delete from the list, you aren't asked to confirm. You're asked only when you delete an email after opening it.
+
+</Platform>
+
+:::danger[You can't get back mail that you delete from Trash]
+
+If you delete an email again in **Trash**, it's deleted permanently. The copy on the school's server disappears too, and **it can't be restored**. TigerDuck first asks "Delete permanently?" Before you confirm, check once more which email it is.
+
+:::
+
+## New mail notifications {/* #notifications */}
+
+**New mail notifications** is on by default. When new mail arrives in your inbox, the notification shows the subject and the sender, and you can tap it to open that email. When more than five arrive at once, they're combined into one notification that tells you only how many new emails there are.
+
+Only new mail in your inbox notifies you. Mail that's sorted into **Junk** or other folders doesn't.
+
+### Why notifications come late {/* #why-late */}
+
+Your phone itself connects to the school from time to time to check for new mail. TigerDuck's server doesn't have your mail password, so it can't check in place of your phone and push a notification to you. How often the checks happen depends on how your phone's system schedules them.
+
+<Platform is="ios">
+
+After each check, TigerDuck asks iOS to schedule the next one 15 minutes later, but iOS decides the actual time, and **there are usually several hours between checks**.
+
+To get notifications a little earlier, check these things:
+
+- In your iPhone's **Settings**, **Background App Refresh** is on for TigerDuck
+- **Low Power Mode** isn't on. While it's on, iOS doesn't schedule checks
+- TigerDuck has permission to send notifications
+
+</Platform>
+
+<Platform is="android fdroid">
+
+TigerDuck checks every 15 minutes. When your phone hasn't been touched for a long time and the system goes into a power-saving state, the time between checks gets longer.
+
+To get notifications a little earlier, check these things:
+
+- Open **Settings** > **Pages** > **School Mail** > **New mail notifications**. If you see "Allow exact alarms so TigerDuck can check for mail on time.", tap **Allow**. On Android 14 and later, newly installed apps don't have this permission by default
+- Go to **Settings** > **Notifications** > **Notification permission settings**, and make sure that notifications are allowed and that the system's battery optimization isn't restricting TigerDuck. Some phones restrict apps in the background, and if you don't change that, notifications come much later
+
+</Platform>
+
+:::tip[Waiting for an important email? Open TigerDuck]
+
+TigerDuck checks for new mail once every time you open it, and every 60 seconds while the School Mail page is open. When you're waiting for an interview result or a verification code, this is much faster than waiting for a notification.
+
+:::
+
+### Choose which mail doesn't notify you {/* #mute */}
+
+Announcement mail from the school and submission notices from Moodle can arrive several times a day. If you don't want a notification for every one but worry about missing other mail, you can turn off only some kinds.
+
+<Platform is="ios">
+
+These options are in **Settings** > **Notifications** > **New mail notifications**.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+These options are in **Settings** > **Pages** > **School Mail** > **New mail notifications**.
+
+</Platform>
+
+| Setting | Default | What it does |
+|---|---|---|
+| New mail notifications | On | When you turn it off, you aren't notified about any new mail |
+| Quiet hours | Off | You aren't notified about mail you receive during the time you set. When you turn it on, it starts out as every day from 23:00 to 07:00 |
+| NTUST Bulletin Board | Off | When you turn it on, you aren't notified about mail sent by the school's bulletin board |
+| Moodle submission receipts | Off | When you turn it on, you aren't notified about the mail Moodle sends when you submit an assignment |
+| Custom mute rules | None | You set the conditions yourself |
+
+A custom rule can check **From**, **To or Cc**, or **Subject**. The condition is **contains** or **is**, and upper and lower case are treated the same. For example, choose **Subject** and **contains**, then type "徵才" (recruitment), and you aren't notified about mail with those two characters in the subject. If you have several rules, mail that matches any one of them doesn't notify you.
+
+:::info[You still receive mail that doesn't notify you]
+
+These settings affect only notifications. The mail is still in your inbox, and it's still unread. When quiet hours end, you don't get the notifications you missed, so remember to open your mailbox in the morning and take a look.
+
+:::
+
+These settings are stored only on this device, so you need to set them up again after you change phones.
+
+## Manage downloaded mail {/* #storage */}
+
+To see how much space your mail uses, or when your phone is low on space, go to **Settings** > **Pages** > **School Mail** and look under **Storage**.
+
+| Item | After you delete it |
+|---|---|
+| Mail attachments | An attachment downloads again the next time you open it |
+| Cache size | The list loads again |
+| Downloaded mail | Your mail downloads again the next time you open School Mail. Until then, a search may not find some of it |
+
+You delete only the copies on your phone here. All your mail is still on the school's server.
+
+## Sign out of School Mail {/* #sign-out */}
+
+Go to **Settings** > **Account**, and tap **Sign out** next to **School mail**.
+
+:::warning[You aren't asked to confirm when you sign out]
+
+One tap signs you out. It also deletes your mail password, downloaded mail and attachments, the name shown to recipients, and the mute rules you set from this device. After you sign in again, you have to set these up once more.
+
+Mail on the school's server **isn't deleted**. It appears again after you sign in.
+
+:::
+
+## If you can't connect or sign in {/* #trouble */}
+
+| What you see | What to do |
+|---|---|
+| Wrong student ID or password | Check your password in the web version of your mailbox, and don't keep trying |
+| School mail sign-in failed. Sign in again. | The school no longer accepts your old password. Sign in again with your current one |
+| Can't reach the mail server | Check your phone's network. The school's server may also be down for a while |
+| The mail server is busy. Try again later. | Wait a few minutes, then pull down to update |
+| Couldn't verify the mail server's certificate. This network may not be safe. | Change to another network, for example from public Wi-Fi to mobile data |
+
+When the school's server can't be reached, you can still read mail that was loaded before, and the dot next to the title turns red. Sending and updating have to wait until the connection is back.
+
+After you change your password in the web version, the old password stored in TigerDuck no longer works. As soon as it's refused once, TigerDuck stops all checks and doesn't send that password again, so that the school doesn't lock your account. During this time, **you get no new mail notifications**, until you sign in again.
+
+## Questions and answers {/* #faq */}
+
+:::qa[What's my school mail address?]
+
+Your student ID followed by `@mail.ntust.edu.tw`. When you sign in, enter only your student ID. You don't need to type the part after it.
+
+:::
+
+:::qa[Why can't I sign in to School Mail with my school system password?]
+
+The mail password is set separately, so the two may be different. Try signing in to the web version at [mail.ntust.edu.tw](https://mail.ntust.edu.tw), and once you're sure of the password, come back to TigerDuck.
+
+:::
+
+:::qa[It says "Couldn't confirm the mail was sent". Should I send it again?]
+
+Not yet. This means the email was partway through being sent, but your phone didn't get a reply from the school's server, so the other person may already have it. Look in **Sent** first, or ask them directly, and send it again only when you're sure it wasn't sent.
+
+:::
+
+:::qa[If I read an email in the web version on a computer, is it still unread on my phone?]
+
+No. Read status, flags, deleted mail, and moved mail are all recorded on the school's server, so both sides match. If your phone doesn't change right away, pull down to update once.
+
+:::
+
+:::qa[Can't find "Flag"?]
+
+The school's server doesn't keep flags in some folders, and TigerDuck doesn't show this option in those folders.
+
+<Platform is="ios">
+
+Also, on iPhone you can add a flag only from the list. The option isn't there after you open the email. Go back to the list and swipe left on that email to find it.
+
+</Platform>
+
+:::
+
+:::qa[Can't find the "Mail" tab?]
+
+It may have been removed from the bar at the bottom. You can find School Mail in the **More** tab, or add the tab back in **Settings** > **Appearance** > **Customize bottom bar**.
+
+:::
+
+:::qa[Can I read my mail on a Mac or a watch?]
+
+Not at the moment. School Mail is only on iPhone, iPad, and Android phones. On a computer, you can use the web version of your mailbox.
+
+:::
