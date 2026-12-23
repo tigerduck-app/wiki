@@ -21,9 +21,18 @@
 }
 
 .frame {
+  position: absolute;
+  top: 0;
+  left: 0;
   border: 0;
+  opacity: 0;
   transform: scale(var(--scale));
   transform-origin: 0 0;
+  transition: opacity var(--ifm-transition-slow) var(--ease);
+}
+
+.frame[data-ready] {
+  opacity: 1;
 }
 
 .image {

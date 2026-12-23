@@ -18,7 +18,12 @@ export default function PlatformSelect({mobile, position}: Props): ReactNode {
 
   function choose(next: Platform) {
     setPlatform(next);
-    document.documentElement.dataset.platform = next;
+    const show = () => {
+      document.documentElement.dataset.platform = next;
+    };
+    // Fades from one platform's text to the other's, where the browser can.
+    if (document.startViewTransition) document.startViewTransition(show);
+    else show();
     try {
       localStorage.setItem(PLATFORM_KEY, next);
     } catch {

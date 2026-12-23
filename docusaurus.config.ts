@@ -28,6 +28,8 @@ const config: Config = {
     },
   },
 
+  clientModules: ['./src/motion.ts'],
+
   headTags: [
     // The site has its own dark theme: Dark Reader leaves it as it is.
     {tagName: 'meta', attributes: {name: 'darkreader-lock'}},

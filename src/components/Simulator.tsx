@@ -22,6 +22,12 @@ export default function Simulator({screen, alt, children}: {screen: string; alt:
   return (
     <figure className={styles.figure}>
       <div className={styles.screen}>
+        <ThemedImage
+          className={styles.image}
+          alt={running ? '' : alt}
+          {...SIMULATOR_SIZE}
+          sources={{light: `${images}-light.webp`, dark: `${images}-dark.webp`}}
+        />
         {running ? (
           <iframe
             ref={(frame) => frame?.focus({preventScroll: true})}
@@ -29,19 +35,13 @@ export default function Simulator({screen, alt, children}: {screen: string; alt:
             {...SIMULATOR_SIZE}
             src={`${SIMULATOR_URL}?lang=${lang}&theme=${colorMode}`}
             title={translate({id: 'simulator.title', message: 'TigerDuck 模擬器'})}
+            // The picture stays until the simulator can take its place.
+            onLoad={({currentTarget}) => currentTarget.setAttribute('data-ready', '')}
           />
         ) : (
-          <>
-            <ThemedImage
-              className={styles.image}
-              alt={alt}
-              {...SIMULATOR_SIZE}
-              sources={{light: `${images}-light.webp`, dark: `${images}-dark.webp`}}
-            />
-            <button type="button" className={`button button--primary ${styles.start}`} onClick={() => setRunning(true)}>
-              <Translate id="simulator.start">試用</Translate>
-            </button>
-          </>
+          <button type="button" className={`button button--primary ${styles.start}`} onClick={() => setRunning(true)}>
+            <Translate id="simulator.start">試用</Translate>
+          </button>
         )}
       </div>
       <figcaption className={styles.caption}>
