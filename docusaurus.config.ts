@@ -22,13 +22,17 @@ const config: Config = {
     defaultLocale: 'zh-Hant',
     locales: ['zh-Hant', 'zh-Hans', 'en'],
     localeConfigs: {
-      'zh-Hant': {label: '繁體中文', htmlLang: 'zh-Hant-TW'},
-      'zh-Hans': {label: '简体中文', htmlLang: 'zh-Hans-CN'},
+      'zh-Hant': {label: '繁中', htmlLang: 'zh-Hant-TW'},
+      'zh-Hans': {label: '简中', htmlLang: 'zh-Hans-CN'},
       en: {label: 'English'},
     },
   },
 
-  headTags: [{tagName: 'script', attributes: {}, innerHTML: headScript}],
+  headTags: [
+    // The site has its own dark theme: Dark Reader leaves it as it is.
+    {tagName: 'meta', attributes: {name: 'darkreader-lock'}},
+    {tagName: 'script', attributes: {}, innerHTML: headScript},
+  ],
 
   presets: [
     [
@@ -48,7 +52,10 @@ const config: Config = {
     ],
   ],
 
+  markdown: {mermaid: true},
+
   themes: [
+    '@docusaurus/theme-mermaid',
     [
       '@easyops-cn/docusaurus-search-local',
       {hashed: true, language: ['en', 'zh'], docsRouteBasePath: '/', indexBlog: false},

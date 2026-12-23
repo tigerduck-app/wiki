@@ -43,23 +43,13 @@ html[data-platform='fdroid'] [data-for]:not([data-for~='fdroid']) {
   display: none;
 }
 
-.platform-select {
-  max-width: 9.5rem;
-  margin-right: 0.5rem;
-  padding: 0.3rem 0.5rem;
-  color: inherit;
-  font: inherit;
-  font-size: 0.875rem;
-  background: var(--ifm-background-surface-color);
-  border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: 8px;
-}
 
-/* Up to this width the theme lays the search button over the bar's right end: keep it clear, and
-   leave the site's name out, so the platform switch fits beside it. */
+/* Up to this width the theme moves the bar's items into the side menu and lays the search button over
+   its right end. The platform switch stays in the bar, clear of the button; the site's name gives way. */
 @media (max-width: 996px) {
-  .platform-select {
-    margin-right: 2.75rem;
+  .navbar__item:has(> .platform-toggle) {
+    display: inline-block;
+    margin-right: 2.5rem;
   }
 }
 
@@ -94,73 +84,27 @@ html[data-platform='fdroid'] [data-for]:not([data-for~='fdroid']) {
 .theme-admonition,
 .steps,
 .qa {
-  display: flow-root;
-}
-
-.theme-admonition {
-  --ifm-alert-border-radius: 12px;
-  --ifm-alert-shadow: none;
-  border: 1px solid color-mix(in srgb, var(--ifm-alert-border-color) 40%, transparent);
-  border-left: 5px solid var(--ifm-alert-border-color);
-}
-
-.theme-admonition [class*='admonitionHeading'] {
-  text-transform: none;
-}
-
-.steps > ol {
-  margin-left: 0.95rem;
-  padding-left: 0;
-  list-style: none;
-  counter-reset: step;
-  border-left: 2.5px solid var(--ifm-color-emphasis-300);
-}
-
-.steps > ol > li {
-  position: relative;
-  margin-block: 1.25rem;
-  padding-left: 1.9rem;
-  counter-increment: step;
-}
-
-.steps > ol > li::before {
-  position: absolute;
-  top: -0.1rem;
-  left: -1.05rem;
-  display: grid;
-  width: 1.9rem;
-  height: 1.9rem;
-  color: #1c1c1e;
-  font-weight: 700;
-  font-size: 0.875rem;
-  background: var(--brand-yellow);
-  border-radius: 50%;
-  content: counter(step);
-  place-items: center;
-}
-
-.qa {
-  margin-bottom: 1rem;
-  padding: 1rem 1.25rem;
+  margin-bottom: 0.75rem;
   border: 1px solid var(--ifm-color-emphasis-300);
   border-radius: 12px;
 }
 
-.qa > :last-child {
-  margin-bottom: 0;
-}
-
-.qa-question {
+.qa > summary {
   position: relative;
-  margin-bottom: 0.5rem;
-  padding-left: 2rem;
+  padding: 0.9rem 2.75rem 0.9rem 3.25rem;
   font-weight: 700;
+  list-style: none;
+  cursor: pointer;
 }
 
-.qa-question::before {
+.qa > summary::-webkit-details-marker {
+  display: none;
+}
+
+.qa > summary::before {
   position: absolute;
-  top: 0.15em;
-  left: 0;
+  top: 1rem;
+  left: 1.25rem;
   display: grid;
   width: 1.4rem;
   height: 1.4rem;
@@ -170,6 +114,31 @@ html[data-platform='fdroid'] [data-for]:not([data-for~='fdroid']) {
   border-radius: 50%;
   content: 'Q';
   place-items: center;
+}
+
+.qa > summary::after {
+  position: absolute;
+  top: 1.35rem;
+  right: 1.4rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: solid var(--ifm-color-emphasis-600);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transition: transform var(--ifm-transition-fast);
+  content: '';
+}
+
+.qa[open] > summary::after {
+  transform: rotate(-135deg);
+}
+
+.qa-answer {
+  padding: 0 1.25rem 1rem 3.25rem;
+}
+
+.qa-answer > :last-child {
+  margin-bottom: 0;
 }
 
 .markdown table {

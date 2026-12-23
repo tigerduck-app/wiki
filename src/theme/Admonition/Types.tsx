@@ -7,15 +7,13 @@ function Steps({children}: Props): ReactNode {
   return <div className="steps">{children}</div>;
 }
 
-/** `:::qa[The question]`. The question is no real heading, which the table of contents would list. */
+/** `:::qa[The question]`: the answer stays hidden until the reader opens it. */
 function Qa({title, children}: Props): ReactNode {
   return (
-    <section className="qa">
-      <p className="qa-question" role="heading" aria-level={3}>
-        {title}
-      </p>
-      {children}
-    </section>
+    <details className="qa">
+      <summary>{title}</summary>
+      <div className="qa-answer">{children}</div>
+    </details>
   );
 }
 
