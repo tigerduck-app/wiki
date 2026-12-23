@@ -1,0 +1,64 @@
+---
+title: Architecture
+description: How the parts of TigerDuck divide the work, and how data moves between the school's systems, the apps, the backend, the push services and the websites.
+source: 08c7993ed95c
+---
+
+TigerDuck consists of two apps, one backend, two websites, and several shared data and tool repositories. The general principle: anything that needs your school account and password happens directly between the phone and the school. Only what must keep working while the app is closed, or must be shared across devices or people, goes to the backend.
+
+## Parts and data flow {/* #diagram */}
+
+```mermaid
+flowchart TB
+  school["School systems and Moodle"]
+  data["app-translation, name-abbr"]
+  share["share.tigerduck.app"]
+  apps["Apple app and Android app"]
+  backend["tigerduck-backend"]
+  llm["Announcement classifier and LLM"]
+  push["APNs and FCM"]
+
+  data -->|bundled at build time| apps
+  share -->|opens the app| apps
+  school <-->|sign-in, class table, grades, mail| apps
+  apps <-->|account and sync| backend
+  school -->|announcements, assignments, course offerings| backend
+  backend <-->|classification and summaries| llm
+  backend -->|push content| push
+```
+
+APNs and FCM deliver push notifications back to the apps. A watch gets its data from the paired phone and doesn't connect to the backend directly. The official website, `tigerduck.app`, is a separate static site and isn't in this diagram.
+
+## What happens on the phone {/* #on-device */}
+
+- **School sign-in**: the app completes NTUST SSO by itself. The school system password is stored encrypted in the device's secure storage and is never sent to the TigerDuck backend. Having each phone sign in for itself also avoids a mass of sign-ins from a single source, which would trigger the school's rate limit.
+- **Getting a Moodle token**: the app follows the OIDC sign-in flow of the official Moodle app. `/login/token.php` counts every request as a failed sign-in and locks the account after about ten, so it isn't used ([decision record 0019](https://github.com/tigerduck-app/tigerduck-app/blob/dev/docs/decisions/0019-moodle-oidc-token-flow.md)).
+- **Direct queries to the school**: the list of selected courses, grades, empty classrooms, the library entry QR code, clubs, and filling in and submitting course evaluations.
+- **School Mail**: the phone connects directly to the school's mail server (IMAP / SMTP). Neither mail nor the password passes through the backend.
+- **Reminders on Android**: Android schedules assignment due reminders by itself, on the device. The backend sends this kind of push notification only for iPhone and iPad.
+
+## What happens on the backend {/* #on-server */}
+
+- **Accounts**: at sign-in, the app gives the backend your student ID and Moodle token. The backend confirms them with Moodle and creates an account; the token is stored encrypted.
+- **Fetching assignments for you**: with the token, the backend can keep updating assignments and their submission status while the app is closed, and withdraws a reminder once you submit.
+- **TigerSync**: syncs the class table, assignment marks, colors and settings across devices.
+- **Push notifications**: Live Activities must start while the app is closed, so the iPhone or iPad uploads the content for the next 48 hours and the server sends it at the right time. The backend also sends announcement and sync notifications.
+- **Announcements**: the backend fetches announcements from the school's offices, removes duplicates, then classifies and summarizes them with a self-hosted LLM. This has to be done only once for everyone to use the result.
+- **Course changes**: the backend reads Moodle course announcements, classifies them with [announcement-classifier](./repos/announcement-classifier.mdx), and has an LLM extract information such as cancelled and rescheduled classes. Items that pass the checks can be applied automatically, depending on the settings; maintainers review the rest.
+- **Course catalog**: the school has no interface that returns a whole semester's courses at once, so the backend regularly compiles them into a catalog that lets the app search courses on the device.
+- **Pen pals**: the backend controls pairing and what is shared.
+
+## How the F-Droid version differs {/* #fdroid */}
+
+The F-Droid version doesn't use Google services, so it has no FCM push notifications and no Wear OS, and it doesn't upload the class table or assignments. It still downloads announcements and the calendar from the backend, and signing in still creates an account.
+
+## Websites and shared data {/* #sites-and-data */}
+
+[tigerduck-web](./repos/tigerduck-web.mdx) is the official website and the privacy policy. [web-share](./repos/web-share.mdx) is the page that share QR codes point to; the class table is decoded in the browser and isn't sent to a server. [app-translation](./repos/app-translation.mdx) and [name-abbr](./repos/name-abbr.mdx) are included in the apps as submodules (the backend uses only the translations) and bundled at build time.
+
+For which data is kept and for how long, the [privacy policy](https://tigerduck.app/privacy-policy) is authoritative. When you change a data flow, also check whether the policy needs an update.
+
+## Read more {/* #more */}
+
+- [Apple decision records](https://github.com/tigerduck-app/tigerduck-app/tree/dev/docs/decisions): the reasons behind designs that span several files.
+- [Backend README](https://github.com/tigerduck-app/tigerduck-backend/blob/dev/README.en.md): details of the announcement, sync and push pipelines.

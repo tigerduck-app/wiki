@@ -1,43 +1,67 @@
-# Website
+# TigerDuck Wiki
 
-This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator.
+What [TigerDuck](https://tigerduck.app) can do and how to use it, plus an overview for developers. Built with Docusaurus and served from Cloudflare Workers static assets at [wiki.tigerduck.app](https://wiki.tigerduck.app).
 
-## Installation
+Terms are in [GLOSSARY.md](GLOSSARY.md), decisions in [adr/](adr/).
 
-```bash
-npm install
+## Commands
+
+```sh
+bun install
+bun run start                   # Traditional Chinese, reloads on change; no search
+bun run start --locale en       # another language
+bun run build && bun run serve  # every language, with search
+bun run typecheck
+bun run test
+bun run translations            # the pages each language lacks or has from an older source
+bun run capture                 # retake the app pictures from the phone simulator; needs Google Chrome
 ```
 
-**Note**: feel free to use the package manager of your choice.
+## Layout
 
-## Local Development
+| Path | What |
+|---|---|
+| `docs/` | The pages, in Traditional Chinese: the source of every translation. |
+| `i18n/<locale>/` | Translations. A page without one is shown in Traditional Chinese with a notice. |
+| `docs/dev/` | The developer section: what no single repository holds. Everything else stays in each repository. |
+| `sidebars.ts` | The order of the pages. |
+| `SYNC.md` | The app versions the pages describe, and how to update them after a release. |
+| `src/platforms.ts` | The platforms, and the script that picks one before the first paint. |
+| `src/simulator.ts` | The phone simulator's address. |
+| `src/motion.ts` | Plays the animations of `custom.css` when a page opens or a link leads to a heading. |
+| `src/components/Overview.tsx` | The overview's top and its cards. Icons are from Tabler Icons (MIT). |
+| `scripts/translations.mjs` | Which translations are missing or outdated. |
+| `scripts/capture.ts` | The screens it takes pictures of, and how to reach each. |
+| `scripts/og.ts` | Draws the picture each page's link shows when shared. |
+| `src/theme/DocItem/Metadata/` | The share tags, and the card with buttons on Discord. |
 
-```bash
-npm run start
-```
+## Writing a page
 
-This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
+- Explain why, not only how: say what TigerDuck does in the background, which systems it connects to and for what reason.
+- Take every statement from the released apps' code, not from their READMEs. Leave out what is only on `dev`, and a reason nobody confirmed. Quote labels as `zh-Hant.json` in [app-translation](https://github.com/tigerduck-app/app-translation) has them.
+- Put steps that differ in `<Platform is="ios mac android fdroid">`, naming the platforms they are for, with its content on lines of its own. Keep headings outside: the table of contents lists them on every platform.
+- When a platform lacks the whole feature, leave it out of the page's `platforms` front matter, and the page says so.
+- `<Simulator screen="library" alt="...">` shows a picture that turns into the live simulator. Its content says how to reach the screen from Home, where the simulator starts.
+- Put what a reader must not miss in a notice with a title of its own: `:::tip[預設密碼是身分證字號]`, or `info`, `warning` and `danger`. `:::steps` around a numbered list draws the steps on a line, and `:::qa[問題]` makes a question card whose answer starts hidden.
+- A new page gets a card on the overview: `<Card screen="library">` with a picture from `static/img/screens/`, whose part to show is in `DETAILS`, or `<Card icon="bell">` when the simulator cannot show the feature. Do not make a picture up.
+- After adding a page or changing a title, run `bun run og <page>` on a Mac to draw its share picture.
+- In a table of what has what, write `<Yes />`, `<Partly />` and `<No />` instead of words. `<No>原因</No>` shows the reason when a reader points at the symbol or taps it. When the reason is unknown, write 「尚未支援」.
+- Give facts and reasons. Leave out reassurance, scenes, and a clause that repeats the obvious result of the one before it.
+- Give each heading an English id, `## 匯出 {/* #export */}`. The apps link to pages and headings, so keep both addresses once published.
 
-## Build
+## Translating a page
 
-```bash
-npm run build
-```
+Change `docs/` first. A pull request may leave the translations for later: the page keeps its older text in the other languages, and the checks list it.
 
-This command generates static content into the `build` directory and can be served using any static contents hosting service.
+- Keep the lines of the source: each line of a translation is the same line of `docs/`. `bun run test` compares headings, notices, links, lists and tables.
+- The translation is in `i18n/<locale>/docusaurus-plugin-content-docs/current/`, and its `source` front matter names the source it was made from. For an outdated page, `bun run translations` prints the `git diff` command that shows what changed since.
+- Quote labels as `en.json` and `zh-Hans.json` in app-translation have them.
+- When the page matches the source again, record it: `bun run translations stamp i18n/en/docusaurus-plugin-content-docs/current/library.mdx`.
 
-## Deployment
+## Links from the apps
 
-Using SSH:
+`https://wiki.tigerduck.app/library?platform=android` opens a page on a platform, and the wiki remembers it. The values are `ios`, `mac`, `android` and `fdroid`.
 
-```bash
-USE_SSH=true npm run deploy
-```
+## Deploy
 
-Not using SSH:
-
-```bash
-GIT_USER=<Your GitHub username> npm run deploy
-```
-
-If you are using GitHub Pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.
+Workers Builds deploys `main`: build command `bun run build`, deploy command `bunx wrangler deploy`. By hand: `bun run deploy`.

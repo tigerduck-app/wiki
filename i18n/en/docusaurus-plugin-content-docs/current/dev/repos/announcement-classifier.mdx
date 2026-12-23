@@ -1,0 +1,28 @@
+---
+title: announcement-classifier
+description: The model that classifies NTUST's Moodle course announcements.
+source: 4712067f00a8
+---
+
+This model tags Moodle course announcements with 20 kinds of labels, such as exam change, cancelled class, new assignment and materials. One announcement can have several. It is a fine-tuned `intfloat/multilingual-e5-base` that only classifies and doesn't generate text. The backend uses it to classify announcements, then picks out the ones to pass to an LLM, which extracts course changes from them.
+
+The model can run on a CPU. URLs, email addresses and student IDs are masked before it reads the text.
+
+| Item | Details |
+|---|---|
+| Language | Python 3.13 |
+| License | AGPL-3.0 (the base model is MIT) |
+| Version | Model `model-2026-11-15` |
+| Deployment | An internal service that works alongside the backend |
+| Repository | [tigerduck-app/announcement-classifier](https://github.com/tigerduck-app/announcement-classifier) |
+
+## Before you make changes {/* #before */}
+
+- It is meant only for Traditional Chinese announcements (some partly in English) on NTUST's Moodle. It hasn't been measured on other schools or styles of writing.
+- The training data isn't public; the announcements used in the tests are fictional.
+- The human-labeled evaluation set is small, and the scores of a few classes have a large margin of error. To compare models, use `evaluate.py` and `compare_models.py` in the repository.
+- If you change a label's definition, also update the labeling guide and how the backend handles it.
+
+## Documentation {/* #docs */}
+
+[README](https://github.com/tigerduck-app/announcement-classifier/blob/main/README.en.md), [labeling guide](https://github.com/tigerduck-app/announcement-classifier/blob/main/labeling_guide.md).

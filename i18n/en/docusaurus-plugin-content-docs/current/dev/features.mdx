@@ -1,0 +1,60 @@
+---
+title: Features and repositories
+description: Which repositories and folders implement each user feature, and the order for changes that span repositories.
+source: 6e98f6afcf1e
+---
+
+Before you change a feature, find every place it touches here. Paths refer to the development branch. The leading `swift/TigerDuck/` is left out for Apple, `app/src/main/java/org/ntust/app/tigerduck/` for Android, and `server/` for the backend.
+
+## Where each feature lives {/* #table */}
+
+| Feature | Apple | Android | Backend | Other |
+|---|---|---|---|---|
+| Home | `Features/Home` | `ui/screen/home` | `app_home` | |
+| Class table | `Features/ClassTable`, `School/NTUST` | `ui/screen/classtable` | `course_catalog`, `routes/sync` | name-abbr |
+| Class table sharing | `Features/ClassTable/Sharing` | `data/sharing` | | web-share |
+| Pen pals | `Backend/PenPals`, `Features/ClassTable` | `penpal` (still on `dev`, not released) | `pen_pals` | web-share |
+| Course changes and calendar | `School/Calendar`, `Features/Calendar` | `academic`, `coursechanges`, `ui/screen/calendar` | `academic_calendar`, `course_announcements` | announcement-classifier |
+| Assignments and Moodle | `School/Moodle`, `Features/CourseMoodle` | `data/moodle`, `ui/screen/coursemoodle` | `syncjobs`, `push/reminders.py` | moodle-selfhost |
+| Announcements | `Features/Bulletins` | `ui/screen/announcements` | `bulletins` | |
+| Scores | `Features/Score` | `ui/screen/score` | | |
+| Library | `Features/Library`, `School/Library` | `library`, `shared/` | | |
+| School Mail | `Mail`, `Features/SchoolMail` | `mail`, `ui/screen/mail` | | |
+| Empty classrooms | `Features/EmptyClassroom` | `emptyclassroom` | | |
+| Clubs | `School/Clubs` | `clubs` | | |
+| Course evaluations | `Features/CourseEvaluation` | `evaluation` | `course_evaluations` | |
+| TigerSync | `Backend/Sync` | `sync` | `sync`, `routes/sync` | |
+| Push notifications | `Backend/Push` | `push`, `notification`, `app/src/play/` | `push` | |
+| Live Activities / Live Updates | `Devices/LiveActivity`, `swift/TigerDuckLiveActivity` | `liveactivity` | `push`, `routes/schedule_v3.py` | live-updates-compat |
+| Widgets | `swift/TigerDuckWidgets` | `widget` | | |
+| Watch | `swift/TigerDuckWatch Watch App`, `swift/TigerDuckWatchWidget` | `wear/`, `app/src/play/` (sending from the phone) | | |
+| Interface strings | Generated at build time | Generated at build time | `i18n.py` | app-translation |
+
+Platform limits: the Mac version has no Library, School Mail, Empty classrooms or Course evaluations. The F-Droid version has no push notifications, Wear OS or Pen pals.
+
+## The order for changes that span repositories {/* #order */}
+
+### Adding strings {/* #order-strings */}
+
+1. Open a PR in app-translation.
+2. In the app's PR, point the submodule at the latest commit of that PR, and include a link to it.
+3. A core developer merges the translation PR first, moves the pin to `main`, then merges the app's PR.
+
+For when both platforms develop the same feature at the same time, [CONVENTIONS.md](https://github.com/tigerduck-app/app-translation/blob/main/CONVENTIONS.md) in the translation repository describes how to share a `feature/` branch. Before you remove a key, make sure that neither app uses it any more.
+
+### Changing a backend interface {/* #order-backend */}
+
+Released versions of the app stay on users' phones for a long time, so the backend must be deployed first, and must keep accepting requests from old versions. Some real examples:
+
+- When a new kind of course change is added, it is sent only to apps that declare in the request that they understand it. Other versions receive an ordinary note ([0031](https://github.com/tigerduck-app/tigerduck-app/blob/dev/docs/decisions/0031-course-change-kinds-by-client.md)).
+- Before the backend starts to require sign-in, wait until the versions of both apps that send the sign-in state have been in the stores for a while, then turn on the switch ([0033](https://github.com/tigerduck-app/tigerduck-app/blob/dev/docs/decisions/0033-course-changes-and-bulletins-need-a-session.md)).
+
+The order is the backend, then the apps, and only at the end tightening the old behavior.
+
+### Data that must match in both apps {/* #order-parity */}
+
+Class table share codes, TigerSync's sync rules, the demo account's data and the mail warning rules must behave the same in both apps. When you change one, change the other too or open an issue to track it. See [Consistency between the two apps](./conventions.mdx#parity).
+
+### Share links and websites {/* #order-share */}
+
+The share page's app association files must be live before the release of an app version that declares the domain. For details, see [web-share](./repos/web-share.mdx). When the way data is handled changes, update the privacy policy on the official website at the same time.

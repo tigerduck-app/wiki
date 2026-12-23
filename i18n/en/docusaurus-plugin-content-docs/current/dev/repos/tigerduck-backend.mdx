@@ -1,0 +1,29 @@
+---
+title: tigerduck-backend
+description: The service behind the two TigerDuck apps, for accounts, sync, announcements and push notifications.
+source: ae299d5a7821
+---
+
+The backend that the official TigerDuck apps use. It handles accounts, TigerSync, fetching Moodle assignments for users, fetching and classifying announcements, course changes, and APNs / FCM push notifications. It serves only TigerDuck's own apps and isn't a public API. `portal/` in the same repository is the operators' admin tool.
+
+The app signs in to the school by itself, on the device, and gives the backend only the Moodle token; the school system password never passes through here. All state is kept in Postgres. Scheduled jobs run together with the service and carry on after a restart. Classifying announcements and extracting course changes also depend on [announcement-classifier](./announcement-classifier.mdx) and an LLM service.
+
+| Item | Details |
+|---|---|
+| Language | Python 3.13 (FastAPI, SQLAlchemy, APScheduler) |
+| License | AGPL-3.0 |
+| Version | 4.20.0 |
+| Deployment | The production service run by TigerDuck's maintainers |
+| Repository | [tigerduck-app/tigerduck-backend](https://github.com/tigerduck-app/tigerduck-backend) |
+
+## Before you make changes {/* #before */}
+
+- Users still have old versions of the app, so interface changes must be backward compatible. See [The order for changes that span repositories](../features.mdx#order-backend).
+- A change to the database schema must come with an Alembic migration.
+- Scheduled jobs assume that only one instance is running. When you add a recurring job, watch out for sending things twice.
+- Keep requests to the school's systems moderate; the code has request quotas and a backoff mechanism.
+- If you change how data is collected or stored, the privacy policy may have to change too.
+
+## Documentation {/* #docs */}
+
+[README](https://github.com/tigerduck-app/tigerduck-backend/blob/dev/README.en.md), `server/AGENTS.md`, [GLOSSARY.md](https://github.com/tigerduck-app/tigerduck-backend/blob/dev/GLOSSARY.md).

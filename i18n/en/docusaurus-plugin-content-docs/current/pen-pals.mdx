@@ -1,0 +1,292 @@
+---
+title: Pen pals
+description: How to pair with a classmate as pen pals, what they can see, how to change or pause sharing, and how pen pals differ from share codes.
+platforms: [ios, mac]
+source: 9700b7cde47f
+---
+
+Pen pals are two students who share their class tables with each other. You pair once, and after that the class table you see updates automatically when the other person adds or drops a course or changes a color. You can also let them see the clubs you subscribe to and the assignments you haven't submitted yet. You decide what to share.
+
+Pen pals need App Store version 4.2.0 or later. You can only pair on an iPhone or iPad. On a Mac you can view your pen pals' class tables, but you can't add pen pals. The Android app doesn't have this feature yet. To share class tables with a classmate who uses Android, see [Share a class table](./class-table-sharing.mdx).
+
+:::info[Pen pals isn't a social feature]
+
+You only become pen pals if both of you agree, and then each of you decides what to share. The feature is only for sharing class tables, clubs, and assignments. It has no chat and no feed, and nobody can find you by your student ID.
+
+:::
+
+## How pen pals differ from imported class tables {/* #difference */}
+
+Other people's class tables come from two sources. You switch to them and view them in the same way, but they work differently behind the scenes:
+
+| | Pen pal | Imported class table |
+|---|---|---|
+| How it starts | Both people have to accept the invitation | Anyone who has the share code can import it |
+| Who sees whose | You see each other's | Only the person who imports it can see it |
+| Class table content | Updates along with the other person's | Stays as it was when it was shared |
+| Clubs and assignments | You see them if the other person allows it | You can't see them |
+| Needs TigerSync | Both people have to turn it on | No |
+| How it ends | When either person removes the other, it ends for both | You delete it yourself, and the other person won't know |
+
+If you only want to give your class table to a lot of people, or the other person uses Android, a share code is a better fit.
+
+## Before you start {/* #before */}
+
+Both of you have to turn on [TigerSync](./tigersync.mdx) first, and turn on **All courses** in **Synced content**. The class table your pen pal sees is read from TigerSync. Without sync, the server has no class table to give them. In the App Store version, TigerSync is on by default, so you only have to turn it on again if you turned it off yourself.
+
+Each person can have up to 50 pen pals. If either of you has reached the limit, you can't pair until that person removes one.
+
+## Pair {/* #pair */}
+
+<Platform is="ios">
+
+It's best to be together when you pair, or to be chatting online at the time. Suppose you want to invite a classmate named Xiaohu:
+
+:::steps
+
+1. **You open the invitation QR code**
+
+   On the class table page, tap **More actions** and choose **Share class table**. You can also touch and hold the **Class table** tab at the bottom and choose **Share class table**.
+
+2. **Xiaohu scans it**
+
+   Xiaohu touches and holds the **Home** tab on his phone, chooses **Scan**, then points the camera at your screen. If he isn't with you, tap **Copy link** and send it to him. Opening the link does the same thing.
+
+3. **Xiaohu accepts**
+
+   Xiaohu sees "Add pen pal" with your name and student ID. After he taps **Accept**, his screen changes to "Waiting for them to accept".
+
+4. **You accept too**
+
+   "Pen pal request" appears on your screen with Xiaohu's name and student ID. Make sure it's really him, then tap **Accept**.
+
+5. **Give each other a nickname**
+
+   Both of you see "Pen pal added". Enter a nickname and tap **Done**. If you leave it empty, the other person's name is used.
+
+:::
+
+:::warning[Don't leave the screen until you've both accepted]
+
+While Xiaohu is waiting for you to accept, the request is cancelled after about 10 seconds if he closes the screen or switches to another app. You also have to keep the QR code on your screen. If you close it, the invitation is withdrawn.
+
+It's designed this way so that strangers can't leave a pile of invitations in your app for you to deal with. In TigerDuck you also can't search for people by student ID or send an invitation directly to someone's student ID.
+
+:::
+
+</Platform>
+
+<Platform is="mac">
+
+You can't pair on a Mac. If you scan or open a pen pal invitation there, you see "The Mac app can't add pen pals". Pair on an iPhone or iPad, and the pen pal then appears on any Mac signed in to the same account.
+
+</Platform>
+
+### How long an invitation is valid {/* #code */}
+
+The invitation QR code and link **are valid for only 10 minutes and can be used only once**. A countdown runs below the QR code, and when the time is up, a new code replaces it automatically, so there's no use saving a screenshot in advance. The same goes for the link: ask the other person to tap it as soon as you send it.
+
+If the other person doesn't have TigerDuck installed, the link opens a web page with your name, your student ID, and a download button. By the time they've installed the app, 10 minutes have usually passed, so send them a new link.
+
+### If you've already imported their class table {/* #from-import */}
+
+If you imported the other person's class table with a share code earlier, that class table turns into your pen pal's class table when you pair. The nickname you chose, the section it's in, and its order all stay the same.
+
+## Decide what your pen pal can see {/* #allow */}
+
+After you pair, the other person can only see your class table by default. To change this:
+
+<Platform is="ios">
+
+:::steps
+
+1. Go to **Settings** > **Pages** > **Class table** and tap **Class tables**.
+2. Tap the info icon (an i in a circle) on the right of your pen pal's row.
+3. Change the switches under **Allow to see**.
+
+:::
+
+</Platform>
+
+<Platform is="mac">
+
+The Mac app doesn't have these switches. Change them on an iPhone or iPad. A change applies to your whole account.
+
+</Platform>
+
+| Allow to see | Default | What the other person sees when it's on |
+|---|---|---|
+| Live class table | On | Your courses and course colors for every semester, updated as you add and drop courses |
+| Club subscriptions | Off | Which clubs you subscribe to, with their activities shown on your class table |
+| Assignments | Off | The assignments you haven't submitted yet, listed under their courses |
+
+Each pen pal has their own switches. **These switches only decide which of your data the other person sees**. What you see of theirs is up to them. The server checks the switches every time before it sends any data, so once you turn one off, the other person can't get anything new.
+
+### Class table {/* #allow-class-table */}
+
+Your pen pal sees the class table you have in TigerDuck. Courses you added appear, and courses you deleted don't. The colors are the same as the ones you see, but the course names you changed aren't shared. The other person sees the school's course names.
+
+If you turn off **Live class table**, the class table the other person has stays as it was at that moment, marked with a snowflake icon and the date. Your assignments disappear too, because they have to be matched to courses on the class table. If you turn it back on later, the class table starts updating again.
+
+### Clubs {/* #allow-clubs */}
+
+When this is on, the activities of the [clubs](./clubs.mdx) you subscribe to appear on your class table, in the same colors you chose.
+
+<Platform is="mac">
+
+The Mac app doesn't show club activities. To see a pen pal's clubs, use an iPhone or iPad.
+
+</Platform>
+
+### Assignments {/* #allow-assignments */}
+
+When this is on, your pen pal can tap a course on your class table to see the assignments you haven't submitted for it, including the title, due time, and description.
+
+The other person doesn't see any of these:
+
+- Grades, grading status, and any extension the instructor gave you separately
+- Notes you wrote on an assignment
+- Assignments you ignored or archived, and courses where you ignored all assignments
+
+:::info[It's on, but the other person still can't see your assignments]
+
+Assignments are also read from TigerSync. Make sure that **Assignments** is on in **Synced content** and that **Live class table** isn't turned off.
+
+:::
+
+## View a pen pal's class table {/* #view */}
+
+Pen pals' class tables are in the same place as imported ones. How to switch is explained on the [Class table](./class-table.mdx#switch) page. After you switch to one, you can only view it, not edit it.
+
+Each time you open TigerDuck or come back to it from another app, it reads your pen pals' latest data. To update right away, refresh on Home or on the class table page. You don't get a notification when a pen pal changes courses or has a new assignment.
+
+<Platform is="ios">
+
+In **Class tables**, you can drag pen pals to change their order, or drag them to one of the three sections: **Double-tap rotation**, **Long-press menu**, and **Other**. The icons in the list show the current status:
+
+| Icon | Meaning |
+|---|---|
+| Pause | You or the other person doesn't have TigerSync on. See [Paused](#pause) below |
+| Snowflake and a date | The other person turned off **Live class table**, and their class table stays as it was on that date |
+
+</Platform>
+
+### Nicknames {/* #nickname */}
+
+You can change a nickname at any time. **Only you can see it**. Nicknames, sections, and order sync to your other devices through TigerSync.
+
+<Platform is="ios">
+
+In **Class tables**, tap a name to rename it. You can also tap your own row at the top and give yourself a nickname. This name also appears only on your own devices.
+
+</Platform>
+
+<Platform is="mac">
+
+Switch to the pen pal's class table first, then click **More actions** and choose **Rename**.
+
+</Platform>
+
+## Sharing pauses when TigerSync is off {/* #pause */}
+
+Pen pals work through TigerSync. If either of you turns off TigerSync, or turns off **All courses** in **Synced content**, sharing pauses. It doesn't pause as long as that person still has one device with sync on.
+
+While sharing is paused, you're still pen pals, but the data no longer updates:
+
+- The other person keeps the last class table they read, and clubs and assignments disappear.
+- When it's turned back on, sharing resumes automatically, and you don't have to pair again.
+
+When you're about to turn off the last device that is still syncing, TigerDuck first warns you: "All pen pals will be paused." It only turns off after you confirm.
+
+:::tip[When only this device doesn't show your pen pals]
+
+While TigerSync is off on this device, the device hides all your pen pals' class tables. Turn on TigerSync and they come back.
+
+:::
+
+## Remove a pen pal {/* #remove */}
+
+<Platform is="ios">
+
+:::steps
+
+1. Go to **Class tables** and tap the info icon on the right of the pen pal's row.
+2. Tap **Remove pen pal**.
+3. Tap **Remove** to confirm.
+
+:::
+
+While you're viewing the other person's class table, you can also choose **Remove pen pal** from **More actions**.
+
+</Platform>
+
+<Platform is="mac">
+
+Switch to the pen pal's class table, click **More actions**, choose **Remove pen pal**, then confirm.
+
+</Platform>
+
+:::danger[Removing a pen pal ends it for both of you]
+
+After you remove a pen pal, you can't see their class table, and **they can't see yours either**. If their device happens to be offline, your class table is deleted from it the next time it connects to the internet. TigerDuck doesn't send a notification, but the other person will find that you're gone from their list. To become pen pals again, you have to pair again.
+
+:::
+
+If you don't want the other person to see anything new but don't want to remove them either, turn off **Live class table** instead. They keep the class table they have now, and it doesn't update when you add or drop courses later.
+
+Signing out of the school system deletes your pen pals' class tables from this device, but you're still paired. Sign in again and turn on TigerSync, and your pen pals come back. If the device you sign out on is the only one with TigerSync on, sharing is [paused](#pause) in the meantime.
+
+## Privacy {/* #privacy */}
+
+| Who | What they can see |
+|---|---|
+| Anyone who has an invitation that's still valid | Your name and student ID, even without signing in |
+| A pen pal you've paired with | Your name and student ID, and the items you allow them to see |
+| TigerDuck's maintainers | Who paired with whom and when. They can end a pairing if necessary |
+
+:::warning[Don't post an invitation link in a public place]
+
+Until an invitation is used, **anyone who has the link can see your name and student ID**. This stops when the invitation expires, when someone sends a request, or when you close the screen. Send the link privately to the person you want to pair with. Don't post it in a group or a story.
+
+:::
+
+The server keeps the two paired accounts, the time you paired, and the switches you set until one of you removes the pen pal or deletes their account. The maintainers can't see the nicknames you chose, your pen pals' sections and order, or which switches you turned on. The full details are in the [privacy policy](https://tigerduck.app/privacy-policy).
+
+## Questions and answers {/* #faq */}
+
+:::qa[Pairing failed. What does the message mean?]
+
+| Message | What to do |
+|---|---|
+| Turn on TigerSync first | Tap **Go to settings** to turn on TigerSync, and make sure **All courses** is on too |
+| They haven't turned on TigerSync | Ask the other person to turn it on, then scan again |
+| This code is no longer valid | It's more than 10 minutes old, it has already been used, or the other person closed the screen. Ask them to open the QR code again |
+| The request wasn't accepted | The other person tapped **Decline**, or took too long to respond |
+| You're already pen pals | You can find the other person in **Class tables** |
+| You've reached the limit of 50 pen pals | One of you already has 50 pen pals. Remove one first |
+
+:::
+
+:::qa[Can three or more people pair together?]
+
+Only two people can pair at a time. If three people want to see each other's class tables, every two of them have to pair, which makes three pairings in total. Each invitation can be used only once, but a new one replaces it automatically, so the next person can scan right after.
+
+:::
+
+:::qa[What if I tap "Decline" by accident?]
+
+Scan a new QR code to try again. Declining only cancels that one request and doesn't block the other person.
+
+:::
+
+:::qa[My classmate uses Android, scanned my QR code, and was told to get a newer version?]
+
+The Android app doesn't have pen pals yet, and updating the app won't add them. Use the share code in **Settings** > **Pages** > **Class table** > **Export class table** instead.
+
+:::
+
+:::qa[Can I put a pen pal's class table in a widget?]
+
+Yes. The widgets for today's schedule and the weekly class table can both show a pen pal's class table. To add one, see [Widgets](./widgets.mdx).
+
+:::

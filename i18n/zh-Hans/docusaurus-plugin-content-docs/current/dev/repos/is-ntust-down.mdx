@@ -1,0 +1,29 @@
+---
+title: is-ntust-down
+description: 台科大校务服务的状态页。
+source: 232ae623ebd6
+---
+
+监看 Moodle、选课系统、校园邮箱、课程查询 API 和 TigerDuck 后端是否正常。除了网站连不连得上，也实际检查 SSO 能不能登录，因为学校的页面可能开得起来、登录却坏了。
+
+页面有近 24 小时与近 90 天两种状态条，也提供公开的状态数据让其他工具读取。它独立于 TigerDuck 后端运作，自己抓取、自己记录。
+
+| 项目 | 内容 |
+|---|---|
+| 语言 | Go、PostgreSQL |
+| 许可证 | GPL-3.0 |
+| 版本 | 不发布版本 |
+| 部署 | [status.ntust.org](https://status.ntust.org) |
+| Repo | [tigerduck-app/is-ntust-down](https://github.com/tigerduck-app/is-ntust-down) |
+
+## 改之前要知道 {/* #before */}
+
+- **账号锁定保护不能拿掉**：Moodle 连续登录失败会锁账号，所以有断路器、每日上限，而且同一次检查不重发账号密码。
+- 不要改用 `/login/token.php`，每次尝试都会被算成登录失败。
+- 校园邮箱的登录有 CAPTCHA，只检查页面，不自动登录。
+- 服务列表写在代码里，避免设置打错时状态页默默少一列。
+- `make test` 不需要数据库，也不会连到学校。
+
+## 文档 {/* #docs */}
+
+[README](https://github.com/tigerduck-app/is-ntust-down/blob/main/README.md)。

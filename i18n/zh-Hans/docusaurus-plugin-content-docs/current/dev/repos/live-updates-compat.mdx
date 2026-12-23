@@ -1,0 +1,49 @@
+---
+title: live-updates-compat
+description: 让同一条 Android Live Update 在各品牌手机上正确显示的函数库。
+source: 8ad0aace3178
+---
+
+Android 16 的 Live Update 在各家系统上画法不同：有的不读倒计时计时器、有的需要厂商专属字段、有的默认关闭开关。这个函数库让 App 描述一次通知，由它处理各机型差异。TigerDuck Android 使用它，其他 App 也可以用。
+
+它只负责把 App 要求的内容发上去或收下来，什么时候显示、显示什么由你的 App 决定。倒计时结束后系统会自动收掉通知，避免背景进程被冻结时倒计时变成负数。
+
+| 项目 | 内容 |
+|---|---|
+| 语言 | Kotlin |
+| 许可证 | Apache-2.0 |
+| 版本 | 0.3.0，1.0 前 API 可能变动；minSdk 23 |
+| 发布 | Maven Central |
+| Repo | [tigerduck-app/live-updates-compat](https://github.com/tigerduck-app/live-updates-compat) |
+
+## 在你的项目使用 {/* #use */}
+
+```kotlin
+dependencies {
+    implementation("app.tigerduck:live-updates-compat:0.3.0")
+}
+```
+
+```kotlin
+val update = LiveUpdate(
+    id = 1,
+    channelId = "live_updates",          // App 已创建的 channel
+    title = "Data Structures",
+    text = "In class · 09:10–12:10",
+    countdownTo = classEnd.toEpochMilli(),
+    icon = LiveUpdateIcon(R.drawable.ic_notification),
+)
+
+LiveUpdates.post(context, update)
+LiveUpdates.cancel(context, id = 1)
+```
+
+`LiveUpdates.support(context)` 可查这部手机是否需要用户打开开关。`POST_NOTIFICATIONS` 权限仍由你的 App 申请。小米、OPPO、vivo、Honor 等只涵盖海外版系统。
+
+## 改之前要知道 {/* #before */}
+
+PR 提到 `dev`。合并到 `main` 就会发布 `gradle.properties` 里的版本。最需要的是更多机型的实测结果。
+
+## 文档 {/* #docs */}
+
+[README（繁中）](https://github.com/tigerduck-app/live-updates-compat/blob/main/README.zh-TW.md)、[CHANGELOG](https://github.com/tigerduck-app/live-updates-compat/blob/main/CHANGELOG.md)。

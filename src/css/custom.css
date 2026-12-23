@@ -1,30 +1,529 @@
-/**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
- */
-
-/* You can override the default Infima variables here. */
+/* Colors from the website's src/styles/tokens.css. The light theme's links are a darker blue than
+   its #007aff, which is too pale for text on white (4.0:1; WCAG AA asks for 4.5:1). */
 :root {
-  --ifm-color-primary: #2e8555;
-  --ifm-color-primary-dark: #29784c;
-  --ifm-color-primary-darker: #277148;
-  --ifm-color-primary-darkest: #205d3b;
-  --ifm-color-primary-light: #33925d;
-  --ifm-color-primary-lighter: #359962;
-  --ifm-color-primary-lightest: #3cad6e;
-  --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  --ifm-color-primary: #0066d6;
+  --ifm-color-primary-dark: #005cc1;
+  --ifm-color-primary-darker: #0057b6;
+  --ifm-color-primary-darkest: #004796;
+  --ifm-color-primary-light: #0070eb;
+  --ifm-color-primary-lighter: #0075f6;
+  --ifm-color-primary-lightest: #1685ff;
+  --ifm-font-family-base: Inter, 'Noto Sans TC', -apple-system, 'PingFang TC', system-ui, sans-serif;
+  --ifm-font-color-base: #1c1c1e;
+  --ifm-navbar-shadow: none;
+  --brand-yellow: #ffcc00;
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
+:root:lang(zh-Hans) {
+  --ifm-font-family-base: Inter, -apple-system, 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+}
+
 [data-theme='dark'] {
-  --ifm-color-primary: #25c2a0;
-  --ifm-color-primary-dark: #21af90;
-  --ifm-color-primary-darker: #1fa588;
-  --ifm-color-primary-darkest: #1a8870;
-  --ifm-color-primary-light: #29d5b0;
-  --ifm-color-primary-lighter: #32d8b4;
-  --ifm-color-primary-lightest: #4fddbf;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+  --ifm-color-primary: #4da3ff;
+  --ifm-color-primary-dark: #2b91ff;
+  --ifm-color-primary-darker: #1a88ff;
+  --ifm-color-primary-darkest: #006fe6;
+  --ifm-color-primary-light: #6fb5ff;
+  --ifm-color-primary-lighter: #80beff;
+  --ifm-color-primary-lightest: #b3d8ff;
+  --ifm-background-color: #000;
+  --ifm-background-surface-color: #1c1c1e;
+  --ifm-font-color-base: #fff;
+}
+
+.navbar {
+  border-bottom: 2px solid var(--brand-yellow);
+}
+
+/* What a page says for other platforms (src/components/Platform.tsx). */
+html[data-platform='ios'] [data-for]:not([data-for~='ios']),
+html[data-platform='mac'] [data-for]:not([data-for~='mac']),
+html[data-platform='android'] [data-for]:not([data-for~='android']),
+html[data-platform='fdroid'] [data-for]:not([data-for~='fdroid']) {
+  display: none;
+}
+
+
+/* Up to this width the theme moves the bar's items into the side menu and lays the search button over
+   its right end. The platform switch stays in the bar, clear of the button; the site's name gives way. */
+@media (max-width: 996px) {
+  .platform-select {
+    margin-right: 9.5rem;
+  }
+
+  .platform-select .navbar__item {
+    display: inline-block;
+  }
+}
+
+@media (max-width: 576px) {
+  .platform-select {
+    margin-right: 2.5rem;
+  }
+
+  .navbar__title {
+    display: none;
+  }
+}
+
+/* The first visit's pointer to the platform menu, after freshman's (src/components/PlatformHint.tsx). */
+.platform-select {
+  position: relative;
+}
+
+.platform-select[data-hint] .platform-toggle {
+  border-radius: 4px;
+  outline: 2px solid var(--brand-yellow);
+  outline-offset: 5px;
+}
+
+.platform-hint {
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: max-content;
+  max-width: min(17rem, calc(100vw - 5rem));
+  padding: 0.5rem 0.5rem 0.5rem 0.9rem;
+  color: #1c1c1e;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  background: var(--brand-yellow);
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 0.18);
+}
+
+.platform-hint::before {
+  position: absolute;
+  top: -0.28rem;
+  right: 1.4rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  background: inherit;
+  border-radius: 2px;
+  rotate: 45deg;
+  content: '';
+}
+
+.platform-hint button {
+  display: flex;
+  flex: none;
+  padding: 0.3rem;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.platform-hint button:hover {
+  background: rgb(0 0 0 / 0.12);
+}
+
+.platform-hint svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* The symbols of a comparison (src/components/Mark.tsx). */
+.mark {
+  width: 1.35em;
+  height: 1.35em;
+  vertical-align: -0.3em;
+  stroke-width: 2.5;
+}
+
+.mark--yes {
+  color: #1f9d4d;
+}
+
+.mark--partly {
+  color: #c77700;
+}
+
+.mark--no {
+  color: var(--ifm-color-emphasis-500);
+}
+
+[data-theme='dark'] .mark--yes {
+  color: #4cd07d;
+}
+
+[data-theme='dark'] .mark--partly {
+  color: #ffb340;
+}
+
+/* A symbol with a reason looks pressable, and leaves the row as tall as a plain one. */
+.mark-button {
+  display: inline-grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-block: -0.5rem;
+  padding: 0;
+  font: inherit;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  place-items: center;
+}
+
+.comparison :is(.mark, .mark-button) {
+  vertical-align: middle;
+}
+
+.mark-button:hover,
+.mark-button:has(+ :popover-open) {
+  background: var(--ifm-color-emphasis-200);
+}
+
+/* The clear edge joins the box to the symbol: the mouse can move onto the words. */
+.mark-reason {
+  position: absolute;
+  inset: auto;
+  width: max-content;
+  max-width: min(17rem, calc(100vw - 1rem));
+  margin: 0;
+  padding: 0.35rem 0;
+  overflow: visible;
+  color: #fff;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  text-align: left;
+  background: none;
+  border: 0;
+}
+
+.mark-reason > span {
+  display: block;
+  padding: 0.5rem 0.8rem;
+  background: #1c1c1e;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.2);
+}
+
+[data-theme='dark'] .mark-reason > span {
+  background: #3a3a3c;
+}
+
+/* A page outside every category has only itself in the breadcrumbs. */
+.theme-doc-breadcrumbs:not(:has(li:nth-child(3))) {
+  display: none;
+}
+
+/* The page's blocks, after freshman's (github.com/NTUST-OpenSource/freshman): a short bar under each
+   section's heading, tinted notices, steps on a line, and question cards. */
+.markdown > h2 {
+  margin-top: 3rem;
+}
+
+.markdown > h2::after {
+  display: block;
+  width: 1.75rem;
+  height: 4px;
+  margin-top: 0.4rem;
+  content: '';
+  background: var(--brand-yellow);
+  border-radius: 2px;
+}
+
+/* `flow-root` keeps these beside the floating simulator instead of behind it. */
+.theme-admonition,
+.steps,
+.qa {
+  display: flow-root;
+}
+
+.theme-admonition {
+  --ifm-alert-border-radius: 12px;
+  --ifm-alert-shadow: none;
+  border: 1px solid color-mix(in srgb, var(--ifm-alert-border-color) 40%, transparent);
+  border-left: 5px solid var(--ifm-alert-border-color);
+}
+
+/* The theme's capitals would turn TigerDuck into TIGERDUCK. */
+.theme-admonition [class*='admonitionHeading'] {
+  text-transform: none;
+}
+
+.steps > ol {
+  margin-left: 0.95rem;
+  padding-left: 0;
+  list-style: none;
+  counter-reset: step;
+  border-left: 2.5px solid var(--ifm-color-emphasis-300);
+}
+
+.steps > ol > li {
+  position: relative;
+  margin-block: 1.25rem;
+  padding-left: 1.9rem;
+  counter-increment: step;
+}
+
+.steps > ol > li::before {
+  position: absolute;
+  top: -0.1rem;
+  left: -1.05rem;
+  display: grid;
+  width: 1.9rem;
+  height: 1.9rem;
+  color: #1c1c1e;
+  font-weight: 700;
+  font-size: 0.875rem;
+  background: var(--brand-yellow);
+  border-radius: 50%;
+  content: counter(step);
+  place-items: center;
+}
+
+.qa {
+  margin-bottom: 0.75rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 12px;
+}
+
+.qa > summary {
+  position: relative;
+  padding: 0.9rem 2.75rem 0.9rem 3.25rem;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+
+.qa > summary::-webkit-details-marker {
+  display: none;
+}
+
+.qa > summary::before {
+  position: absolute;
+  top: 1rem;
+  left: 1.25rem;
+  display: grid;
+  width: 1.4rem;
+  height: 1.4rem;
+  color: #1c1c1e;
+  font-size: 0.8rem;
+  background: var(--brand-yellow);
+  border-radius: 50%;
+  content: 'Q';
+  place-items: center;
+}
+
+.qa > summary::after {
+  position: absolute;
+  top: 1.35rem;
+  right: 1.4rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: solid var(--ifm-color-emphasis-600);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transition: transform var(--ifm-transition-fast);
+  content: '';
+}
+
+.qa[open] > summary::after {
+  transform: rotate(-135deg);
+}
+
+.qa-answer {
+  padding: 0 1.25rem 1rem 3.25rem;
+}
+
+.qa-answer > :last-child {
+  margin-bottom: 0;
+}
+
+.markdown table {
+  width: fit-content;
+  max-width: 100%;
+  overflow: auto;
+  border: 1px solid var(--ifm-table-border-color);
+  border-radius: 12px;
+  border-spacing: 0;
+}
+
+.markdown th,
+.markdown td {
+  border-width: 0 0 1px;
+}
+
+.markdown tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Breaks a narrow first column between words, at punctuation, and not inside a word. */
+.markdown :is(th, td:first-child) {
+  word-break: keep-all;
+}
+
+.markdown thead th {
+  text-align: left;
+  border-bottom-width: 1px;
+}
+
+/* A platform's text can end a notice or a card, with other platforms' hidden text after it. */
+:is(.theme-admonition, .qa) [data-for] > :last-child {
+  margin-bottom: 0;
+}
+
+:is(.theme-admonition, .qa) [data-for] + p {
+  margin-top: var(--ifm-paragraph-margin-bottom);
+}
+
+/* One long table of every feature: its columns keep their width, and its header stays in view. */
+.comparison table {
+  display: table;
+  width: 100%;
+  overflow: visible;
+  table-layout: fixed;
+  border-collapse: separate;
+}
+
+.comparison th {
+  position: sticky;
+  top: var(--ifm-navbar-height);
+  z-index: 1;
+  background: var(--ifm-background-surface-color);
+}
+
+.comparison th:not(:first-child) {
+  padding-inline: 0.25rem;
+}
+
+.comparison th:first-child {
+  width: 32%;
+  border-top-left-radius: 11px;
+}
+
+.comparison th:last-child {
+  border-top-right-radius: 11px;
+}
+
+.comparison tbody tr {
+  background: none;
+}
+
+/* A group's name. */
+.comparison tr:has(td:empty) td {
+  background: var(--ifm-table-stripe-background);
+}
+
+/* A comparison of four platforms fits a phone. */
+@media (max-width: 576px) {
+  .markdown :is(th, td) {
+    padding: 0.55rem 0.4rem;
+    font-size: 0.9rem;
+  }
+
+  .comparison th:not(:first-child) {
+    padding-inline: 0;
+    font-size: 0.75rem;
+  }
+
+  .comparison th:first-child {
+    width: 36%;
+  }
+
+  .comparison td:first-child {
+    padding-right: 0;
+  }
+}
+
+/* Motion, after freshman's: each one answers something the reader did. src/motion.ts adds the classes. */
+@media (prefers-reduced-motion: no-preference) {
+  .page-enter,
+  .platform-hint {
+    animation: page-enter 0.25s var(--ease);
+  }
+
+  .mark-reason:popover-open {
+    animation: appear 0.15s;
+  }
+
+  /* The heading a link led to. `flow-root` keeps the color beside the floating simulator. */
+  .arrived {
+    display: flow-root;
+    border-radius: 6px;
+    animation: arrived 1.4s var(--ease) 0.15s backwards;
+  }
+
+  .qa {
+    interpolate-size: allow-keywords;
+  }
+
+  .qa::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 0.25s var(--ease),
+      content-visibility 0.25s allow-discrete;
+  }
+
+  .qa[open]::details-content {
+    height: auto;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+@keyframes arrived {
+  0%,
+  30% {
+    background: color-mix(in srgb, var(--brand-yellow) 30%, transparent);
+  }
+}
+
+/* The platform switch's fade. */
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
+.footer {
+  --ifm-footer-background-color: transparent;
+  --ifm-footer-padding-horizontal: 0;
+  --ifm-footer-padding-vertical: 1.25rem;
+  margin-top: 3rem;
+  font-size: 0.875rem;
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.footer .container {
+  padding: 0;
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin: 0;
+}
+
+.footer :is(.footer__link-separator, svg) {
+  display: none;
 }

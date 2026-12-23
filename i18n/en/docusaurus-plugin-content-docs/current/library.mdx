@@ -1,0 +1,284 @@
+---
+title: Library
+description: How to sign in to the library, use the virtual pass, and open it faster by flipping your phone or with shortcuts, a widget or a watch.
+platforms: [ios, android, fdroid]
+source: 43c8387cfd4f
+---
+
+After you sign in to your library account, you can enter the library with the **Virtual pass** QR code on your phone instead of your student ID card. TigerDuck also has several shortcuts. For example, flipping your phone over opens the QR code.
+
+<Simulator screen="library" alt="The Library page, showing the QR code of the virtual pass">Tap the **Library** tab at the bottom</Simulator>
+
+## Sign in to the library {/* #sign-in */}
+
+:::tip[The default password is your national ID number]
+
+Your library password may differ from your school system password. **By default it is your national ID number.**
+
+:::
+
+:::steps
+
+1. **Open the Library tab**
+
+   If you haven't signed in yet, the sign-in screen appears here. You can also sign in from **Settings** > **Account** > **Library system**.
+
+2. **Check the account**
+
+   Your student ID is already filled in as the account.
+
+3. **Enter your library password and sign in**
+
+   Once you're signed in, **Virtual pass** appears on the same page. You stay signed in.
+
+:::
+
+:::info[I already signed in to the school system. Why do I have to sign in again?]
+
+The library has its own account system, which isn't connected to the school system. Signing in to the school system doesn't sign you in to the library. In the same way, the library stays signed in when you sign out of the school system.
+
+:::
+
+### Where your account and password are stored {/* #privacy */}
+
+Your library account and password are stored encrypted on your device. When you sign in, the app sends them directly to the library, and they never pass through TigerDuck's server.
+
+<Platform is="ios android">
+
+If you have paired a watch, your account and password are also sent to the watch, so that it can create the QR code by itself.
+
+</Platform>
+
+## Use the virtual pass {/* #pass */}
+
+Open the **Library** tab and hold the QR code up to the scanner at the library entrance.
+
+<Platform is="ios">
+
+The QR code brightens automatically while the page is open, and the brightness goes back to normal when you leave.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+The screen goes to full brightness automatically while the page is open, and goes back to normal when you leave. The screen orientation is locked too.
+
+</Platform>
+
+:::warning[The QR code needs an internet connection]
+
+Each QR code is valid for only 30 seconds. When the time is up, TigerDuck replaces it with a new one automatically, and the bottom of the screen shows how many seconds are left. Getting a new QR code requires a connection to the library, so **you can't get one without internet**. Check that your phone has a signal before you go in.
+
+:::
+
+:::danger[Screenshots don't work]
+
+The QR code expires after 30 seconds, so one that you saved earlier is long out of date by the time you reach the door.
+
+<Platform is="ios">
+
+Also, to protect your pass, the QR code doesn't show up in screenshots or screen recordings.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+Also, to protect your pass, you can't take screenshots or record the screen on this page.
+
+</Platform>
+
+:::
+
+## Open the pass faster {/* #shortcuts */}
+
+Each of these methods takes you straight to the QR code.
+
+| Method | Good for |
+|---|---|
+| [Flip your phone](#flip) | When TigerDuck is already open |
+| [Touch and hold the app icon](#app-icon) | When you don't want to set anything up |
+| [System shortcuts](#system) | When you're using another app |
+| [Home screen widget](#widget) | When you usually open things from the home screen |
+| [Watch](#watch) | When your phone is in your bag |
+
+### Flip your phone {/* #flip */}
+
+While TigerDuck is open, on any page, turn your phone over so the screen faces down, and the pass opens. This feature **is off by default**, so you have to turn it on first.
+
+:::steps
+
+1. **Sign in to the library**
+
+   You can't turn this setting on unless you're signed in.
+
+2. **Turn on Flip to show QR**
+
+   It is in **Settings** > **Pages** > **Library**.
+
+3. **Flip your phone**
+
+   Open TigerDuck, hold the phone with the screen facing up first, then turn it face down.
+
+:::
+
+<Platform is="ios">
+
+After you sign in to the library for the first time and leave this page, TigerDuck also asks whether you want to turn this on.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+The first time you flip your phone during opening hours, TigerDuck also asks whether you want to turn this on. If you choose **Turn on**, the pass opens right away.
+
+</Platform>
+
+Flipping works only during the library's opening hours. At other times, you can put your phone face down on a desk and the QR code doesn't pop up:
+
+| Day | Hours |
+|---|---|
+| Monday to Friday | 08:10 to 23:30 |
+| Saturday and Sunday | 08:30 to 21:30 |
+
+:::info[Public holidays and unplanned closures]
+
+TigerDuck only looks at the day of the week and the time. It doesn't know which days are public holidays or when the library closes unexpectedly. Flipping your phone still opens the QR code on those days, so check the library's own announcements to see whether it is open.
+
+:::
+
+<Platform is="ios">
+
+iPad doesn't have the flip feature.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+This feature needs the phone's rotation vector sensor. If your phone doesn't have one, **Flip to show QR** doesn't appear in Settings.
+
+</Platform>
+
+### Touch and hold the app icon {/* #app-icon */}
+
+On the home screen, touch and hold the TigerDuck icon, then choose **Virtual pass**. This method needs no setup.
+
+### System shortcuts {/* #system */}
+
+<Platform is="ios">
+
+You can put **Virtual pass** in three places:
+
+- **Control Center**: Open Control Center, touch and hold an empty area to start editing, then add TigerDuck's **Virtual pass**.
+- **Lock Screen**: Touch and hold the Lock Screen to customize it, then change one of the buttons at the bottom to **Virtual pass**.
+- **Action button**: On an iPhone with an Action button, go to the system's **Settings** and set the Action button to **Virtual pass**.
+
+:::tip[If your iPhone has an Action button, we recommend this one]
+
+Whatever is on the screen, press and hold the Action button on the side to open the pass.
+
+:::
+
+</Platform>
+
+<Platform is="android fdroid">
+
+Swipe down from the top of the screen to open Quick Settings, start editing, and drag the **Virtual pass** tile in. After that, whichever app you're in, swipe down and tap the tile to open the pass.
+
+You can also tap it while the phone is locked, but you have to unlock the phone before the QR code appears.
+
+</Platform>
+
+### Home screen widget {/* #widget */}
+
+Add TigerDuck's **Library QR Shortcut** widget to your home screen, then tap it to open the pass. The widget itself doesn't show the QR code.
+
+### Watch {/* #watch */}
+
+<Platform is="ios">
+
+After you sign in to the library on your iPhone, your Apple Watch syncs automatically, so you don't need to enter the password on the watch. Open TigerDuck on the watch and swipe right to the leftmost page to see the pass.
+
+:::tip[If the scanner can't read it]
+
+Double-tap the QR code to enlarge it. Swipe up or down to close it.
+
+:::
+
+</Platform>
+
+<Platform is="android">
+
+After you sign in to the library on your phone, your Wear OS watch syncs automatically, so you don't need to enter the password on the watch. Open TigerDuck on the watch and swipe to the leftmost page to see the pass.
+
+:::tip[If the scanner can't read it]
+
+Double-tap the QR code to enlarge it, and double-tap again to restore it. If the size isn't right, adjust it on the watch in **Settings** > **Library QR padding**.
+
+:::
+
+</Platform>
+
+<Platform is="ios android">
+
+This also works when your phone isn't with you, but the watch has to be connected to the internet and must have synced with the phone within the last seven days. If it hasn't synced for too long, the watch asks you to open TigerDuck on your phone.
+
+</Platform>
+
+<Platform is="fdroid">
+
+The F-Droid version doesn't support watches.
+
+</Platform>
+
+## Sign out of the library {/* #sign-out */}
+
+On the Library page, tap the menu in the upper-right corner and choose **Sign out of library**. You can also sign out from **Settings** > **Account** > **Library system**.
+
+:::warning[Signing out clears this data]
+
+Your library account and password are deleted from both the device and the watch, and you have to enter them again next time. The app doesn't ask you to confirm when you sign out. The school system and School Mail aren't affected.
+
+:::
+
+## Questions and answers {/* #faq */}
+
+:::qa[What if my password keeps being wrong?]
+
+First make sure you're entering your library password, not your school system password. If you have never changed it, it is your national ID number by default.
+
+:::
+
+:::qa[What if the QR code doesn't appear?]
+
+Check your internet connection first, then tap **Retry**. Even if you don't, TigerDuck tries again automatically after a while.
+
+:::
+
+:::qa[I already signed in. Why does it ask me to sign in again?]
+
+When the library doesn't accept the saved password, TigerDuck goes back to the sign-in screen. If you changed your library password recently, sign in again with the new one.
+
+:::
+
+:::qa[What if nothing happens when I flip my phone?]
+
+Check these things in order:
+
+- You're signed in to the library, and **Flip to show QR** is on
+- TigerDuck is open on the screen, with no other window on top
+- The current time is within the opening hours listed above
+- The screen faced up first, and then you turned it face down
+
+:::
+
+:::qa[Can't find the Library tab?]
+
+It may have been removed from the bar at the bottom. You can find Library in the **More** tab, or add it back in **Settings** > **Appearance** > **Customize bottom bar**.
+
+:::
+
+:::qa[Can I check my loans or reserve a seat?]
+
+Not at the moment. The Library page only has the virtual pass.
+
+:::

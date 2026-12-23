@@ -1,0 +1,106 @@
+---
+slug: /dev
+title: 开始贡献
+description: 怎么参与 TigerDuck：可以帮什么忙、哪个 repo 适合你、怎么构建、分支与 PR 规则。
+source: 5b8ff7063c49
+---
+
+TigerDuck 是台科大学生开发的校园助手，源代码分散在 `tigerduck-app` 组织的多个公开 repo。这里写给想参与贡献，或想在自己项目使用其中函数库的开发者。各 repo 的细节写在它自己的文档里，这里只整理跨 repo 的部分。
+
+想先看整体长什么样子，请读[系统架构](./architecture.mdx)、[功能与 repo 对照](./features.mdx)和[共用规范](./conventions.mdx)。
+
+## 可以帮什么忙 {/* #ways */}
+
+- **写程序**：App、网站、后端与工具都收 PR。
+- **翻译**：字符串集中在 [app-translation](./repos/app-translation.mdx)，改 JSON 就能帮上忙，不需要会写 App。做法见[翻译流程](./conventions.mdx#translation)。
+- **测试**：Apple 平台的 App 有 TestFlight 版本；Android 的实时更新在不同品牌上表现不一，真机测试结果很有用（见 [live-updates-compat](./repos/live-updates-compat.mdx)）。
+- **反馈问题**：到对应 repo 开 issue，写清楚版本、设备和重现步骤。安全性问题请勿开公开 issue：请从 repo 的 Security 标签页私下报告，标签页里没有“Report a vulnerability”的话，到 Discord 私信核心开发者。
+
+## 哪个 repo 适合你 {/* #repos */}
+
+| Repo | 语言 | 新手可以做什么 |
+|---|---|---|
+| [tigerduck-app](./repos/tigerduck-app.mdx) | Swift | iPhone、iPad、Mac、Apple Watch 的 UI 与功能修正 |
+| [tigerduck-app-android](./repos/tigerduck-app-android.mdx) | Kotlin | Android 与 Wear OS 的 UI、功能修正、F-Droid 版本 |
+| [tigerduck-backend](./repos/tigerduck-backend.mdx) | Python | 公告、推送、同步逻辑与测试 |
+| [tigerduck-web](./repos/tigerduck-web.mdx) | TypeScript | 官网页面布局与文案 |
+| [web-share](./repos/web-share.mdx) | TypeScript | 分享链接的落地页 |
+| [app-translation](./repos/app-translation.mdx) | JSON、Python | 翻译与校对 |
+| [name-abbr](./repos/name-abbr.mdx) | JSON、Python | 补课程与教室简称 |
+| [live-updates-compat](./repos/live-updates-compat.mdx) | Kotlin | 新品牌、新系统版本的 Live Update 支持 |
+| [announcement-classifier](./repos/announcement-classifier.mdx) | Python | 分类模型的训练与评估脚本 |
+| [moodle-selfhost](./repos/moodle-selfhost.mdx) | Shell、PHP | 测试数据与本地 Moodle 环境 |
+| [is-ntust-down](./repos/is-ntust-down.mdx) | Go | 学校服务的状态检查 |
+
+## 构建主要的 repo {/* #setup */}
+
+clone 时记得带上 submodule，两个 App 与后端缺了它会构建失败或缺字符串。
+
+```bash
+git clone --recurse-submodules https://github.com/tigerduck-app/<repo>.git
+```
+
+### Apple {/* #setup-apple */}
+
+需要 macOS、Xcode 26 以上。用 Xcode 打开 `swift/TigerDuck.xcodeproj` 后按 `⌘R`。构建时会用 `python3` 从翻译 submodule 生成字符串。详见 [README](https://github.com/tigerduck-app/tigerduck-app/blob/dev/README.md) 与 [AGENTS.md](https://github.com/tigerduck-app/tigerduck-app/blob/dev/AGENTS.md)。
+
+### Android {/* #setup-android */}
+
+需要 Android Studio、Android SDK Platform 37、JDK 21 与 Python 3.9 以上。有 `play` 与 `fdroid` 两个 flavor：
+
+```bash
+./gradlew :app:assemblePlayDebug     # 或 :app:assembleFdroidDebug
+./gradlew :wear:assembleDebug        # Wear OS
+```
+
+详见 [README](https://github.com/tigerduck-app/tigerduck-app-android/blob/dev/README.md) 与 [debug/DEBUG.md](https://github.com/tigerduck-app/tigerduck-app-android/blob/dev/debug/DEBUG.md)。
+
+### 后端 {/* #setup-backend */}
+
+需要 Python 3.13、[uv](https://github.com/astral-sh/uv) 和一个测试用的 Postgres。改程序只要能跑测试就够了：
+
+```bash
+uv sync
+uv run pytest
+```
+
+数据库连接方式写在 [README 的“开发”](https://github.com/tigerduck-app/tigerduck-backend/blob/dev/README.md)与 `server/tests/conftest.py`。
+
+### 网站 {/* #setup-web */}
+
+```bash
+npm install
+npm run dev
+```
+
+见 [tigerduck-web 的 README](https://github.com/tigerduck-app/tigerduck-web/blob/main/README.md)。
+
+### 不用学校账号也能测 {/* #test-data */}
+
+需要测 Moodle 相关功能时，可以用 [moodle-selfhost](./repos/moodle-selfhost.mdx) 在本地搭一套和台科同版本的 Moodle。
+
+## 分支与 Pull Request {/* #pull-requests */}
+
+:::info[开 PR 前先讨论]
+
+tigerduck-app-android 和 app-translation 要求开 PR 之前先在 Discord 的 `#devs-chat` 和核心开发者讨论过，没有人事先知道的 PR 可能直接关闭。其他 repo 做大改动前，也建议先开 issue 或讨论。
+
+:::
+
+| Repo | PR 目标分支 |
+|---|---|
+| tigerduck-app、tigerduck-app-android、tigerduck-backend、live-updates-compat | `dev`（发版时再由 `dev` 合并到 `main`） |
+| 其他 repo | `main` |
+
+分支命名用 `feature/...` 或 `fix/...`。PR 标题与 commit 格式见[共用规范](./conventions.mdx#commits)。
+
+检查与审查：
+
+- CI 会在 PR 上跑。Apple repo 有单元测试、版本号、翻译 key、注释规则等检查；Android 有两个 flavor 的构建测试和 guardrails；后端跑 `ruff`、`pytest` 和后台的构建。
+- Apple、Android、后端使用 Greptile 做 AI review。Apple repo 要求修到信心分数 5/5（卡在 3 或 4 时个案处理）。
+- 改到翻译时，先提 app-translation 的 PR。功能需要后端配合时，后端也要开 PR 并互相链接。
+
+## 在哪里问 {/* #ask */}
+
+- [Discord](https://tigerduck.app/discord)：讨论想法、问构建问题。
+- 各 repo 的 [GitHub Issues](https://github.com/tigerduck-app)：回报错误与功能建议。

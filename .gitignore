@@ -10,6 +10,8 @@
 
 # Generated files
 .docusaurus
+.docusaurus-build
+.wrangler
 .cache-loader
 
 # Misc

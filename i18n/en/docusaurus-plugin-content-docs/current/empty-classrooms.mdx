@@ -1,0 +1,175 @@
+---
+title: Empty classrooms
+description: How to find out which classrooms are free in a period, how TigerDuck picks a room for you between two classes, and why a room shown as free may be in use.
+platforms: [ios, android, fdroid]
+source: f4615e3796db
+---
+
+Use **Empty classroom** to see which rooms in which buildings have no class right now. If you have classes that day, TigerDuck also looks at where your last class was and where your next one is, and picks a room that is on your way.
+
+<Simulator screen="empty-classrooms" alt="The Empty classroom page, with a suggested room, the buildings, and the times each room is free">Tap the **More** tab at the bottom, then tap **Empty classroom**</Simulator>
+
+## Get started {/* #start */}
+
+**Empty classroom** is in the **More** tab. You need to sign in to the school system first, because the school's classroom system is visible only after you sign in.
+
+If you look for rooms often, you can put it in the tab bar at the bottom of the screen. To find out how, read about the [bottom bar](./customization.mdx#tab-bar).
+
+This feature isn't available on Mac yet. Use your phone instead.
+
+## Find an empty classroom {/* #find */}
+
+:::steps
+
+1. **Choose a date**
+
+   Tap the date to see a list of 14 days starting from today. The furthest you can look is 13 days ahead.
+
+2. **Choose a period**
+
+   The row of periods runs from period 1 to period 10, followed by the evening periods A to D. Each one shows its start time. The upper-right corner shows when the period you chose starts and ends.
+
+3. **Choose a building**
+
+   The number next to a building is how many classrooms are still free in that period.
+
+4. **Look at the list of classrooms**
+
+   Classrooms are arranged by floor. Each one shows how late you can stay.
+
+:::
+
+When you open the page, the current period is already selected. During a break, the next period is selected. If today's periods are all over, or there are no classes today, the page jumps to the first period of the next school day.
+
+Periods that are over are dimmed, but you can still tap them to look back. The page also remembers the building you chose last time.
+
+:::tip[If you looked in advance, check again before you leave]
+
+For example, if you looked the night before, someone may have booked the room since then.
+
+:::
+
+### Buildings you can check {/* #buildings */}
+
+| Code | Building | Code | Building |
+|---|---|---|---|
+| AD | Administration Building | LB | Library |
+| AU | Auditorium | MA | Management Building |
+| E1 | Engineering Building I | RB | Research Building |
+| E2 | Engineering Building II | T1 | First Teaching Building |
+| EE | Electrical Engineering Building | T2 | Second Teaching Building |
+| IA | IA Building | T3 | Third Teaching Building |
+| IB | International Building | T4 | Fourth Teaching Building |
+| | | TR | AAEON Building |
+
+The page lists only buildings that have classrooms in the school's system, so you may not see every one of these. Only classrooms on the main campus are included.
+
+## Understand the results {/* #read */}
+
+Next to each classroom is a green bar that shows the stretch of the day when the room stays free. The longer the bar, the longer you can stay.
+
+Tap a classroom to open its full timetable for that day, which shows the status of every period:
+
+| Shown | Meaning |
+|---|---|
+| Free | No class in this period, and nobody has booked the room |
+| Booked | Someone has registered a booking with the school |
+| Course name and teacher | There is a class in this period |
+
+In today's timetable, a line marks the current time.
+
+If the building you chose has no rooms left, you see "No free classrooms" and the two nearest buildings that still have some. Tap one to switch to it. There is also a button that takes you straight to the next period, because sometimes a room opens up as soon as this period ends.
+
+## Suggestions between two classes {/* #suggestion */}
+
+Sometimes a card above the list tells you exactly which room to go to. It uses your class table for that day, so it knows which class you just left and where you are going next.
+
+TigerDuck picks a classroom in this order:
+
+1. If you have a class later, rooms where you can stay until that class starts come first.
+2. Then the room with the least walking. This adds up the walk from your last class and the walk to your next class, including stairs.
+3. Then the room that stays free the longest.
+
+The card shows when you can use the room, and the route: how many floors up or down from your last classroom, how many minutes the walk takes, and how long it then takes to reach your next class. The best match is at the top, with two alternatives below it in case the first is too crowded.
+
+:::info[Walking times are estimates]
+
+The walking minutes are estimated from the distance between buildings and the floors. They don't include waiting for elevators or crowds. If you are rushing to a class, leave yourself some extra time.
+
+:::
+
+### When suggestions appear {/* #when */}
+
+Suggestions appear only on the **Empty classroom** page, not on Home or the class table. All of these must be true:
+
+- You have no class in the period you chose
+- You have a class before or after that period on that day, and TigerDuck knows which building it is in
+- There are still empty classrooms in that period
+
+This means that you don't get a suggestion on a day with no classes at all. When you switch to another date or period, the suggestion changes too.
+
+[Course changes](./class-table.mdx#changes) are taken into account. If your next class has a room change, the suggestion uses the new location. If a class is cancelled, it isn't treated as a class you are going to.
+
+## Why someone may be in a room shown as free {/* #accuracy */}
+
+The data comes from the school's classroom booking system (cour01.ntust.edu.tw). The system has only two kinds of data: scheduled courses and registered bookings. **If people use a classroom without registering, the system doesn't know**, and TigerDuck can't tell either.
+
+The opposite happens too. When a teacher cancels a class at short notice, the system still follows the fixed weekly timetable and shows a class, even though the room may actually be empty.
+
+:::warning[Before you go in, check that nobody is inside]
+
+**Free** only means that the school's system has no class and no registered booking. **It doesn't guarantee that you can use the classroom.** If people are already inside, or someone arrives with a booking record, let them have the room.
+
+:::
+
+TigerDuck shows only **Booked**. It doesn't show who made the booking.
+
+## Updates and errors {/* #refresh */}
+
+The app reads the data directly from the school's system, not through TigerDuck's server. It keeps the data it has read for a while. Today's data is read again after about 15 minutes. The following days change less, so they update about every 3 hours.
+
+To check right away whether someone has just booked a room, pull down on the page to read the data again. TigerDuck can read only one day at a time from the school, so if you switch between several dates in a row, the results may take a moment to appear.
+
+If the school's system can't be reached and the app still has data less than 12 hours old, it shows the old data first, and the dot next to the title turns red. If there is no data to show at all, you see "Couldn't load". Tap **Retry** to try again.
+
+### No data {/* #no-data */}
+
+Weekends, holidays and days outside the semester show "No data". On a holiday, the page also says which holiday it is. Tap the button below to jump straight to the next school day.
+
+:::info[Why holidays aren't shown as all free]
+
+On holidays and during the winter and summer breaks, the school's system still shows classes according to the usual weekly timetable, and on weekends it has no data at all. Showing that would give you wrong results, so TigerDuck doesn't show it.
+
+:::
+
+## Questions and answers {/* #faq */}
+
+:::qa[Can I book a classroom in TigerDuck?]
+
+No, you can only view classrooms in TigerDuck. To book one officially, follow the school's booking rules.
+
+:::
+
+:::qa[Why can't I find a certain classroom?]
+
+The page lists only main campus classrooms that are in the school's classroom booking system. Spaces that aren't in that system don't appear. Also check that you chose the right building. Some room codes start with the building code: TR-214, for example, is in the AAEON Building.
+
+:::
+
+:::qa[I have a free period right now. Why is there no suggestion?]
+
+The most common reason is that you have no classes before or after it that day, or that those classes have no classroom listed. You can still choose a building yourself. Also, during a break the next period may already be selected, so check which period is selected at the top.
+
+:::
+
+:::qa[Can I check classrooms more than two weeks from now?]
+
+No. The furthest you can look is 13 days ahead.
+
+:::
+
+:::qa[Can other people find out which classroom I am looking for?]
+
+TigerDuck's server doesn't receive what you look up. The app signs in to the school's system with your account to read the data, and it picks the room and works out the route on your device.
+
+:::

@@ -1,0 +1,36 @@
+---
+title: moodle-selfhost
+description: 在本地搭一套和台科同版本的 Moodle，供开发测试。
+source: 1a4bacd35882
+---
+
+学生在台科 Moodle 上没有管理权限，无法开测试课程或造数据。这个 repo 用 Docker 在本地搭一套固定到台科所用版本的 Moodle，走 HTTPS，可以创建各种状态的课程、作业、讨论区与成绩，给两个 App 和后端测试用。只限开发使用，不要放到网络上。
+
+发送的通知信和重设密码信会被拦在本地的 Mailpit，不会真的发送。seed 数据仿照台科的学号、课程号与各种作业状态，重跑一次就整批换新。
+
+| 项目 | 内容 |
+|---|---|
+| 语言 | Shell、PHP |
+| 许可证 | MIT |
+| 版本 | Moodle 4.5.15+ |
+| 部署 | 开发者自己的电脑 |
+| Repo | [tigerduck-app/moodle-selfhost](https://github.com/tigerduck-app/moodle-selfhost) |
+
+## 开始使用 {/* #start */}
+
+```bash
+git clone --recurse-submodules https://github.com/tigerduck-app/moodle-selfhost.git
+cd moodle-selfhost
+./moodle up
+./moodle seed
+```
+
+## 改之前要知道 {/* #before */}
+
+- 登录方式和台科不同：这里用 Moodle 自己的表单，没有学校 SSO。
+- Android 的 debug 版可以用 `./moodle app android` 连上；iOS 还没有这个开关。
+- 不要放进任何来自台科 Moodle 的真实数据或 token。
+
+## 文档 {/* #docs */}
+
+[README](https://github.com/tigerduck-app/moodle-selfhost/blob/main/README.md) 与 [docs/](https://github.com/tigerduck-app/moodle-selfhost/tree/main/docs)。

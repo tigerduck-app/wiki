@@ -1,0 +1,29 @@
+---
+title: tigerduck-app
+description: The TigerDuck app for iPhone, iPad, Mac and Apple Watch.
+source: c44f60463977
+---
+
+All the apps for Apple platforms are in this repository: the iPhone and iPad app, the native Mac app (not Catalyst), the Apple Watch app, and the extensions for widgets and Live Activities.
+
+For features that need a school account (the list of selected courses, grades, Library, School Mail and so on), the app connects directly to the school's systems; sync and push notifications rely on [tigerduck-backend](./tigerduck-backend.mdx). Interface strings and short names come from two other repositories and are shared with the Android version. The Mac version's layout is kept separately in `Platform/Mac/`, and some features are available only on iPhone and iPad.
+
+| Item | Details |
+|---|---|
+| Language | Swift, SwiftUI |
+| License | AGPL-3.0 |
+| Version | 4.2.11; requires at least iOS 18, macOS 14 or watchOS 11 |
+| Distribution | App Store, TestFlight |
+| Repository | [tigerduck-app/tigerduck-app](https://github.com/tigerduck-app/tigerduck-app) |
+
+## Before you make changes {/* #before */}
+
+- `app-translation/` and `name-abbr/` are submodules; the build fails if you haven't fetched them.
+- Each rule lives in one place only (signing out of an account, saving courses, Taipei time and so on), and `tools/check_architecture.py` blocks a second implementation.
+- After you add or move a Swift file, update the Mac target's file list (`tools/check_macos_sources.py`).
+- Write comments in English, and only to explain why; CI checks this.
+- You don't have to run the backend locally; the app connects to the production service by default.
+
+## Documentation {/* #docs */}
+
+[README](https://github.com/tigerduck-app/tigerduck-app/blob/dev/README.en.md), [AGENTS.md](https://github.com/tigerduck-app/tigerduck-app/blob/dev/AGENTS.md) (each subfolder also has its own), [docs/decisions](https://github.com/tigerduck-app/tigerduck-app/tree/dev/docs/decisions).

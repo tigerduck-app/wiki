@@ -1,0 +1,80 @@
+---
+title: Shared conventions
+description: Commit and PR format, the translation workflow, vocabulary, decision records, consistency between the two apps, and each repository's license.
+source: ef01b5d6748e
+---
+
+This page collects the practices that apply across repositories. Each repository also has its own rule files (`README`, `CONTRIBUTING.md`, `AGENTS.md`, `CLAUDE.md`); where they differ from this page, follow the repository's own documents.
+
+## Commits and PRs {/* #commits */}
+
+Write titles in English, in the [Conventional Commits](https://www.conventionalcommits.org/) format:
+
+```
+fix(mail): keep inline images in proportion
+```
+
+The translation repository often uses `feat(strings): …` and `fix(strings): …`. In the PR description, say clearly what you changed, why, and which devices you tested on; attach screenshots for UI changes. If text that users can see has changed, list it in the description. If you used AI assistance, the PR templates of Android and app-translation require you to list the models, and the author is responsible for the content.
+
+## Translation workflow {/* #translation */}
+
+The only source of strings is `source/<language>.json` in [app-translation](./repos/app-translation.mdx). Don't edit strings directly in the app repositories.
+
+1. Choose a group: the default is `shared`. Use `android` or `apple` only when the string mentions a system feature that exists on just that platform. Use `backend` only for text that the server itself produces (such as push content). A key can appear in only one group.
+2. Name the key: use `snake_case`, start with the feature area (such as `class_table_` or `settings_`), and sort alphabetically within the group.
+3. Every language file must have the same keys. A PR must have at least English or Traditional Chinese translated; the core developers fill in the rest before merging.
+4. Run the generator and the checks, and commit the changes in `generated/` along with yours:
+
+```bash
+python3 tools/localization/generate_localizations.py
+python3 tools/localization/check_sources.py keys
+python3 tools/localization/check_sources.py untranslated
+```
+
+How strings reach each program: Android and Apple generate resource files from the submodule's `source/` on every build; the backend uses `generated/backend/`. For all three, you only need to move the submodule's pin. The exception is the What's New introduction page in the Apple app, whose Traditional Chinese and English text is written directly in Swift.
+
+### Supported languages {/* #locales */}
+
+There are 51: `bg`, `bn`, `ca`, `cs`, `da`, `de`, `el`, `en`, `en-GB`, `es`, `et`, `fi`, `fil`, `fr`, `gu`, `hi`, `hr`, `hu`, `id`, `is`, `it`, `ja`, `kk`, `kn`, `ko`, `lt`, `lv`, `ml`, `mr`, `ms`, `nl`, `no`, `pa`, `pl`, `pt-BR`, `pt-PT`, `ro`, `ru`, `sk`, `sl`, `sr`, `sv`, `ta`, `te`, `th`, `tr`, `uk`, `vi`, `yue-HK`, `zh-Hans`, `zh-Hant`. The official website and the share page have their own text and don't go through this workflow.
+
+### Names that aren't translated {/* #brands */}
+
+- `TigerSync` stays as it is in every language.
+- Live Activity (Apple, 即時動態) and Live Updates (Android, 即時更新) have translated names only in Chinese; every other language writes `Live Activity` and `Live Updates`. In Chinese text, don't add the English next to them.
+- Names of campus buildings and departments exist only in Chinese and English. They come from the school's public information, and aren't transliterated into other languages.
+
+## Vocabulary {/* #glossary */}
+
+The same concept must have the same word in both apps, the backend and the UI: for example, course changes, evaluations, pen pals and importing a class table. Definitions, and the wordings to avoid, are in the `GLOSSARY.md` of each repository: [Apple](https://github.com/tigerduck-app/tigerduck-app/blob/dev/GLOSSARY.md), [backend](https://github.com/tigerduck-app/tigerduck-backend/blob/dev/GLOSSARY.md), [this wiki](https://github.com/tigerduck-app/wiki/blob/main/GLOSSARY.md).
+
+## Decision records {/* #decisions */}
+
+A decision that affects several files, and that someone will later ask the reason for, is written up as a decision record: one file per decision, numbered in order. A record that no longer applies is marked as superseded and linked to the one that replaces it, not deleted. [docs/decisions](https://github.com/tigerduck-app/tigerduck-app/tree/dev/docs/decisions) in the Apple repository is the most complete, and much of it also applies to Android. For work that spans several sessions or affects the architecture, the Apple repository also uses `openspec/changes/` to write a plan first.
+
+## Consistency between the two apps {/* #parity */}
+
+The two apps are separate native implementations and share no code. These practices keep them consistent:
+
+- They share the translation and short-name submodules.
+- They have the same demo account data (`demo.json`). A change on the Apple side needs an Android issue to bring it over.
+- The format of class table share codes is the same in both, and shared test codes pin it down.
+- The mail warning rules are checked against a shared `warnings.json` fixture. A difference is acceptable only if it can't cause a link that leads outside the school to be missed.
+- TigerSync's conflict handling rules match on both sides.
+
+## Licenses {/* #licenses */}
+
+| Repository | License |
+|---|---|
+| tigerduck-app | AGPL-3.0 |
+| tigerduck-app-android | AGPL-3.0 |
+| tigerduck-backend | AGPL-3.0 |
+| tigerduck-web | AGPL-3.0 |
+| web-share | AGPL-3.0 |
+| app-translation | AGPL-3.0 |
+| announcement-classifier | AGPL-3.0 |
+| name-abbr | MIT |
+| moodle-selfhost | MIT |
+| live-updates-compat | Apache-2.0 |
+| is-ntust-down | GPL-3.0 |
+
+Before you reuse code, read the `LICENSE` of the repository it comes from. In general, MIT and Apache-2.0 are permissive licenses: you can use the code in projects under other licenses, but you must keep the copyright and license notices (Apache-2.0 has further conditions, such as the NOTICE file and marking your changes). GPL-3.0 and AGPL-3.0 are copyleft: if you merge their code into your project and distribute it, you usually have to release the source of the whole derivative work under compatible terms, and AGPL-3.0 extends this to providing a service over a network. So bringing permissively licensed code into TigerDuck is usually fine, but the other direction isn't: you can't move AGPL code into a permissively licensed repository such as name-abbr or live-updates-compat. This is only a rough outline; when in doubt, go by the full text of the license or consult a professional.

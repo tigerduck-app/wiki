@@ -1,0 +1,23 @@
+{
+  "sidebar.user.category.開始使用": {
+    "message": "Getting started"
+  },
+  "sidebar.user.category.學習": {
+    "message": "Study"
+  },
+  "sidebar.user.category.校園": {
+    "message": "Campus"
+  },
+  "sidebar.user.category.朋友": {
+    "message": "Friends"
+  },
+  "sidebar.user.category.工具": {
+    "message": "Tools"
+  },
+  "sidebar.user.category.設定": {
+    "message": "Settings"
+  },
+  "sidebar.dev.category.各 repo": {
+    "message": "Repositories"
+  }
+}

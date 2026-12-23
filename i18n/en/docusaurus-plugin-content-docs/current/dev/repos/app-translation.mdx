@@ -1,0 +1,29 @@
+---
+title: app-translation
+description: The translated strings shared by Android, Apple and the backend.
+source: 6fd4a7a3b753
+---
+
+Every interface string that the two apps and the backend show is here, split into four groups, `shared`, `android`, `apple` and `backend`, in 51 languages. The three program repositories include it as a git submodule. If you want to help translate or correct the wording, this is the only place to edit.
+
+Android and Apple generate their own resource files from here at build time, and the backend uses the generated version inside the repository, so in all three you only need to move the submodule's pin to get new strings.
+
+| Item | Details |
+|---|---|
+| Language | JSON strings, Python tools |
+| License | AGPL-3.0 |
+| Version | No version number; each repository pins a commit |
+| Deployment | Bundled when the apps and the backend are built |
+| Repository | [tigerduck-app/app-translation](https://github.com/tigerduck-app/app-translation) |
+
+## Before you make changes {/* #before */}
+
+- Discuss it with the core developers on Discord before you open a PR. Adding or changing a key in `shared` needs the approval of two core developers, because both apps get it.
+- CI checks that the keys are exactly the same in every language, and that no value which should be translated is still in English. Values that are meant to be in English must be listed in `config/same-as-english.json`.
+- Removing a key makes the Android build fail and makes the Apple app show the key's name, so first make sure that nobody uses it.
+
+For the workflow, see [Shared conventions](../conventions.mdx#translation).
+
+## Documentation {/* #docs */}
+
+[CONTRIBUTING.md](https://github.com/tigerduck-app/app-translation/blob/main/CONTRIBUTING.md), [CONVENTIONS.md](https://github.com/tigerduck-app/app-translation/blob/main/CONVENTIONS.md).

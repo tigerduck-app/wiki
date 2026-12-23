@@ -1,0 +1,29 @@
+---
+title: is-ntust-down
+description: A status page for NTUST's online services.
+source: 232ae623ebd6
+---
+
+This status page monitors whether Moodle, the course selection system, school mail, the course search API and the TigerDuck backend are working. Besides checking that a site can be reached, it also tests whether SSO sign-in really works, because a school page may open while its sign-in is broken.
+
+The page has two kinds of status bars, for the last 24 hours and the last 90 days, and also offers public status data for other tools to read. It runs independently of the TigerDuck backend, and does its own fetching and its own record keeping.
+
+| Item | Details |
+|---|---|
+| Language | Go, PostgreSQL |
+| License | GPL-3.0 |
+| Version | No versioned releases |
+| Deployment | [status.ntust.org](https://status.ntust.org) |
+| Repository | [tigerduck-app/is-ntust-down](https://github.com/tigerduck-app/is-ntust-down) |
+
+## Before you make changes {/* #before */}
+
+- **Don't remove the account lockout protection**: Moodle locks an account after repeated failed sign-ins, so there is a circuit breaker and a daily limit, and a single check never sends the credentials twice.
+- Don't switch to `/login/token.php`; every attempt there counts as a failed sign-in.
+- The school mail sign-in has a CAPTCHA, so only the page is checked, with no automatic sign-in.
+- The list of services is written in the code, so that a configuration typo can't silently drop a row from the status page.
+- `make test` doesn't need a database and doesn't connect to the school.
+
+## Documentation {/* #docs */}
+
+[README](https://github.com/tigerduck-app/is-ntust-down/blob/main/README.md).

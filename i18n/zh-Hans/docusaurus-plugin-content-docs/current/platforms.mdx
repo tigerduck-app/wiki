@@ -1,0 +1,59 @@
+---
+title: 各平台功能对照
+description: iPhone、iPad、Mac、Android、F-Droid 版和手表各有哪些功能，以及为什么不一样。
+source: e813a889de39
+---
+
+TigerDuck 在每个平台上的功能不完全相同。有些是系统的限制，有些是还没做到。这一页列出目前正式版的差别。
+
+export const watchOnMac = "手表要和手机配对，Mac 不能把数据传到手表上";
+export const watchOnFDroid = "把数据传到手表需要 Google Play 服务，F-Droid 的规范不允许使用";
+
+<div className="comparison">
+
+| 功能 | iPhone、iPad | Mac | Android | F-Droid |
+|---|:-:|:-:|:-:|:-:|
+| **学习** | | | | |
+| [首页的时光机](./home.mdx#time-slider) | <Yes /> | <No>Mac 的首页改用今天的课和下一节课两张卡片</No> | <Yes /> | <Yes /> |
+| [编辑首页](./home.mdx#edit) | <Yes /> | <No>尚未支持</No> | <Yes /> | <Yes /> |
+| [课表](./class-table.mdx) | <Yes /> | <Yes /> | <Yes /> | <Yes /> |
+| [导出课表](./class-table.mdx#export) | <Yes /> | <No>尚未支持</No> | <Yes /> | <Yes /> |
+| [作业列表](./assignments.mdx) | <Yes /> | <Partly>没有作业页，点作业会用浏览器打开 Moodle</Partly> | <Yes /> | <Yes /> |
+| [课程教材](./assignments.mdx#course-pages) | <Yes /> | <Yes /> | <Yes /> | <Yes /> |
+| [行事历](./calendar.mdx) | <Yes /> | <Partly>事件不能点开，“还要上课？”要在手机上设置</Partly> | <Yes /> | <Yes /> |
+| [历年成绩](./scores.mdx) | <Yes /> | <Partly>没有学分统计和单一课程的详细数据</Partly> | <Yes /> | <Yes /> |
+| [教学评价](./course-evaluation.mdx) | <Yes /> | <No>尚未支持，请从信息系统打开学校的网页填写</No> | <No>尚未支持，请从信息系统打开学校的网页填写</No> | <No>尚未支持，请从信息系统打开学校的网页填写</No> |
+| **校园和朋友** | | | | |
+| [公告](./bulletins.mdx) | <Yes /> | <Partly>不能用处室和类别筛选，也不会显示“重要”</Partly> | <Yes /> | <Yes /> |
+| [邮箱](./mail.mdx) | <Yes /> | <No>尚未支持，可以使用学校邮箱的网页版</No> | <Yes /> | <Yes /> |
+| [图书馆](./library.mdx) | <Yes /> | <No>尚未支持，请用手机或手表打开入馆证</No> | <Yes /> | <Yes /> |
+| [空教室](./empty-classrooms.mdx) | <Yes /> | <No>尚未支持</No> | <Yes /> | <Yes /> |
+| [信息系统](./information-system.mdx) | <Yes /> | <Partly>用你的浏览器打开，不会自动登录</Partly> | <Yes /> | <Yes /> |
+| [社团](./clubs.mdx) | <Yes /> | <No>尚未支持</No> | <Yes /> | <Yes /> |
+| [课表分享](./class-table-sharing.mdx) | <Yes /> | <Partly>不能用相机扫描，请用图片或链接导入</Partly> | <Yes /> | <Yes /> |
+| [笔友](./pen-pals.mdx) | <Yes /> | <Partly>可以查看，配对要在 iPhone 或 iPad 上进行</Partly> | <No>尚未支持，可以改用课表分享</No> | <No>尚未支持，可以改用课表分享</No> |
+| **工具和同步** | | | | |
+| [小组件](./widgets.mdx) | <Yes /> | <Yes /> | <Yes /> | <Yes /> |
+| [实时活动、实时更新](./live-activities.mdx) | <Yes /> | <No>Mac 版不会产生实时活动。macOS 26 以上可以在菜单栏显示 iPhone 的实时活动</No> | <Yes /> | <Yes /> |
+| [作业到期提醒](./notifications.mdx#assignments) | <Yes /> | <No>Mac 版不会发通知</No> | <Yes /> | <Yes /> |
+| [公告通知](./notifications.mdx#bulletins) | <Yes /> | <No>Mac 版不会发通知</No> | <Yes /> | <No>需要 Google 的推送服务，F-Droid 的规范不允许使用</No> |
+| [新邮件通知](./notifications.mdx#mail) | <Yes /> | <No>Mac 版没有邮箱，也不会发通知</No> | <Yes /> | <Yes /> |
+| [TigerSync](./tigersync.mdx) | <Yes /> | <Yes /> | <Yes /> | <No>需要 Google 的服务，F-Droid 的规范不允许使用</No> |
+| **[手表](./watch.mdx)** | | | | |
+| 现在和下一节课 | <Yes /> | <No>{watchOnMac}</No> | <Yes /> | <No>{watchOnFDroid}</No> |
+| 今天的课 | <Yes /> | <No>{watchOnMac}</No> | <Yes /> | <No>{watchOnFDroid}</No> |
+| 虚拟入馆证 | <Yes /> | <No>{watchOnMac}</No> | <Yes /> | <No>{watchOnFDroid}</No> |
+| 表盘上的“下一堂课” | <Yes /> | <No>{watchOnMac}</No> | <Yes /> | <No>{watchOnFDroid}</No> |
+| 智能叠放或功能块 | <Yes /> | <No>{watchOnMac}</No> | <Yes /> | <No>{watchOnFDroid}</No> |
+| 在手表上请求同步 | <Yes /> | <No>{watchOnMac}</No> | <No>手表上没有同步的按钮，请打开手机上的 TigerDuck</No> | <No>{watchOnFDroid}</No> |
+| 作业、成绩、公告 | <No>尚未支持</No> | <No>{watchOnMac}</No> | <No>尚未支持</No> | <No>{watchOnFDroid}</No> |
+
+</div>
+
+手表的功能，iPhone 那一栏是 Apple Watch，Android 那一栏是 Wear OS，都要搭配手机使用。
+
+## 为什么不一样 {/* #why */}
+
+**iPad** 和 iPhone 是同一个 App。iPad 没有[翻面打开入馆证](./library.mdx#flip)和灵动岛，但有特大尺寸的小组件。
+
+**F-Droid** 的规范不允许使用 Google 的服务，所以少了推送、同步和手表。要选哪一个版本，请看[安装与登录](./getting-started.mdx#fdroid)。

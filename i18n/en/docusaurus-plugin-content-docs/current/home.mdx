@@ -1,0 +1,429 @@
+---
+title: Home
+description: How to use the time machine, assignment list and quick widgets on Home, and how to arrange Home the way you like it.
+source: f2268deb18aa
+---
+
+Home shows where your next class is and which assignments you still have to submit. Right after you install the app, Home has two sections, **Time machine** and **Assignments**. You can add shortcuts to the features you use often, or change the order of the sections.
+
+<Simulator screen="home" alt="Home, with the time machine and course cards at the top and the assignment list below">The app opens on Home. Try dragging the time machine left and right</Simulator>
+
+## Greeting {/* #greeting */}
+
+The title at the top of Home is a greeting. If the app is in Chinese or English, you see a sentence prepared by TigerDuck. It changes with the time, the day of the week and special days, and stays the same on one device within the same part of the same day. If the app can't get these sentences, it shows **Good morning**, **Good afternoon** or **Good evening**, depending on the time.
+
+## Time machine {/* #time-slider */}
+
+<Platform is="ios android fdroid">
+
+The time machine lays out your classes on a timeline. The pointer in the middle is the time you're looking at, and the cards above show the class at that time. When you open the app, the pointer is at the current time.
+
+| Right now | What the cards show |
+|---|---|
+| You're in class | This class |
+| You're between two classes | The class that just ended and the next one, both faded |
+| Today's classes haven't started | Your next class |
+| You have no more classes after this | The previous class |
+| Two courses overlap at this time | Both courses |
+
+A card shows the class time, course name, classroom and teacher. If the class isn't today, it shows the date too. Tap a card to open the [course details](./class-table.mdx), where you can go on to the announcements, materials and assignments.
+
+</Platform>
+
+<Platform is="mac">
+
+Home on Mac has no time machine. It shows course cards side by side instead, as described in [Home on Mac](#mac) below.
+
+</Platform>
+
+### See classes at another time {/* #scrub */}
+
+<Platform is="ios android fdroid">
+
+:::steps
+
+1. **Hold the timeline and drag it left or right**
+
+   Drag left to see later classes and right to see earlier ones. The cards change as you drag, and the date and time at the pointer appear above the timeline.
+
+2. **Lift your finger**
+
+   The time machine stays at the time you chose. It doesn't jump back by itself.
+
+3. **Tap Now to return to the current time**
+
+   After you drag, a **Now** button appears in the upper-right corner.
+
+:::
+
+</Platform>
+
+<Platform is="ios">
+
+You can also double-tap the timeline to go straight back to the current time.
+
+</Platform>
+
+<Platform is="ios android fdroid">
+
+The colored blocks on the timeline are courses, in the same colors as in the class table. Gaps without classes are shortened. You can see about four weeks before and after the time where you stopped, and the timeline extends further when you drag to its edge. Your phone vibrates lightly as you drag, so you can feel how far you've moved.
+
+:::tip[Does dragging feel backwards?]
+
+Some people expect dragging right to go to the future. Tap **More actions** in the upper-right corner and turn on **Invert slider direction** to reverse it. This setting is off by default. You can also find it in **Settings** > **Pages** > **Home**.
+
+:::
+
+</Platform>
+
+<Platform is="mac">
+
+The Mac app doesn't have this feature yet. Use it on your phone, or go to the [class table](./class-table.mdx) and switch dates there.
+
+</Platform>
+
+### Cancelled classes, room changes and club activities {/* #slider-changes */}
+
+<Platform is="ios android fdroid">
+
+[Course changes](./class-table.mdx#changes) are marked on the time machine:
+
+| Change | How it looks on the time machine |
+|---|---|
+| Cancelled class | The block on the timeline becomes a dashed outline. On the card, the time and course name are crossed out and **Cancelled** appears |
+| New time | The new time is shown in a different color, with a clock icon in front |
+| Room change | The new classroom is shown in a different color, with an arrow icon in front |
+| Assessment (exam, quiz or whole-class presentation) | A dashed line under the course name |
+
+If you subscribe to a [club](./class-table.mdx#clubs), its sessions and activities are on the timeline too, in the club's color. Tap a card to see the details of the activity. Activities you've ignored don't appear.
+
+On national holidays and other days when the school has no classes, the time machine skips the classes on those days. So before a long weekend, the "next class" you see is the first one after the break.
+
+:::info[The time machine disappears during winter and summer break]
+
+When you have no classes, the whole section hides itself to leave room for your assignments. It comes back when the semester starts. If a club you subscribe to has activities during the break, the time machine stays.
+
+:::
+
+</Platform>
+
+<Platform is="mac">
+
+Home on Mac doesn't show course changes or club activities. Check them on your phone.
+
+</Platform>
+
+## Assignment list {/* #assignments */}
+
+The **Assignments** section lists your assignments from Moodle. Those that aren't due yet come first, with the most urgent at the top. The filter on the right switches between three views:
+
+| Filter | What it lists |
+|---|---|
+| Incomplete | Assignments you haven't submitted or ignored. This is the default |
+| All | This semester's assignments, including those you've submitted |
+| Ignored | Assignments you've ignored. This option doesn't appear if you haven't ignored any |
+
+Tap an assignment to open its details. To learn how to mark an assignment as complete or ignore it, and what the colors of the due time mean, see [Assignments and Moodle](./assignments.mdx).
+
+<Platform is="android fdroid">
+
+Due times normally appear in a form like "3 days left". To see the exact date and time, turn on **Show full due date** in the menu in the upper-right corner.
+
+</Platform>
+
+## Quick widgets {/* #shortcuts */}
+
+<Platform is="ios android fdroid">
+
+Some pages aren't worth a tab at the bottom, but you still need them often, such as Empty classroom. Add one to Home as a shortcut card and open it with one tap.
+
+You can currently make shortcuts for these three:
+
+| Shortcut | When it's useful on Home |
+|---|---|
+| [Announcements](./bulletins.mdx) | You want to read school announcements every day |
+| [Empty classrooms](./empty-classrooms.mdx) | You often look for a place to sit between classes |
+| [Scores](./scores.mdx) | The weeks at the end of the semester when you're waiting for grades |
+
+Features such as Class table and Library aren't on this list, because you can put them directly on the [bottom bar](./customization.mdx).
+
+</Platform>
+
+<Platform is="mac">
+
+Home on Mac has no quick widgets. You can pin the pages you use often to the [sidebar](./customization.mdx).
+
+</Platform>
+
+### Sections you can add {/* #sections */}
+
+<Platform is="ios android fdroid">
+
+Home is made up of sections. While editing, tap **+** to open **Add section**, which has three groups:
+
+| Group | What's in it |
+|---|---|
+| Built-in sections | Time machine, Assignments and Quick widgets. Sections already on Home aren't listed again |
+| Custom section | A section you name yourself to hold shortcuts, such as "For finals" |
+| Add quick actions | Shortcuts to Announcements, Empty classroom and Scores |
+
+A new shortcut goes into the topmost section that can hold shortcuts, which is either **Quick widgets** or a section you named yourself. If you have neither, **Quick widgets** is created automatically. Each shortcut can have only one card.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+In **Add section**, the time machine is called **Today's courses**. Once you add it to Home, it's the same time machine.
+
+</Platform>
+
+<Platform is="mac">
+
+Home on Mac is fixed. You can't add sections.
+
+</Platform>
+
+## Edit Home {/* #edit */}
+
+<Platform is="ios">
+
+:::steps
+
+1. **Start editing**
+
+   Tap **More actions** in the upper-right corner and choose **Edit Home**.
+
+2. **Add**
+
+   Tap **+** and choose a section or a shortcut.
+
+3. **Move**
+
+   Touch and hold the handle at the top of a section, then drag it where you want it.
+
+4. **Remove**
+
+   Tap the red <kbd>×</kbd> next to a section or shortcut.
+
+5. **Finish**
+
+   Tap **Done**. Switching to another tab also saves your changes.
+
+:::
+
+</Platform>
+
+<Platform is="android fdroid">
+
+:::steps
+
+1. **Start editing**
+
+   Touch and hold the title of any section, or choose **Edit Home** from the menu in the upper-right corner.
+
+2. **Add**
+
+   Tap **+** and choose a section or a shortcut.
+
+3. **Move**
+
+   Touch and hold the handle at the top of a section, then drag it where you want it. You can also drag shortcut cards to change their order.
+
+4. **Remove**
+
+   Tap the red <kbd>×</kbd> next to a section or shortcut.
+
+5. **Finish**
+
+   Tap **Done**, or press the back button.
+
+:::
+
+</Platform>
+
+<Platform is="ios android fdroid">
+
+Removing a section doesn't delete your course and assignment data. You see the same content when you add the section back.
+
+:::tip[Change the order with a screen reader]
+
+You can change the order without dragging. When VoiceOver or TalkBack is on a handle, its actions menu has options to move the section up or down.
+
+:::
+
+</Platform>
+
+<Platform is="ios">
+
+If [TigerSync](./tigersync.mdx) is on, the arrangement of Home syncs to your other iPhones and iPads.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+The arrangement of Home is stored only on this phone. It doesn't sync to other devices.
+
+</Platform>
+
+<Platform is="mac">
+
+You can't edit Home on Mac yet.
+
+</Platform>
+
+## Touch and hold a bottom tab {/* #long-press */}
+
+<Platform is="ios">
+
+You can touch and hold three of the bottom tabs:
+
+| Touch and hold | What appears |
+|---|---|
+| **Home** | **Scan**, which opens the camera right away to scan the QR code of a class table a classmate is sharing |
+| **More** | **Settings**, which opens Settings directly |
+| **Class table** | A list of all your class tables. Choose one to view |
+
+To learn what happens after you scan, see [Share a class table](./class-table-sharing.mdx).
+
+</Platform>
+
+<Platform is="android fdroid">
+
+On Android, you can touch and hold only the **Class table** tab. It lists all your class tables so you can switch between them. For details, see [Switch class tables](./class-table.mdx#switch).
+
+</Platform>
+
+<Platform is="mac">
+
+The Mac app has no bottom tabs. To scan a QR code, use your phone.
+
+</Platform>
+
+## Refresh your data {/* #refresh */}
+
+<Platform is="ios android fdroid">
+
+Home updates by itself every time you open the app. If you just submitted an assignment on Moodle and want to see it disappear right away, pull down on Home to fetch the data again.
+
+During an update, a small dot appears next to the title, and it disappears when the update is done. No dot means everything is fine. If the dot turns red, the app can't connect to one of the systems. Tap the dot to see whether the problem is with Moodle or TigerSync, and when the data was last updated.
+
+</Platform>
+
+<Platform is="mac">
+
+Home updates by itself every time you open the app. To update right away, click **Refresh** or press <kbd>⌘</kbd> <kbd>R</kbd>.
+
+</Platform>
+
+When a system can't be reached, Home keeps the content from the last update.
+
+## Home settings {/* #settings */}
+
+<Platform is="ios">
+
+You can switch all of these directly from **More actions** on Home.
+
+| Setting | Default | What it does |
+|---|---|---|
+| Invert slider direction | Off | Dragging the time machine right shows later classes |
+| Assignment due reminders | On | Notifies you before an assignment is due. See [Notifications](./notifications.mdx) |
+| Live Activity | On | Shows countdowns for classes and assignments on the Lock Screen. See [Live Activities](./live-activities.mdx) |
+
+Assignment due reminders and Live Activities work only after you turn on TigerSync. To change how early you're reminded and what is shown, go to **Settings** > **Notifications**.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+These options are in the menu in the upper-right corner of Home, and also in **Settings** > **Pages** > **Home**.
+
+| Setting | Default | What it does |
+|---|---|---|
+| Show full due date | Off | Shows the exact date and time for assignments |
+| Invert slider direction | Off | Dragging the time machine right shows later classes |
+| Assignment due reminders | On | Notifies you before an assignment is due. See [Notifications](./notifications.mdx) |
+| Live Updates | On | Shows countdowns for classes and assignments in the notification shade and on the lock screen. See [Live Updates](./live-activities.mdx) |
+
+</Platform>
+
+<Platform is="mac">
+
+Home on Mac has no settings of its own.
+
+</Platform>
+
+## Home on Mac {/* #mac */}
+
+<Platform is="mac">
+
+A computer screen is big enough to show a whole day of classes without dragging, so Home on Mac is split into an upper and a lower part.
+
+**Today's courses** has two cards. The left one lists today's classes, up to six. If you have more, it shows a line such as "+2 more". The class you're in is marked **NOW**. The right one shows the time, course name and classroom of your next class, and how long until it starts.
+
+**Upcoming Assignments** has the same **Incomplete**, **All** and **Ignored** filters. Click an assignment to open Moodle in your web browser, or right-click it to mark it as complete or ignore it.
+
+</Platform>
+
+<Platform is="ios android fdroid">
+
+Home looks different in the Mac app. It has no time machine. Instead, it has two cards, one for today's classes and one for your next class, with the assignment list below. The sections and shortcuts you arranged on your phone don't carry over.
+
+</Platform>
+
+## Questions and answers {/* #faq */}
+
+<Platform is="ios android fdroid">
+
+:::qa[The time machine shows yesterday's class. How do I get back to the current time?]
+
+Tap **Now** in the upper-right corner. After you drag it, the time machine stays at the time you chose and doesn't jump back automatically.
+
+:::
+
+:::qa[Why doesn't a course I just added show up on the time machine?]
+
+The time machine uses the data in your class table. Go to the class table and pull down to fetch your course selection results again, then return to Home.
+
+:::
+
+:::qa[I removed Quick widgets by accident. Are my shortcuts still there?]
+
+Shortcuts are removed together with their section. Edit Home again and add the ones you need back one by one from **Add quick actions**.
+
+:::
+
+</Platform>
+
+:::qa[Why is an assignment I already submitted still there?]
+
+Home shows the status from the last time it got data from Moodle. Refresh once to update it. If you submitted the assignment outside Moodle, for example by email or on paper, Moodle doesn't know, so you need to mark it as complete yourself.
+
+:::
+
+:::qa[Are the times wrong if I'm in another country?]
+
+No. Home and the class table always use Taiwan time.
+
+<Platform is="ios android fdroid">
+
+When your device isn't set to Taiwan's time zone, TigerDuck reminds you, so that you don't confuse it with local time.
+
+</Platform>
+
+:::
+
+:::qa[What does "Auto sign-in failed" at the top of Home mean?]
+
+Usually, you changed your school password and your device still has the old one. Tap **Sign in again** and enter the new password to fix it. For details, see [Install and sign in](./getting-started.mdx).
+
+:::
+
+<Platform is="ios">
+
+:::qa[Why is it snowing on Home?]
+
+It's a decoration that TigerDuck turns on from time to time. The app has no switch for it. If it bothers you, go to the system's **Settings** > **Accessibility** > **Motion** and turn on **Reduce Motion**, and the snow stops.
+
+:::
+
+</Platform>

@@ -1,0 +1,15 @@
+/**
+ * TigerDuck Wiki — Cloudflare Workers Static Assets, with no Worker code, so every request is free.
+ * The custom domain creates wiki.tigerduck.app's DNS record on the first deploy.
+ * Workers Builds: build command `bun run build`, deploy command `bunx wrangler deploy`.
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tigerduck-wiki",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./build",
+    "not_found_handling": "404-page"
+  },
+  "routes": [{ "pattern": "wiki.tigerduck.app", "custom_domain": true }]
+}

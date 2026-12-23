@@ -1,0 +1,515 @@
+---
+title: Widgets
+description: What each TigerDuck widget shows, how to add one to your Home Screen or desktop, how to choose a class table, and how often the content updates.
+source: ae1fa3b0ee20
+---
+
+TigerDuck has three class table widgets and one library shortcut. They differ in size and in how much they show, and you can use several at once.
+
+## Which widgets there are {/* #list */}
+
+<Platform is="ios">
+
+| Name | Size | Good for |
+|---|---|---|
+| **Next Class** | Small, medium | Only knowing where to be now or next |
+| **Schedule (Today)** | Medium, large, extra large (iPad) | Seeing which classes you have left today |
+| **Schedule (Week)** | Large, extra large (iPad) | Seeing the whole week |
+| **Library QR Shortcut** | Small | Opening your virtual pass with one tap |
+| **Next Class** (Lock Screen) | The line above the clock, circular, rectangular | Seeing the classroom without unlocking |
+| **Virtual pass** (Control Center) | One button | Opening your virtual pass from any screen |
+
+After you update to iOS 27 or iPadOS 27, **Schedule (Today)** and **Schedule (Week)** also come in a portrait extra large size on supported devices.
+
+</Platform>
+
+<Platform is="mac">
+
+| Name | Size | Good for |
+|---|---|---|
+| **Next Class** | Small, medium | Only knowing where to be now or next |
+| **Schedule (Today)** | Medium, large, extra large | Seeing which classes you have left today |
+| **Schedule (Week)** | Large, extra large | Seeing the whole week |
+
+After you update to macOS 27, **Schedule (Today)** and **Schedule (Week)** also come in a portrait extra large size.
+
+The Mac version doesn't have the library feature, so it has no library widget either.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+| Name | Size when you add it (width × height) | Good for |
+|---|---|---|
+| **Next Class** | 3 × 2 | Only knowing where to be now or next |
+| **Schedule (Today)** | 4 × 2 | Seeing which classes you have left today |
+| **Schedule (Week)** | 4 × 4 | Seeing the whole week |
+| **Library QR Shortcut** | 1 × 1 | Opening your virtual pass with one tap |
+
+You can make the first three larger or smaller after you add them, and the content adjusts to the size. **Library QR Shortcut** is always one cell.
+
+Quick Settings also has a **Virtual pass** tile, described in [a later section](#lock-screen).
+
+</Platform>
+
+Tap any class table widget to open your [Class table](./class-table.mdx) in TigerDuck. Tap the library shortcut to go straight to your virtual pass.
+
+### Next Class {/* #next-class */}
+
+This widget works out by itself what to show right now:
+
+| Right now | What it shows |
+|---|---|
+| You are in class | **Ongoing**, the course name, classroom, and time, and a progress bar of how much of the class has passed |
+| You have more classes today | The course name, classroom, and time of your next class |
+| Today's classes are over | The first class on the next day that has any, marked **Tomorrow** or with the day of the week |
+
+<Platform is="ios mac">
+
+The classroom is in extra large text. The medium size shows a countdown when there is still some time before class, and if there is enough space, it also lists the class after that at the bottom. When two classes overlap, the small size says "Ongoing +1", which means there is one more class at the same time.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+Make it a little taller to see a countdown or a progress bar. If there is enough space, it also lists the class after that at the bottom. When you shrink it to only one cell high, the content fits on one line, with only the most important information.
+
+</Platform>
+
+### Schedule (Today) {/* #today */}
+
+This lists each of today's classes in order of time. The class you are in is highlighted and shows its progress.
+
+<Platform is="ios mac">
+
+The medium size lists only classes that haven't ended, each with its start time, course name, and classroom. The large size lists the whole day and adds the end times, and classes that are over are dimmed. If you have classes tomorrow, the extra large size puts them in a column at the side. The portrait extra large size is a timeline with the hours on it, and it also marks the current time.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+When the widget is short, it lists only classes that haven't ended, each with its start time, course name, and classroom. Make it taller and it lists the whole day and adds the end times, and classes that are over are dimmed. It can list up to nine classes.
+
+</Platform>
+
+### Schedule (Week) {/* #week */}
+
+This fits the class table for the whole week into one widget and highlights the class you are in. It normally shows Monday to Friday, and adds Saturday and Sunday only when you have classes on the weekend. The week of the semester is in the top left corner.
+
+As in the class table in the app, each column shows **the next date that falls on that day, counting from today**. If today is Wednesday, the Monday and Tuesday columns already show next week's classes. This is how cancelled classes and room changes in the next few days can be marked on the right dates.
+
+### Changes, cancelled classes, and holidays {/* #changes */}
+
+Changes announced by the school or a teacher also show up in the widgets, and look the same as on the class table page on your phone:
+
+| What happened | How it looks in the widget |
+|---|---|
+| Cancelled class | Dimmed, with the course name crossed out |
+| Different classroom or time | The text changes color |
+| Assessment (exam, quiz, whole-class presentation) | A dashed line under the course name |
+
+**Next Class** skips cancelled classes. On holidays and before the semester starts, **Schedule (Today)** lists no classes, and **Next Class** skips those days too. If you do have class on a holiday, you can set that in [Calendar](./calendar.mdx), and the widgets show that day as usual.
+
+[Class table](./class-table.mdx#changes) explains how these changes are found.
+
+:::info[Widgets only show classes]
+
+[Club activities](./class-table.mdx#clubs), assignments, and calendar events don't appear in the widgets. Open the app to see them.
+
+:::
+
+### Library QR Shortcut {/* #library */}
+
+<Platform is="ios android fdroid">
+
+This widget is only a shortcut: tap it to open your virtual pass. The QR code isn't shown on the Home Screen itself. You have to sign in to the library before you use it. [Library](./library.mdx#sign-in) explains how.
+
+</Platform>
+
+<Platform is="mac">
+
+The Mac doesn't have this widget. Use your phone or watch to open your virtual pass.
+
+</Platform>
+
+## Add a widget {/* #add */}
+
+:::warning[Sign in to TigerDuck first]
+
+The widgets get their content from the app. If you haven't signed in to the school system, or haven't opened the app since you installed it, the widgets only say "Please sign in to TigerDuck first".
+
+:::
+
+<Platform is="ios">
+
+:::steps
+
+1. **Touch and hold an empty area of the Home Screen**
+
+   Keep holding until the icons start to jiggle.
+
+2. **Open the list of widgets**
+
+   Tap **Edit** in the top left corner, then tap **Add Widget**.
+
+3. **Search for "TigerDuck"**
+
+   Tap TigerDuck in the search results.
+
+4. **Choose a widget and a size**
+
+   Swipe left or right to see every widget and its sizes.
+
+5. **Tap Add Widget at the bottom**
+
+   Drag it to where you want it, then tap **Done**.
+
+:::
+
+The steps are the same on iPad, which also offers the extra large sizes.
+
+</Platform>
+
+<Platform is="mac">
+
+:::steps
+
+1. **Control-click an empty area of the desktop**
+
+   Choose **Edit Widgets** from the menu.
+
+2. **Search for "TigerDuck"**
+
+   The list on the left shows all apps that offer widgets.
+
+3. **Choose a widget and a size**
+
+   Click one to place it on the desktop automatically, or drag it to where you want it.
+
+4. **Click Done in the bottom right corner**
+
+:::
+
+To put it in Notification Center instead, click the date and time at the right end of the menu bar to open Notification Center, scroll to the bottom, and click **Edit Widgets**. The rest of the steps are the same.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+:::steps
+
+1. **Touch and hold an empty area of the home screen**
+
+   When the menu appears, choose **Widgets**.
+
+2. **Find TigerDuck**
+
+   Tap it to expand it, and you see four widgets.
+
+3. **Touch and hold the widget you want, and drag it to the home screen**
+
+   The home screen needs enough empty space for it.
+
+4. **Change the size**
+
+   Touch and hold the widget you placed, let go, then drag the dots around it to resize it.
+
+:::
+
+Buttons may have different names and places on different brands' home screens, but you nearly always start by touching and holding an empty area.
+
+</Platform>
+
+## Lock screen, Control Center, and Quick Settings {/* #lock-screen */}
+
+<Platform is="ios">
+
+You can put **Next Class** on the Lock Screen. It has three looks:
+
+| Place | What it shows |
+|---|---|
+| The line above the clock | The classroom and course name during class. At other times, the class time as well |
+| Circular | The classroom and time. During class, the ring around it shows the progress |
+| Rectangular | The course name, classroom, and time, with a progress bar during class |
+
+:::steps
+
+1. **Touch and hold the Lock Screen, then tap Customize**
+
+   You need to unlock with Face ID or Touch ID first.
+
+2. **Tap the widget area near the clock**
+
+   To put it on the line above the clock, tap the date instead.
+
+3. **Choose Next Class from TigerDuck**
+
+   Swipe left or right to choose between circular and rectangular.
+
+4. **Tap Done**
+
+:::
+
+**Virtual pass** is a button instead. You can put it in Control Center or at the bottom of the Lock Screen, or assign it to the Action button. All three ways are described under "System shortcuts" in [Library](./library.mdx).
+
+:::tip[Something else appears on the Lock Screen by itself]
+
+When a class is about to start or an assignment is almost due, a card with a countdown appears on the Lock Screen automatically. That is a Live Activity, and you don't need to add a widget for it. To set it up, see [Live Activities and Live Updates](./live-activities.mdx).
+
+:::
+
+</Platform>
+
+<Platform is="mac">
+
+On the Mac, widgets can only go on the desktop and in Notification Center. There is no version for the Lock Screen or Control Center.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+TigerDuck's widgets can only go on the home screen. They don't support the lock screen.
+
+Quick Settings has a **Virtual pass** tile, which you can reach by swiping down in any app:
+
+:::steps
+
+1. **Swipe down twice from the top of the screen**
+
+   This expands the full Quick Settings.
+
+2. **Start editing**
+
+   The button is usually a pencil icon.
+
+3. **Drag Virtual pass to the area at the top**
+
+:::
+
+If you tap this tile while the phone is locked, you have to unlock it before your virtual pass opens, because the QR code is equivalent to your ID card.
+
+</Platform>
+
+## Choose whose class table to show {/* #class-table */}
+
+**Schedule (Today)** and **Schedule (Week)** can show someone else's class table.
+
+:::steps
+
+1. **Add the other person's class table to TigerDuck first**
+
+   Import it with a share code. [Share a class table](./class-table-sharing.mdx) explains how.
+
+2. **Touch and hold the widget you already placed**
+
+   Open its settings from the menu. The name of the button depends on the system and is given below.
+
+3. **Choose a class table**
+
+   The default is **My class table**.
+
+:::
+
+<Platform is="ios">
+
+Touch and hold the widget, choose **Edit Widget**, then tap the **Class table** field. Besides the class tables you imported, your [pen pals](./pen-pals.mdx)' class tables are in the menu too. Pen pals' class tables are updated through TigerSync, so if you turn off **Sync course information**, there are no pen pals in the menu.
+
+</Platform>
+
+<Platform is="mac">
+
+Control-click the widget, choose the item that starts with **Edit**, then click the **Class table** field. Besides the class tables you imported, your [pen pals](./pen-pals.mdx)' class tables are in the menu too. Pen pals' class tables are updated through TigerSync, so if you turn off **Sync course information**, there are no pen pals in the menu.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+On Android 12 or later, touch and hold the widget, then tap the pencil or settings icon to open **Choose class table**. Android 11 and earlier don't have this button. There you choose when you add the widget, and to change it later you have to remove the widget and add it again. If you haven't imported anyone's class table yet, you aren't asked.
+
+</Platform>
+
+:::info[If the other person's class table is gone]
+
+If you delete an imported class table, the widget changes back to your own class table automatically.
+
+:::
+
+**Next Class** always shows your own classes. You can't change it to someone else's.
+
+## Change how widgets look {/* #appearance */}
+
+Courses have the same colors as in the app's class table, and you change them there. You can also adjust the following:
+
+<Platform is="ios">
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Course name size** | 100% | Changes the course names on both the class table page and the widgets |
+| **Gradient on widgets** | Off | When your accent color is a gradient, the widgets use the gradient too |
+
+**Course name size** is in **Settings** > **Pages** > **Class table**, and **Gradient on widgets** is in **Settings** > **Appearance** > **Gradient usage**.
+
+Whether the widgets are dark or light follows the system. Even if you set TigerDuck to always be light, the widgets turn dark when the system does.
+
+</Platform>
+
+<Platform is="mac">
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Gradient on widgets** | Off | When your accent color is a gradient, the widgets use the gradient too |
+
+This option is in **Settings** > **Appearance**.
+
+Whether the widgets are dark or light follows the system. Even if you set TigerDuck to always be light, the widgets turn dark when the system does.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Display size** | 100% | Makes the content of the widgets larger or smaller, without affecting the app |
+| **Text size** | 100% | Changes only the text in the widgets, without affecting the app |
+| **Course name size** | 100% | Changes the course names on both the class table page and the widgets |
+| **Gradient on widgets** | Off | When your accent color is a gradient, the widgets use the gradient too |
+
+The first two are in the **Widgets** section of **Settings** > **Appearance** > **Display and text size**. **Course name size** is in **Settings** > **Pages** > **Class table**, and **Gradient on widgets** is in **Settings** > **Appearance** > **Gradient usage**.
+
+Dark or light mode and the interface style of the widgets all follow TigerDuck's settings.
+
+:::tip[If the text is too small or cut off]
+
+The home screen decides how large a widget's cells are, and this differs from phone to phone. If the text is too small, adjust **Text size** first. If the content doesn't fit, make **Display size** smaller, or make the widget one cell larger.
+
+:::
+
+</Platform>
+
+For more options, see [Appearance and customization](./customization.mdx).
+
+## How often widgets update {/* #refresh */}
+
+**Which class you are at now** moves forward by itself. TigerDuck gives the widget your class table in advance. After that, even if you don't open the app, the widget moves on to the next class when a class starts, when it ends, and after midnight, and the progress during class moves about every 5 minutes.
+
+**Changes to the class table itself** have to wait until TigerDuck has updated, for example a course you just added, a color you changed, or a last-minute room change. Widgets don't connect to the school's systems themselves. They show what the app last gave them.
+
+<Platform is="ios">
+
+The app gives new content to the widgets at these times:
+
+- When you open TigerDuck, or switch back to it from another app
+- When you change your class table in the app
+- When [TigerSync](./tigersync.mdx) is on and the server has new data, in which case it tells the app in the background to update
+
+:::info[Why widgets can't update at any time]
+
+iPhone and iPad limit how many times a day each widget can refresh, so TigerDuck updates them only when the content has really changed.
+
+:::
+
+</Platform>
+
+<Platform is="mac">
+
+The app gives new content to the widgets when you open it, when you switch back to it, and when you change your class table in it. The Mac version doesn't receive notifications from the server in the background, so while TigerDuck isn't open, the widgets don't know about new changes.
+
+:::tip[Keep the widgets on your Mac up to date]
+
+Open TigerDuck once a day to get cancelled classes, room changes, and other changes.
+
+:::
+
+</Platform>
+
+<Platform is="android fdroid">
+
+On Android, the widgets are redrawn at these times:
+
+| When | Details |
+|---|---|
+| When a class starts or ends | Changes on time, using an alarm |
+| About every 5 minutes during class | Updates the progress only while the screen is on, and doesn't wake the phone for it |
+| Every 30 minutes | A regular update by the system, as a safety net |
+| When data in the app changes | You changed your class table, there is a new course change, or you imported someone else's class table |
+| After the phone restarts | Schedules the next updates again |
+
+:::info[If the widget changes to the next class a few minutes late]
+
+To change on time when a class starts or ends, the widget needs the system's **Exact alarms** permission. Without it, the widget still updates, but may be a few minutes late. You can check this in **Settings** > **Notifications** > **Notification permission settings**.
+
+:::
+
+</Platform>
+
+### When the content is out of date {/* #stale */}
+
+If the classes in the widget are different from those in the app, try these in order:
+
+:::steps
+
+1. **Open the class table page in TigerDuck**
+
+   First check whether the class table in the app is right.
+
+2. **Fetch the class table again**
+
+   On a phone or iPad, pull down on the class table page. On a Mac, click **Refresh**.
+
+3. **Wait for the update to finish, then go back to the home screen**
+
+   When the small dot next to the title disappears, the update is done. The widget usually catches up within a few seconds.
+
+4. **Check whose class table the widget is set to**
+
+   **Schedule (Today)** and **Schedule (Week)** may be set to someone else's class table.
+
+5. **Remove the widget and add it again**
+
+   You only need this if nothing above worked. It doesn't affect the data in the app.
+
+:::
+
+<Platform is="android fdroid">
+
+If the widget often updates only after you open the app, the system may be restricting TigerDuck from running in the background. Go to **Settings** > **Notifications** > **Notification permission settings** and change **Background activity restriction** to unrestricted.
+
+</Platform>
+
+## Questions and answers {/* #faq */}
+
+:::qa[Why does the widget keep saying "Please sign in to TigerDuck first"?]
+
+Open TigerDuck, make sure you are signed in to the school system, and wait for your class table to appear. The widget has nothing to show until the app gives it the first class table.
+
+:::
+
+:::qa[What does Next Class show during winter and summer break?]
+
+Before the semester starts, on holidays, and after the semester ends, the widgets don't list any classes, and **Next Class** may say "No more classes today". They go back to normal automatically when the semester starts.
+
+:::
+
+:::qa[Can I use several widgets at the same time?]
+
+Yes, and you can also add several of the same kind. For example, add two **Schedule (Today)** widgets, one for yourself and one set to your roommate's class table.
+
+:::
+
+:::qa[Can widgets show assignments or grades?]
+
+Not at the moment, only classes. For assignments that are almost due, you can rely on [Live Activities and Live Updates](./live-activities.mdx), or turn on [Assignment due reminders](./notifications.mdx#assignments).
+
+:::
+
+:::qa[Why can't I find TigerDuck's widgets when I search?]
+
+You have to open the app at least once after you install it. If you still can't find them, restart the device and try again.
+
+:::
+
+:::qa[Are the widgets different in the F-Droid version?]
+
+No. All four widgets and the Quick Settings tile are the same.
+
+:::

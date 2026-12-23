@@ -1,0 +1,27 @@
+---
+title: web-share
+description: 分享 QR Code 与链接指向的 share.tigerduck.app 页面。
+source: f5c9d1521b7a
+---
+
+TigerDuck 生成的课表分享码和笔友邀请都是 `share.tigerduck.app` 下的链接。手机装了 App 会直接打开 App；没装或在电脑上打开时，才看到这个页面，上面有打开按钮、商店链接或供手机扫描的 QR Code。
+
+页面会显示分享了什么：课表码显示分享者学号、学期与课程数；笔友邀请则向后端查询邀请人，代码失效时不提供按钮。
+
+| 项目 | 内容 |
+|---|---|
+| 语言 | TypeScript |
+| 许可证 | AGPL-3.0 |
+| 版本 | 1.0.0 |
+| 部署 | Cloudflare Workers 静态资源，share.tigerduck.app |
+| Repo | [tigerduck-app/web-share](https://github.com/tigerduck-app/web-share) |
+
+## 改之前要知道 {/* #before */}
+
+- **隐私**：课表链接的路径含学号与课号。整站只用静态文件、不做分析、不记请求日志，课表码只在浏览器解码。不要加入任何会把路径送出去的东西。
+- 课表码格式由两个 App 共同约定（[决策 0023](https://github.com/tigerduck-app/tigerduck-app/blob/dev/docs/decisions/0023-class-table-share-code.md)），测试用共用的测试码固定。
+- `.well-known` 下的 association 文件要在对应 App 版本发布前上线；部署前跑 `npm run check`。
+
+## 文档 {/* #docs */}
+
+[README](https://github.com/tigerduck-app/web-share/blob/main/README.md)。

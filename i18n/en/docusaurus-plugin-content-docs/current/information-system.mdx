@@ -1,0 +1,530 @@
+---
+title: Information System
+description: Open the school's websites from one list, get signed in automatically, and download files, search and adjust pages in the built-in browser.
+source: f710f741eb37
+---
+
+Course selection, dormitories, scholarships, payment slips: everything at school has its own website, and almost all of them ask you to sign in. **Information System** puts these websites in one searchable list. Tap one on your phone, and TigerDuck opens it and signs you in.
+
+<Simulator screen="information-system" alt="The Information System page, which lists the school's services by category">Tap **More** at the bottom, then tap **Information System**</Simulator>
+
+## Find the service you need {/* #find */}
+
+The list comes from the school's student portal (`i.ntust.edu.tw`), so when the school adds or removes a service, the list changes too. The app reads it as you, so you have to sign in to the school system first.
+
+### Categories {/* #categories */}
+
+At the top of the screen are six categories, the same ones as on the school's portal. Tap a category to show only its services, and tap it again to go back to **All services**.
+
+| Category | What you can find |
+|---|---|
+| **Curriculum** | Enrollment, course search, evaluation |
+| **Personal Information** | Student record, conduct grades, leaving procedures |
+| **Campus Life** | Dormitory, room booking, counseling |
+| **Financial Support** | Scholarships, fee waivers, work-study |
+| **Activities** | Exchange student enrollment |
+| **Resources** | Licensed software, campus documents |
+
+### Search {/* #search */}
+
+There are many services. If you aren't sure which category the school put one in, search for it.
+
+<Platform is="ios">
+
+Pull down a little at the top of the list, and **Search services** appears. You can enter the name of a service or the name of a category.
+
+</Platform>
+
+<Platform is="mac">
+
+Type in **Search services** at the top of the window. You can enter the name of a service or the name of a category.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+Type in **Search services** at the top. Both Chinese and English names work, whichever language your app uses. If the match is in the other language, that name is shown in parentheses.
+
+</Platform>
+
+### Update the list {/* #refresh */}
+
+<Platform is="ios">
+
+The list is stored on your device and updates once a day. To update it right away, pull down on the page.
+
+</Platform>
+
+<Platform is="mac">
+
+The list is stored on your device and updates once a day. To update it right away, click **Refresh** in the toolbar or press <kbd>⌘</kbd> <kbd>R</kbd>.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+The list is stored on your device. Each time you open it, you first see the list from last time, then the app updates it from the school. You can also pull down on the page to update it right away.
+
+</Platform>
+
+<Platform is="ios mac">
+
+:::info[Some services can't be opened, and some have a graduation cap icon]
+
+The graduation cap icon means **Campus network only**. Licensed software is one example: it opens only when your device is connected to the school's network. The dimmed item that you can't open is the leaving procedures form for graduating students. Its sign-in can't be completed inside the app, so use a regular browser to open the school's portal and do it there.
+
+:::
+
+</Platform>
+
+<Platform is="android fdroid">
+
+:::info[Can't open a service off campus?]
+
+Licensed software and some campus documents can only be used from the campus network, so they open only when your device is connected to the school's network. The list on Android doesn't currently mark which services have this limit.
+
+:::
+
+</Platform>
+
+### If you use it often, put it in the bottom bar {/* #tab */}
+
+<Platform is="ios android fdroid">
+
+You can't currently save a single service as a favorite, but you can put the whole **Information System** at the bottom of the screen. Go to **Settings** > **Appearance** > **Customize bottom bar** and add it there. The bottom bar holds up to four features.
+
+</Platform>
+
+<Platform is="mac">
+
+You can't currently save a single service as a favorite, but you can put the whole **Information System** in the sidebar. Go to **Settings** > **Sidebar** and choose **Pin to sidebar** for it.
+
+</Platform>
+
+## Automatic sign-in {/* #sign-in */}
+
+<Platform is="ios android fdroid">
+
+When you open the school's websites in your phone's usual browser, you have to enter your student ID and password again every so often. When you open them from TigerDuck, the built-in browser uses the sign-in the app already has, so most websites open with you signed in.
+
+How much automatic sign-in can do depends on the website:
+
+| Website | What TigerDuck does |
+|---|---|
+| Websites that use the school system's single sign-on | Signs you in directly, without filling in your password on the web page |
+| Moodle | Signs you in directly |
+| Websites with their own sign-in form, such as the student card and payment systems | Fills in your student ID and password; you enter the verification code and tap the sign-in button |
+| The school's suggestion box | Fills in only your student ID, because its password is different from the school system's |
+
+Tap the address bar to check whether you're signed in. When sign-in worked, it shows **Signed in**.
+
+</Platform>
+
+<Platform is="mac">
+
+The Mac has no built-in browser. Clicking a service opens it in your default browser, and you are **not signed in automatically**. The first time you open one, sign in on the web page with your school system account.
+
+</Platform>
+
+### When automatic sign-in fails {/* #sign-in-failed */}
+
+<Platform is="ios">
+
+The browser shows "Automatic sign-in failed". Tap **Retry** to try again. If it still doesn't work, enter your account and password directly on the school's sign-in page.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+The screen tells you that you're signed out of this website and shows "Automatic sign-in failed". Tap **Retry** to try again.
+
+</Platform>
+
+<Platform is="mac">
+
+This only happens in the built-in browser on a phone. On a Mac, sign in directly on the web page.
+
+</Platform>
+
+If it fails on every website, you may have recently changed your school system password. Go to **Settings** > **Account** and sign in again with the new password.
+
+<Platform is="ios android fdroid">
+
+:::warning[You can't find a sign-out button on the web page]
+
+The built-in browser blocks the sign-out links on the school's websites. These websites share one sign-in with TigerDuck, so signing out on a web page could end the app's sign-in too. If you really want to sign out, go to **Settings** > **Account** and sign out of the school system.
+
+:::
+
+</Platform>
+
+## The built-in browser {/* #browser */}
+
+<Platform is="ios android fdroid">
+
+Every website you open from Information System appears in TigerDuck's built-in browser. Besides signing you in automatically, it has a few tools made for the school's websites, because many of their pages are designed for computer screens: on a phone the text is tiny, and there is no dark mode.
+
+The basics work like any other browser. Previous page, next page, reload and find are on the toolbar, and everything else is in **More options**, the icon with three dots. When you scroll down, the toolbar shrinks to leave more room for the page. Tap the shrunken address to bring it back.
+
+</Platform>
+
+<Platform is="mac">
+
+The Mac currently has no built-in browser, so links open in Safari or your default browser. Use the features in this section on your phone.
+
+</Platform>
+
+### Address bar {/* #address-bar */}
+
+<Platform is="ios">
+
+**Touch and hold the address bar** to open a menu with **Copy address**, **Share address** and **View certificate**.
+
+Tap the address bar once to see the full address, whether the connection is encrypted, and whether you're signed in.
+
+If you hold a large phone in one hand and can't reach the top, you can move the address bar down. Go to **Settings** > **Other settings** > **Browser** and change **Address bar** to **Bottom**.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+Tap the address bar to see the full address. Below it are three buttons, **Copy**, **Share** and **Browser**, and you can also see whether the connection is encrypted and whether you're signed in.
+
+</Platform>
+
+<Platform is="mac">
+
+The Mac uses your own browser, so it works the way that browser does.
+
+</Platform>
+
+:::warning[Before you send an address to a classmate]
+
+If someone else opens the address of a page you're signed in to, they see their own sign-in screen, and may not get to the page you're looking at. To show someone the content, saving it as a PDF or taking a screenshot is more reliable. Before you send it, check it for your own personal information.
+
+:::
+
+### When the text is too small {/* #zoom */}
+
+<Platform is="ios">
+
+Choose **Page zoom** in **More options** to set the zoom anywhere from 50% to 200%. Tap the percentage in the middle to go straight back to 100%.
+
+Some websites have a mobile version that lacks features, or has buttons so close together that you can't tap them. Turn on **Desktop site** in the same menu to reload the page with its computer layout.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+Adjust **Page zoom** in the menu at the bottom right, from 50% to 200% in steps of 10%. It changes the size of the text; images don't get bigger with it.
+
+Some websites have a mobile version that lacks features, or has buttons so close together that you can't tap them. Turn on **Desktop site** in the same menu to reload the page with its computer layout.
+
+</Platform>
+
+<Platform is="mac">
+
+Use the zoom feature built into your browser.
+
+</Platform>
+
+<Platform is="ios android fdroid">
+
+The zoom and desktop site settings are remembered separately for each website.
+
+</Platform>
+
+### Dark mode {/* #dark */}
+
+<Platform is="ios">
+
+Most of the school's websites have a white background, which is glaring at night. **Appearance** in **More options** has three choices. The default is **Auto**, which follows the system. When a website has no dark version of its own, TigerDuck gives it dark colors, and it still prints in its original colors.
+
+If part of a page, such as a chart or a form, is hard to read after the colors change, switch to **Light** to get the original look back.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+Most of the school's websites have a white background, which is glaring at night. **The default is Light**, so web pages stay white even when your phone uses a dark theme. To change this, open the menu at the bottom right and set **Appearance** to **Auto** or **Dark**. **Auto** follows TigerDuck's theme.
+
+If part of a page, such as a chart or a form, is hard to read after the colors change, switch back to **Light** to get the original look back.
+
+</Platform>
+
+<Platform is="mac">
+
+Use the feature built into your browser.
+
+</Platform>
+
+### Find in page {/* #find-in-page */}
+
+<Platform is="ios android fdroid">
+
+Use **Find in page** and enter a keyword to jump to the places where it appears. The number beside it, such as "1/12", means there are 12 matches and you're at the first. Use the arrows to move to the previous or next one.
+
+</Platform>
+
+<Platform is="ios">
+
+Tap the magnifying glass on the find bar to switch from **Plain text** to **Regular expression**, which is useful when you're looking for a certain format. For example, enter `\d+ 元` to find every amount like "500 元" or "1200 元" at once (元 means NT dollars).
+
+</Platform>
+
+<Platform is="android fdroid">
+
+Below the find bar you can switch from **Plain text** to **Regular expression**, which is useful when you're looking for a certain format. For example, enter `\d+ 元` to find every amount like "500 元" or "1200 元" at once (元 means NT dollars).
+
+</Platform>
+
+<Platform is="mac">
+
+Press <kbd>⌘</kbd> <kbd>F</kbd> in your browser.
+
+</Platform>
+
+### Print or save as PDF {/* #print */}
+
+<Platform is="ios android fdroid">
+
+For pages you may need later, such as proof of payment or the result of an application, choose **Print or save as PDF** in the menu to keep a copy. Unlike a screenshot, a PDF can be enlarged and its text can be searched.
+
+</Platform>
+
+<Platform is="mac">
+
+Use your browser's print feature and save as a PDF in the print window.
+
+</Platform>
+
+## Download files {/* #downloads */}
+
+<Platform is="ios">
+
+Tap a file link on a web page to start the download. The file opens by itself when it's done. Every file you've downloaded is listed in **More options** > **Downloaded files**. Touch and hold a file to share it, remove it, or open it in the system's **Files** app.
+
+The files are stored in the TigerDuck folder in the **Files** app, so look there when you want to attach one to an email or upload it somewhere else.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+Tap a file link on a web page to start the download, then tap **Open** when it's done to view the file. Files are saved in your phone's **Downloads** folder, where any file manager can find them.
+
+The **Downloaded files** list shows only the files you've downloaded since you opened TigerDuck this time. Even when the list is empty, the files are still in the **Downloads** folder.
+
+</Platform>
+
+<Platform is="mac">
+
+Files download according to your browser's settings.
+
+</Platform>
+
+### Open files directly {/* #viewer */}
+
+<Platform is="ios">
+
+You can view PDFs, images and Office documents without installing another app. For code and plain text files, you can turn line wrapping and line numbers on or off.
+
+**You don't have to extract archives first either.** Tap one to browse it like a folder, then tap a file inside to view it. The supported formats are zip, 7z, rar, tar, gz, bz2 and xz.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+You can view PDFs, images, videos, audio, code, Markdown, Word (docx) and PowerPoint (pptx) files directly in TigerDuck. For other formats such as Excel, it asks you to choose another app to open them.
+
+**You don't have to extract archives first either.** Tap one to browse it like a folder, then tap a file inside to view it. The supported formats are zip, 7z, tar, gz, bz2 and xz. rar isn't currently supported, so you need another app to open it.
+
+</Platform>
+
+<Platform is="mac">
+
+Use **Preview** or another app on your Mac.
+
+</Platform>
+
+:::tip[Archives with a password]
+
+TigerDuck can't open encrypted archives. Open the file in an extraction app that lets you enter a password.
+
+:::
+
+## Open websites outside the school {/* #outside */}
+
+<Platform is="ios android fdroid">
+
+The built-in browser opens only NTUST websites. When you tap a link to another website, TigerDuck first asks "Leave the TigerDuck browser?". You can choose **Open in browser**, or only copy the link.
+
+:::info[Why can't it open them right here?]
+
+The built-in browser holds your sign-ins for the school's websites. If outside websites also ran inside it, they would have a chance to send requests to the school's websites as you.
+
+:::
+
+</Platform>
+
+<Platform is="ios">
+
+There is currently no button to move the school page you're viewing straight to Safari. If you need to, touch and hold the address bar, choose **Copy address** and paste it in Safari, or use **Share address**.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+To move the school page you're viewing to your phone's browser, tap the address bar, then tap **Browser**. You can also touch and hold a link in a web page and choose **Open in browser**.
+
+Which browser opens then depends on **Open links with** in **Settings** > **Other settings** > **Browser**. The default is **System default browser**. If you choose **In-app browser**, the page opens in another, separate space that has none of your school sign-ins.
+
+</Platform>
+
+<Platform is="mac">
+
+Every website opens in your own browser, so this limit doesn't apply.
+
+</Platform>
+
+## Browsing data and privacy {/* #privacy */}
+
+<Platform is="ios android fdroid">
+
+Cookies and other website data are stored only on your device, separately from Safari and Chrome. Being signed in or out in one doesn't affect the other.
+
+This data is cleared automatically when you sign in to or out of the school system, so if you hand your phone to someone else to sign in, they won't see your school websites. The built-in browser has no browsing history and no bookmarks.
+
+</Platform>
+
+<Platform is="mac">
+
+Your browser manages cookies and browsing history, so clear them in the browser's settings. If you use a shared Mac, remember to sign out on the web pages before you leave.
+
+</Platform>
+
+### Clear it yourself {/* #clear */}
+
+<Platform is="ios android fdroid">
+
+If a website keeps getting stuck or looks wrong, try clearing the website data first:
+
+:::steps
+
+1. **Open the browser settings**
+
+   Go to **Settings** > **Other settings** > **Browser**.
+
+2. **Delete Website data**
+
+   The app asks "Delete website data?". Confirm, and the data is cleared.
+
+3. **Open the website again**
+
+   TigerDuck signs you in automatically again.
+
+:::
+
+</Platform>
+
+<Platform is="mac">
+
+Clear it in your browser.
+
+</Platform>
+
+<Platform is="ios android fdroid">
+
+| Action | Cookies and sign-ins | Zoom and desktop site settings | Downloaded files |
+|---|---|---|---|
+| Delete **Website data** | Cleared | Kept | Kept |
+| Sign out of the school system | Cleared | Cleared | Kept |
+
+:::warning[You have to delete downloaded files yourself]
+
+After you sign out, the files you downloaded are still on your phone. If any of them contain personal information, such as payment slips or proof of enrollment, remember to delete them before you lend or sell your phone.
+
+:::
+
+</Platform>
+
+<Platform is="mac">
+
+On a Mac, signing out of TigerDuck doesn't sign you out of the school's websites in your browser. You have to do each one separately.
+
+</Platform>
+
+## Websites with a certificate problem {/* #certificate */}
+
+<Platform is="ios android fdroid">
+
+If the screen shows "This page can't be loaded" and says there is a problem with the website's certificate, TigerDuck can't confirm that the website really belongs to the school. The school's certificate may have expired, or there may be a problem with the Wi-Fi you're connected to.
+
+First switch to mobile data and try again. If it's the same on another network and you're sure you want to see the page, tap the address bar, where you'll find **Accept risk and open**.
+
+:::danger[After you accept the risk, don't enter your password]
+
+A page opened this way doesn't sign you in automatically and doesn't get your existing sign-in. This protects your account. If you type your password into the web page yourself, you lose this protection.
+
+:::
+
+</Platform>
+
+<Platform is="mac">
+
+On a Mac, your browser checks certificates. If you see a warning, don't enter your password.
+
+</Platform>
+
+## Questions and answers {/* #faq */}
+
+:::qa[What do I do when it shows "Couldn't load the information system"?]
+
+The list has to be read from the school's portal, so check your network first, then refresh once. If you've changed your school system password, first go to **Settings** > **Account** and sign in again.
+
+:::
+
+:::qa[Why can't I find a school service in the list?]
+
+The list has only the services on the school's portal. For things TigerDuck already has, such as announcements, the class table and mail, open them in the app. For anything else, first switch back to **All services**, clear the search text, and look again.
+
+:::
+
+:::qa[Why does the payment system still ask me for a verification code?]
+
+Websites like this have their own sign-in form, and TigerDuck only fills in your student ID and password for you. You have to enter the verification code and press the sign-in button yourself.
+
+:::
+
+:::qa[Can I open Moodle in the Moodle app?]
+
+Yes, but that's a separate setting. You can decide whether opening Moodle from a course's details uses the Moodle app or a browser.
+
+<Platform is="ios android fdroid">
+
+Go to **Settings** > **Other settings** > **Moodle** and change **Open Moodle in**. This option appears only when the Moodle app is installed on your device.
+
+</Platform>
+
+<Platform is="mac">
+
+In the settings, change **Open Moodle link in**.
+
+</Platform>
+
+:::
+
+:::qa[How are the grades in Information System different from Scores?]
+
+They come from the same place, the school's grades system. [Scores](./scores.mdx) arranges them for a phone screen and adds trend charts and a provisional GPA. Open the grades system from here when you want to check the school's original page.
+
+:::
+
+<Platform is="android fdroid">
+
+:::qa[Why did a website open in my phone's browser instead of the built-in browser?]
+
+When your phone's version of Android System WebView is too old, TigerDuck can't reliably clear browsing data, so for safety it uses your phone's browser instead. Update Android System WebView in your app store and try again.
+
+:::
+
+</Platform>

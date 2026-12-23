@@ -1,0 +1,27 @@
+---
+title: announcement-classifier
+description: 把臺科大 Moodle 課程公告分類的模型。
+---
+
+為 Moodle 課程公告標上 20 類標籤，例如考試異動、停課、新作業、教材，一則可以有多個。它是 `intfloat/multilingual-e5-base` 的微調模型，只做分類、不生成文字。後端用它分類公告，再挑出需要交給 LLM 擷取課程異動的部分。
+
+模型可在 CPU 上執行；讀取文字前會遮掉網址、email 與學號。
+
+| 項目 | 內容 |
+|---|---|
+| 語言 | Python 3.13 |
+| 授權 | AGPL-3.0（基礎模型為 MIT） |
+| 版本 | 模型 `model-2026-11-15` |
+| 部署 | 與後端搭配的內部服務 |
+| Repo | [tigerduck-app/announcement-classifier](https://github.com/tigerduck-app/announcement-classifier) |
+
+## 改之前要知道 {/* #before */}
+
+- 只針對臺科大 Moodle 的繁體中文（含部分英文）公告，其他學校或文體沒有量測過。
+- 訓練資料不公開；測試用的公告是虛構的。
+- 人工標註的評估集不大，少數類別的分數誤差大。比較模型時用 repo 裡的 `evaluate.py` 與 `compare_models.py`。
+- 標籤定義改動要同步更新標註指南和後端的處理。
+
+## 文件 {/* #docs */}
+
+[README](https://github.com/tigerduck-app/announcement-classifier/blob/main/README.md)、[標註指南](https://github.com/tigerduck-app/announcement-classifier/blob/main/labeling_guide.md)。

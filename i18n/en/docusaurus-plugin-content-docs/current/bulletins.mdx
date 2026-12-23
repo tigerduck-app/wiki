@@ -1,0 +1,457 @@
+---
+title: Announcements
+description: How TigerDuck collects and organizes announcements from the school's bulletin board, and how to filter them, search them, and get notified only about the ones you care about.
+source: b8b93d5dbedd
+---
+
+Every office at the school posts its announcements on the same bulletin board. Scholarships, water outages, course selection, and all kinds of forwarded notices are mixed together, often with long titles that look alike. TigerDuck labels each announcement with a department and categories and writes a short summary. You can also choose to be notified only when certain announcements appear.
+
+<Simulator screen="bulletins" alt="The announcements page, listing announcements and summaries from each office">Tap the **More** tab at the bottom, then tap **Announcements**</Simulator>
+
+<Platform is="ios mac">
+
+:::info[Sign in to the school system first]
+
+The school's announcements are meant for its own students, so you can only see them after you sign in.
+
+:::
+
+</Platform>
+
+<Platform is="android fdroid">
+
+:::info[You can read them without signing in]
+
+You don't need to sign in to read, filter, or search announcements.
+
+<Platform is="android">
+
+You only need to sign in to the school system to set up announcement notifications, because the notification rules are stored on TigerDuck's server.
+
+</Platform>
+
+:::
+
+</Platform>
+
+## Where announcements come from {/* #sources */}
+
+The source is the school's bulletin board, `bulletin.ntust.edu.tw`, where the Office of Academic Affairs, the Office of Student Affairs, the library, the academic departments, and other units post their announcements. Your app doesn't connect to the bulletin board directly. TigerDuck's server collects and organizes the announcements first.
+
+:::steps
+
+1. **Check for new announcements**
+
+   The server looks at the bulletin board about every 10 minutes.
+
+2. **Remove duplicates**
+
+   The same announcement is sometimes posted again. If the title and text are exactly the same, only the earliest one is kept, and you aren't notified again.
+
+3. **Read and organize the text**
+
+   The server opens each announcement, and a language model (AI) decides its department, categories, and importance. It then writes a short title, a summary, and an organized version of the text.
+
+4. **Notify the people who subscribed**
+
+   After that, the server compares the department and categories with the rules each person set, and sends a notification to the devices that match.
+
+:::
+
+### Organized on the server {/* #why-server */}
+
+Each announcement only has to be organized once on the server. Everyone sees the same categories and summary, and your phone only has to download the result. The rules are also checked on the server, so when an announcement matches your rules, the notification still reaches you even if you haven't opened the app.
+
+Which announcements you've read is recorded only on your device and isn't sent to the server.
+
+:::warning[Some announcements aren't here]
+
+- **Older announcements**: The server only looks at the first page of the bulletin board. After newer announcements push one onto the second page, it's soon removed from the list the app gets. The ones already loaded on your device stay there.
+- **Announcements without text**: Some announcements only lead to another web page. The server can't read their content, so they aren't listed.
+
+To be sure you haven't missed anything, check the school's bulletin board directly.
+
+:::
+
+## AI writes the titles, summaries, and text {/* #ai-written */}
+
+The text you see in the app isn't the same as the original the school posted:
+
+| Content | After it's organized |
+|---|---|
+| Title | Shortened to about 24 characters or fewer, without openings such as "【重要】" (important), "轉知" (forwarded notice), and "公告" (announcement) |
+| Summary | A short paragraph with the main points, shown in the list and in notifications |
+| Text | Turned into a list that points out dates, places, and sign-up links, with the polite phrases removed. Announcements in both Chinese and English are merged into Chinese |
+
+For example, a title that was originally "【重要】轉知教育部114年度XX獎學金申請辦法" (Important: forwarded notice on how to apply for the Ministry of Education's XX scholarship for year 114) becomes something like "114 年度教育部獎學金申請" (Applying for the Ministry of Education scholarship for year 114).
+
+Images in an announcement aren't shown, so you have to open the original to see what's on a poster. Download attachments from the original too.
+
+:::danger[For deadlines and eligibility, go by the original]
+
+AI can get details wrong or leave them out. For things you can't do once the time has passed, such as applying for a scholarship, paying fees, or selecting courses, use **View original** to open the school's web page and check the dates and conditions again.
+
+:::
+
+<Platform is="ios android fdroid">
+
+**View original** is at the bottom right of each announcement. Tap it to open the school's web page.
+
+</Platform>
+
+<Platform is="mac">
+
+**View original** is below the text of each announcement. Click it to open the school's web page in your browser.
+
+</Platform>
+
+## Read an announcement {/* #read */}
+
+<Platform is="ios android fdroid">
+
+| Mark | Meaning |
+|---|---|
+| A small dot at the top left and a bolder title | You haven't read it yet |
+| A department name with a colored background | Which office posted it |
+| An orange "Important" | The announcement was judged to be important |
+| The date at the top right | The date the school posted it |
+| #Category at the bottom right | What it's about, with at most three shown |
+
+</Platform>
+
+<Platform is="mac">
+
+On the Mac, the announcements page has two sides: the list on the left and the content on the right. A dot in the list means you haven't read the announcement yet. The department, date, and summary are below the title.
+
+The Mac app doesn't show categories or the **Important** mark for now. Check those on your phone.
+
+</Platform>
+
+### Departments and categories {/* #categories */}
+
+Each announcement has only one department, but it can have several categories, or none at all.
+
+| Type | Names |
+|---|---|
+| Department | 系院所 (academic departments and colleges), 教務處 (Office of Academic Affairs), 學務處 (Office of Student Affairs), 電算中心 (Computer Center), 語言中心 (Language Center), 雙語辦公室 (Bilingual Office), 通識中心 (General Education Center), 總務處 (Office of General Affairs), 人事室 (Personnel Office), 圖書館 (Library), 體育室 (Physical Education Office), 研發處 (Office of Research and Development), 產學處 (Office of Industry-Academia Collaboration), 國際處 (Office of International Affairs), 安全 (safety), 其他 (other), 伺服器 (server) |
+| Category | 便當 (free meals), 講座 (lectures), 獎助學金 (scholarships), 競賽 (competitions), 選課 (course selection), 註冊 (registration), 宿舍 (dormitories), 考試 (exams), 維修 (maintenance), 繳費 (payments), 實習 (internships), 國際 (international), 轉發 (forwarded), Server notification |
+
+Some of these names are hard to guess from the words alone:
+
+- **便當 (free meals)**: The event offers free food or meal vouchers. Food you have to pay for doesn't count.
+- **轉發 (forwarded)**: News the school passes on for an outside organization. It usually has another category as well.
+- **安全 (safety)**: Announcements about water and power outages, fire drills, laboratory safety, and the like are all under this department.
+- **伺服器 (server)**: Messages from TigerDuck itself. You won't find them on the school's bulletin board.
+
+:::tip[A category is what the announcement is about]
+
+A "獎學金說明會" (scholarship information session) is an event, so it's labeled **講座** (lectures), not **獎助學金** (scholarships). To find information sessions as well, select both categories.
+
+:::
+
+### Important {/* #importance */}
+
+These announcements are marked **Important**: ones that affect registration, grades, graduation, or campus safety (such as power and water outages), financial aid with a time limit, and ones the school itself marked "【重要】" (important).
+
+The mark is only a reminder. It doesn't make an announcement notify you automatically. To get notifications, you have to [set up rules](#notifications) yourself.
+
+## Find an announcement {/* #find */}
+
+### Filter by department and category {/* #filter */}
+
+<Platform is="ios android fdroid">
+
+Above the list are two rows of buttons, **Department** and **Category**. Swipe left or right to see more. Tap a button to select it, and tap it again to clear it.
+
+- If you select several in the same row, an announcement is listed when it matches any one of them.
+- If you select some in both rows, an announcement is listed only when it matches both rows.
+
+For example, if you select **教務處** (Office of Academic Affairs) plus **選課** (course selection) and **註冊** (registration), you see the course selection announcements and registration announcements from the Office of Academic Affairs.
+
+</Platform>
+
+<Platform is="mac">
+
+You can't filter by department or category on the Mac for now. Use search instead, or use your phone.
+
+</Platform>
+
+### Search {/* #search */}
+
+<Platform is="ios android fdroid">
+
+Pull down a little on the announcements page, and the search field appears.
+
+</Platform>
+
+<Platform is="mac">
+
+The search field is above the list.
+
+</Platform>
+
+Search looks through the titles in the app, the school's original titles, and the summaries, so it also works if you remember the wording on the bulletin board. It doesn't look through the text of the announcements.
+
+<Platform is="ios android fdroid">
+
+If you leave the app for more than five minutes, the search text is cleared automatically.
+
+</Platform>
+
+### Show only unread announcements {/* #unread */}
+
+<Platform is="ios android fdroid">
+
+Tap the filter icon at the top right, and the list shows only the announcements you haven't read. Tap it again to go back. The department, category, and search conditions still apply.
+
+</Platform>
+
+<Platform is="mac">
+
+You can't show only unread announcements on the Mac for now. The ones you haven't read have a dot.
+
+</Platform>
+
+## Mark as read or unread {/* #mark-read */}
+
+When you open an announcement, it's marked as read.
+
+<Platform is="ios">
+
+If you don't want to open it, swipe left on the announcement to switch between read and unread. If you've read one but still have to deal with it later, you can mark it as unread again in the same way.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+If you don't want to open it, swipe left or right on the announcement to switch between read and unread. If you've read one but still have to deal with it later, you can mark it as unread again in the same way.
+
+</Platform>
+
+<Platform is="ios android fdroid">
+
+:::tip[Clear the announcements you don't want to read all at once]
+
+Touch and hold the filter icon at the top right and choose **Mark all as read**. This marks **only the announcements listed right now** as read. If you select the category **轉發** (forwarded) first, you can clear all the forwarded news without affecting other announcements.
+
+:::
+
+</Platform>
+
+<Platform is="mac">
+
+On the Mac you can't mark an announcement as unread again or mark all of them as read at once for now.
+
+</Platform>
+
+The record of what you've read is only on this device and isn't synced. An announcement you've read on your phone is still unread on another device.
+
+## Get announcement notifications {/* #notifications */}
+
+You can tell TigerDuck which departments and categories you care about. When a matching announcement is posted, your phone gets a notification with the title and summary. Tap it to read the announcement.
+
+<Platform is="mac">
+
+The Mac doesn't receive announcement notifications. Set them up on your phone.
+
+</Platform>
+
+<Platform is="fdroid">
+
+The F-Droid version has no push notifications. Announcement notifications need Google's push service, and the F-Droid version doesn't include it. You can still open the announcements page at any time and pull down to get the latest announcements.
+
+</Platform>
+
+<Platform is="ios">
+
+:::steps
+
+1. **Open the settings for announcement notifications**
+
+   Go to **Settings** > **Notifications** > **Bulletin notifications**.
+
+2. **Make sure push is on**
+
+   If you see **Turn on bulletin push**, tap it and allow notifications. If you see **Turn off bulletin push**, push is already on.
+
+3. **Add a rule**
+
+   Tap **Add rule**, then choose the department, category, and mode. You can leave the name empty.
+
+4. **Tap Done at the top right**
+
+   If you leave without tapping **Done**, the rule isn't saved.
+
+:::
+
+</Platform>
+
+<Platform is="android">
+
+:::steps
+
+1. **Open the settings for announcement notifications**
+
+   On the announcements page, tap **More actions** at the top right and choose **Settings**. You can also get there from **Settings** > **Pages** > **Announcements**.
+
+2. **Make sure "Push notifications" is on**
+
+   If your phone asks whether to allow notifications, allow them.
+
+3. **Add a rule**
+
+   Tap **Add rule**, then choose the department, category, and mode. You can leave the name empty.
+
+4. **Tap Done at the top right**
+
+   If you leave without tapping **Done**, the rule isn't saved.
+
+:::
+
+</Platform>
+
+<Platform is="ios android">
+
+:::info[No rules means no notifications]
+
+Push is on by default, but you have to add the rules yourself.
+
+:::
+
+</Platform>
+
+### How to write rules {/* #rules */}
+
+<Platform is="mac fdroid">
+
+Rules only affect notifications on iPhone, iPad, and the Google Play version for Android, so there are no rules to set here.
+
+</Platform>
+
+<Platform is="ios android">
+
+A rule has three parts: department, category, and mode. If you leave the department or the category empty, that part means "All".
+
+| What you want to get | Department | Category | Mode |
+|---|---|---|---|
+| All events with free meals | Leave empty | 便當 (free meals) | Match all |
+| Course selection and registration announcements from the Office of Academic Affairs | 教務處 (Office of Academic Affairs) | 選課 (course selection), 註冊 (registration) | Match all |
+| Every announcement from the library, plus scholarships from any office | 圖書館 (Library) | 獎助學金 (scholarships) | Match any |
+| Every announcement | Leave empty | Leave empty | Match all |
+
+You can have up to 32 rules. You're notified when an announcement matches any one of them, and you're notified only once even if it matches several.
+
+</Platform>
+
+<Platform is="ios">
+
+If you don't need a rule for a while, open it and turn off **Enable this rule**. To delete a rule, swipe left on it, or open it and choose **Delete rule**.
+
+</Platform>
+
+<Platform is="android">
+
+If you don't need a rule for a while, turn off the switch on its right. To delete a rule, tap the trash can next to the switch.
+
+</Platform>
+
+<Platform is="ios android">
+
+Rules belong to each device and aren't synced, so your phone and your tablet can have different rules. They're stored on TigerDuck's server, because that's where announcements are compared with them.
+
+For other kinds of notifications and notification permission, see [Notifications](./notifications.mdx).
+
+</Platform>
+
+## Update the announcements {/* #refresh */}
+
+<Platform is="ios">
+
+When you open the announcements page from **More**, TigerDuck fetches the latest announcements once. If you've put announcements in the tab bar at the bottom, the list stays as it was when you switch to another tab and back, and doesn't update automatically.
+
+To update right away, pull the list all the way down and let go. If you pull only a little, the search field appears first. Keep pulling.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+The first time you open the announcements page after starting the app, TigerDuck fetches the latest announcements once. After that it doesn't update automatically, because there are only a few announcements a day. To update right away, pull down to fetch them again.
+
+:::info[You pull down and only see the search field?]
+
+The first pull only opens the search field and doesn't update the list. Once the search field is showing, pull down again.
+
+:::
+
+</Platform>
+
+<Platform is="mac">
+
+When you open the announcements page, TigerDuck fetches the latest announcements. To update right away, click **Refresh** or press <kbd>⌘</kbd> <kbd>R</kbd>.
+
+</Platform>
+
+Announcements you've read are stored on your device, so you can open them again without an internet connection.
+
+<Platform is="mac">
+
+The Mac is an exception: you need an internet connection every time you open an announcement's content.
+
+</Platform>
+
+## Questions and answers {/* #faq */}
+
+:::qa[The school just posted an announcement. Why isn't it in the app yet?]
+
+The server checks about every 10 minutes, and it also needs some time to read and organize the text, so the app is a little behind the bulletin board. Wait a while, then update again. If the announcement never appears, it may be [one whose content the server can't read](#why-server). Check the school's bulletin board.
+
+:::
+
+:::qa[What if an announcement is in the wrong category?]
+
+AI decides the categories, and it sometimes gets them wrong. You can't change them yourself for now. If you're worried about missing a notification, make your rule a little broader, for example by using the department as the condition instead.
+
+:::
+
+<Platform is="ios android">
+
+:::qa[I set up a rule. Why didn't I get a notification?]
+
+Check these in order:
+
+- You're signed in to the school system. A device that is signed out doesn't get announcement notifications
+- Push for announcements is on, and your phone allows TigerDuck to send notifications
+- The rule is enabled and doesn't show "Disabled"
+- The announcement's department and categories really match the rule. Open the announcement to see how it was labeled
+
+:::
+
+:::qa[What if I get too many notifications?]
+
+Make your rules more specific. For example, choose both a department and a category and set the mode to **Match all**, or disable the rules you don't need for now. To stop them completely, turn off push in the settings for announcement notifications.
+
+:::
+
+</Platform>
+
+<Platform is="ios">
+
+:::qa[Why do I only see the announcement list after I tap a notification?]
+
+The announcement may no longer be on the first page of the bulletin board, and then the app doesn't open it. Look for the original on the school's bulletin board.
+
+:::
+
+</Platform>
+
+:::qa[Are course announcements here too?]
+
+No. Only announcements from the school's bulletin board are here. To see the course announcements your instructors post on Moodle, open the course on your [class table](./class-table.mdx).
+
+:::
+
+:::qa[Can I read announcements in English?]
+
+The announcements the app organizes are only in Chinese. If the school's original has English, use **View original** to see it.
+
+:::

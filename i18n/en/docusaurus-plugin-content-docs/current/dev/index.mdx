@@ -1,0 +1,106 @@
+---
+slug: /dev
+title: Start contributing
+description: How to take part in TigerDuck, including ways to help, which repository suits you, how to build, and the branch and PR rules.
+source: 5b8ff7063c49
+---
+
+TigerDuck is a campus assistant built by NTUST students. Its source code is spread over several public repositories in the `tigerduck-app` organization. These pages are for developers who want to contribute, or who want to use one of the libraries in their own project. Each repository documents its own details; these pages cover only what spans repositories.
+
+For the overall picture first, read [Architecture](./architecture.mdx), [Features and repositories](./features.mdx) and [Shared conventions](./conventions.mdx).
+
+## Ways to help {/* #ways */}
+
+- **Write code**: the apps, websites, backend and tools all accept PRs.
+- **Translate**: all strings live in [app-translation](./repos/app-translation.mdx). Editing JSON is enough to help; you don't need to know how to write apps. See [Translation workflow](./conventions.mdx#translation) for the steps.
+- **Test**: the app for Apple devices has a TestFlight version. Live Updates on Android behave differently from one phone brand to another, so test results from real devices are very useful (see [live-updates-compat](./repos/live-updates-compat.mdx)).
+- **Report problems**: open an issue in the matching repository, and state the version, the device and the steps to reproduce. Don't open a public issue for a security problem: report it privately from the repository's Security tab, and if the tab has no **Report a vulnerability**, send a core developer a direct message on Discord.
+
+## Which repository suits you {/* #repos */}
+
+| Repository | Language | What a newcomer can do |
+|---|---|---|
+| [tigerduck-app](./repos/tigerduck-app.mdx) | Swift | UI and feature fixes for iPhone, iPad, Mac and Apple Watch |
+| [tigerduck-app-android](./repos/tigerduck-app-android.mdx) | Kotlin | UI and feature fixes for Android and Wear OS, and the F-Droid version |
+| [tigerduck-backend](./repos/tigerduck-backend.mdx) | Python | Announcements, push notifications, sync logic and tests |
+| [tigerduck-web](./repos/tigerduck-web.mdx) | TypeScript | Layout and copy of the official website |
+| [web-share](./repos/web-share.mdx) | TypeScript | The landing page for share links |
+| [app-translation](./repos/app-translation.mdx) | JSON, Python | Translation and proofreading |
+| [name-abbr](./repos/name-abbr.mdx) | JSON, Python | Adding short names for courses and classrooms |
+| [live-updates-compat](./repos/live-updates-compat.mdx) | Kotlin | Live Update support for new brands and new system versions |
+| [announcement-classifier](./repos/announcement-classifier.mdx) | Python | Training and evaluation scripts for the classification model |
+| [moodle-selfhost](./repos/moodle-selfhost.mdx) | Shell, PHP | Test data and the local Moodle environment |
+| [is-ntust-down](./repos/is-ntust-down.mdx) | Go | Status checks for the school's services |
+
+## Build the main repositories {/* #setup */}
+
+Remember to include submodules when you clone. Without them, the two apps and the backend fail to build or have missing strings.
+
+```bash
+git clone --recurse-submodules https://github.com/tigerduck-app/<repo>.git
+```
+
+### Apple {/* #setup-apple */}
+
+You need macOS and Xcode 26 or later. Open `swift/TigerDuck.xcodeproj` in Xcode and press `⌘R`. The build uses `python3` to generate strings from the translation submodule. For details, see the [README](https://github.com/tigerduck-app/tigerduck-app/blob/dev/README.en.md) and [AGENTS.md](https://github.com/tigerduck-app/tigerduck-app/blob/dev/AGENTS.md).
+
+### Android {/* #setup-android */}
+
+You need Android Studio, Android SDK Platform 37, JDK 21, and Python 3.9 or later. There are two flavors, `play` and `fdroid`:
+
+```bash
+./gradlew :app:assemblePlayDebug     # or :app:assembleFdroidDebug
+./gradlew :wear:assembleDebug        # Wear OS
+```
+
+For details, see the [README](https://github.com/tigerduck-app/tigerduck-app-android/blob/dev/README.en.md) and [debug/DEBUG.md](https://github.com/tigerduck-app/tigerduck-app-android/blob/dev/debug/DEBUG.md).
+
+### Backend {/* #setup-backend */}
+
+You need Python 3.13, [uv](https://github.com/astral-sh/uv) and a Postgres database for testing. To change the code, being able to run the tests is enough:
+
+```bash
+uv sync
+uv run pytest
+```
+
+How to connect to the database is described in the [開發 (Development) section of the README](https://github.com/tigerduck-app/tigerduck-backend/blob/dev/README.en.md) and in `server/tests/conftest.py`.
+
+### Website {/* #setup-web */}
+
+```bash
+npm install
+npm run dev
+```
+
+See the [tigerduck-web README](https://github.com/tigerduck-app/tigerduck-web/blob/main/README.md).
+
+### Test without a school account {/* #test-data */}
+
+To test features that involve Moodle, you can use [moodle-selfhost](./repos/moodle-selfhost.mdx) to run a Moodle of the same version as NTUST's on your own computer.
+
+## Branches and pull requests {/* #pull-requests */}
+
+:::info[Discuss before you open a PR]
+
+tigerduck-app-android and app-translation require you to discuss a change with the core developers in `#devs-chat` on Discord before you open a PR. A PR that nobody knew about beforehand may be closed right away. For a large change in any other repository, opening an issue or discussing it first is also recommended.
+
+:::
+
+| Repository | Target branch for PRs |
+|---|---|
+| tigerduck-app, tigerduck-app-android, tigerduck-backend, live-updates-compat | `dev` (`dev` is merged into `main` at release time) |
+| Other repositories | `main` |
+
+Name branches `feature/...` or `fix/...`. For the format of PR titles and commits, see [Shared conventions](./conventions.mdx#commits).
+
+Checks and review:
+
+- CI runs on every PR. The Apple repository has unit tests and checks for version numbers, translation keys, comment rules and more; Android has test builds of both flavors and guardrails; the backend runs `ruff`, `pytest` and a build of the admin portal.
+- Apple, Android and the backend use Greptile for AI review. The Apple repository requires fixes until the confidence score is 5/5 (a PR stuck at 3 or 4 is handled case by case).
+- If you change translations, send the app-translation PR first. If a feature needs backend work, open a backend PR too and link the two to each other.
+
+## Where to ask {/* #ask */}
+
+- [Discord](https://tigerduck.app/discord): discuss ideas and ask build questions.
+- [GitHub Issues](https://github.com/tigerduck-app) in each repository: report bugs and suggest features.
