@@ -45,8 +45,7 @@
   border-color: #3a3a3c;
 }
 
-.phone img,
-.visual img {
+.phone img {
   width: 100%;
   height: auto;
 }
@@ -123,22 +122,28 @@
   overflow: hidden;
 }
 
-/* The top of the screen, without its status bar. */
+[data-kind='screen'] .visual {
+  justify-content: flex-start;
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+}
+
+[data-kind='screen'] .visual[data-centered] {
+  justify-content: center;
+}
+
+/* A narrow card shows less of the width, not smaller words. */
 .visual img {
+  flex: none;
   align-self: flex-start;
-  width: 82%;
-  margin-top: 0.9rem;
-  border: 1px solid var(--ifm-color-emphasis-300);
-  border-bottom: 0;
-  border-radius: 12px 12px 0 0;
-  object-fit: cover;
-  object-position: bottom;
-  aspect-ratio: 402 / 812;
-  transition: translate 0.25s var(--ease);
+  width: max(100%, 14rem);
+  max-width: none;
+  height: auto;
+  translate: 0 var(--top);
+  transition: scale 0.25s var(--ease);
 }
 
 .card:hover .visual img {
-  translate: 0 -4px;
+  scale: 1.03;
 }
 
 .visual svg {
@@ -184,7 +189,7 @@
   }
 
   .words {
-    padding: 2rem 0 2rem 2.5rem;
+    padding: 2rem 1.25rem 2rem 2.5rem;
   }
 
   .words h1 {
@@ -209,7 +214,7 @@
   }
 
   .visual {
-    height: 11rem;
+    height: 12rem;
   }
 }
 

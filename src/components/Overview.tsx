@@ -1,4 +1,4 @@
-import type {ComponentType, ReactNode, SVGProps} from 'react';
+import type {ComponentType, CSSProperties, ReactNode, SVGProps} from 'react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import ThemedImage from '@theme/ThemedImage';
@@ -25,6 +25,21 @@ const ICONS: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
   qrcode: Qrcode,
   refresh: Refresh,
   users: Users,
+};
+
+/** Where a card's picture starts on the screen, in the simulator's pixels: the part that shows the feature. */
+const DETAILS: Record<string, {top: number; centered?: boolean}> = {
+  home: {top: 140},
+  'class-table': {top: 262},
+  assignment: {top: 150},
+  calendar: {top: 215},
+  scores: {top: 318},
+  bulletins: {top: 168},
+  mail: {top: 178},
+  library: {top: 150, centered: true},
+  'empty-classrooms': {top: 118},
+  'information-system': {top: 178},
+  clubs: {top: 140},
 };
 
 function usePictures(): string {
@@ -68,13 +83,20 @@ export function Cards({children}: {children: ReactNode}): ReactNode {
   return <div className={styles.cards}>{children}</div>;
 }
 
-/** One feature: a picture of its screen, or an icon, over a link and a sentence. The whole card is the link. */
+/** One feature: a detail of its screen, or an icon, over a link and a sentence. The whole card is the link. */
 export function Card({screen, icon, children}: {screen?: string; icon?: string; children: ReactNode}): ReactNode {
   const Icon = icon ? ICONS[icon] : undefined;
   if (!screen && !Icon) throw new Error(`<Card icon="${icon}">: no such icon; there are ${Object.keys(ICONS).join(', ')}`);
+  const detail = screen ? DETAILS[screen] : undefined;
+  if (screen && !detail) throw new Error(`<Card screen="${screen}">: add the part to show to DETAILS`);
   return (
     <div className={styles.card} data-kind={screen ? 'screen' : 'icon'}>
-      <div className={styles.visual}>{screen ? <Screen name={screen} lazy /> : Icon && <Icon aria-hidden />}</div>
+      <div
+        className={styles.visual}
+        data-centered={detail?.centered}
+        style={detail && ({'--top': `${(-100 * detail.top) / SIMULATOR_SIZE.height}%`} as CSSProperties)}>
+        {screen ? <Screen name={screen} lazy /> : Icon && <Icon aria-hidden />}
+      </div>
       <div className={styles.text}>{children}</div>
     </div>
   );
