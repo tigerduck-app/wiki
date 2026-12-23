@@ -1,51 +1,52 @@
 ---
 title: Features by platform
 description: Which features iPhone, iPad, Mac, Android, the F-Droid version, and watches have, and why they differ.
-source: 0d905f4c52e3
+source: e813a889de39
 ---
 
 TigerDuck doesn't have exactly the same features on every platform. Some differences come from the limits of the system, and some features aren't built yet. This page lists the differences in the current public release.
 
-<Yes /> complete, <Partly /> partly there, <No /> not available.
+export const watchOnMac = "A watch has to be paired with a phone. A Mac can't send data to a watch";
+export const watchOnFDroid = "Sending data to a watch needs Google Play services, which F-Droid's rules don't allow";
 
 <div className="comparison">
 
 | Feature | iPhone, iPad | Mac | Android | F-Droid |
 |---|:-:|:-:|:-:|:-:|
 | **Study** | | | | |
-| [Time machine on Home](./home.mdx#time-slider) | <Yes /> | <No /> | <Yes /> | <Yes /> |
-| [Edit Home](./home.mdx#edit) | <Yes /> | <No /> | <Yes /> | <Yes /> |
+| [Time machine on Home](./home.mdx#time-slider) | <Yes /> | <No>Home on Mac shows today's classes and the next class on two cards instead</No> | <Yes /> | <Yes /> |
+| [Edit Home](./home.mdx#edit) | <Yes /> | <No>Not supported yet</No> | <Yes /> | <Yes /> |
 | [Class table](./class-table.mdx) | <Yes /> | <Yes /> | <Yes /> | <Yes /> |
-| [Export class table](./class-table.mdx#export) | <Yes /> | <No /> | <Yes /> | <Yes /> |
-| [Assignment list](./assignments.mdx) | <Yes /> | <Partly /> | <Yes /> | <Yes /> |
+| [Export class table](./class-table.mdx#export) | <Yes /> | <No>Not supported yet</No> | <Yes /> | <Yes /> |
+| [Assignment list](./assignments.mdx) | <Yes /> | <Partly>There is no assignment page. Clicking an assignment opens Moodle in your browser</Partly> | <Yes /> | <Yes /> |
 | [Course materials](./assignments.mdx#course-pages) | <Yes /> | <Yes /> | <Yes /> | <Yes /> |
-| [Calendar](./calendar.mdx) | <Yes /> | <Partly /> | <Yes /> | <Yes /> |
-| [Scores](./scores.mdx) | <Yes /> | <Partly /> | <Yes /> | <Yes /> |
-| [Course evaluations](./course-evaluation.mdx) | <Yes /> | <No /> | <No /> | <No /> |
+| [Calendar](./calendar.mdx) | <Yes /> | <Partly>You can't open events, and **Still have class?** has to be set on your phone</Partly> | <Yes /> | <Yes /> |
+| [Scores](./scores.mdx) | <Yes /> | <Partly>There are no credit statistics and no details for a single course</Partly> | <Yes /> | <Yes /> |
+| [Course evaluations](./course-evaluation.mdx) | <Yes /> | <No>Not supported yet. Open the school's website from Information System</No> | <No>Not supported yet. Open the school's website from Information System</No> | <No>Not supported yet. Open the school's website from Information System</No> |
 | **Campus and friends** | | | | |
-| [Announcements](./bulletins.mdx) | <Yes /> | <Partly /> | <Yes /> | <Yes /> |
-| [School Mail](./mail.mdx) | <Yes /> | <No /> | <Yes /> | <Yes /> |
-| [Library](./library.mdx) | <Yes /> | <No /> | <Yes /> | <Yes /> |
-| [Empty classrooms](./empty-classrooms.mdx) | <Yes /> | <No /> | <Yes /> | <Yes /> |
-| [Information System](./information-system.mdx) | <Yes /> | <Partly /> | <Yes /> | <Yes /> |
-| [Clubs](./clubs.mdx) | <Yes /> | <No /> | <Yes /> | <Yes /> |
-| [Share a class table](./class-table-sharing.mdx) | <Yes /> | <Partly /> | <Yes /> | <Yes /> |
-| [Pen pals](./pen-pals.mdx) | <Yes /> | <Partly /> | <No /> | <No /> |
+| [Announcements](./bulletins.mdx) | <Yes /> | <Partly>You can't filter by office or category, and **Important** isn't shown</Partly> | <Yes /> | <Yes /> |
+| [School Mail](./mail.mdx) | <Yes /> | <No>Not supported yet. Use School Mail's website</No> | <Yes /> | <Yes /> |
+| [Library](./library.mdx) | <Yes /> | <No>Not supported yet. Open the virtual pass on your phone or watch</No> | <Yes /> | <Yes /> |
+| [Empty classrooms](./empty-classrooms.mdx) | <Yes /> | <No>Not supported yet</No> | <Yes /> | <Yes /> |
+| [Information System](./information-system.mdx) | <Yes /> | <Partly>Sites open in your own browser, and you aren't signed in automatically</Partly> | <Yes /> | <Yes /> |
+| [Clubs](./clubs.mdx) | <Yes /> | <No>Not supported yet</No> | <Yes /> | <Yes /> |
+| [Share a class table](./class-table-sharing.mdx) | <Yes /> | <Partly>You can't scan with the camera. Import from an image or a link instead</Partly> | <Yes /> | <Yes /> |
+| [Pen pals](./pen-pals.mdx) | <Yes /> | <Partly>You can view them, but pairing has to be done on an iPhone or iPad</Partly> | <No>Not supported yet. Share a class table instead</No> | <No>Not supported yet. Share a class table instead</No> |
 | **Tools and sync** | | | | |
 | [Widgets](./widgets.mdx) | <Yes /> | <Yes /> | <Yes /> | <Yes /> |
-| [Live Activities, Live Updates](./live-activities.mdx) | <Yes /> | <No /> | <Yes /> | <Yes /> |
-| [Assignment due reminders](./notifications.mdx#assignments) | <Yes /> | <No /> | <Yes /> | <Yes /> |
-| [Announcement notifications](./notifications.mdx#bulletins) | <Yes /> | <No /> | <Yes /> | <No /> |
-| [New mail notifications](./notifications.mdx#mail) | <Yes /> | <No /> | <Yes /> | <Yes /> |
-| [TigerSync](./tigersync.mdx) | <Yes /> | <Yes /> | <Yes /> | <No /> |
+| [Live Activities, Live Updates](./live-activities.mdx) | <Yes /> | <No>The Mac version doesn't create Live Activities. On macOS 26 or later, the menu bar can show your iPhone's</No> | <Yes /> | <Yes /> |
+| [Assignment due reminders](./notifications.mdx#assignments) | <Yes /> | <No>The Mac version doesn't send notifications</No> | <Yes /> | <Yes /> |
+| [Announcement notifications](./notifications.mdx#bulletins) | <Yes /> | <No>The Mac version doesn't send notifications</No> | <Yes /> | <No>They need Google's push notification service, which F-Droid's rules don't allow</No> |
+| [New mail notifications](./notifications.mdx#mail) | <Yes /> | <No>The Mac version has no School Mail and sends no notifications</No> | <Yes /> | <Yes /> |
+| [TigerSync](./tigersync.mdx) | <Yes /> | <Yes /> | <Yes /> | <No>It needs Google's services, which F-Droid's rules don't allow</No> |
 | **[Watch](./watch.mdx)** | | | | |
-| Current and next class | <Yes /> | <No /> | <Yes /> | <No /> |
-| Today's classes | <Yes /> | <No /> | <Yes /> | <No /> |
-| Virtual pass | <Yes /> | <No /> | <Yes /> | <No /> |
-| **Next class** on the watch face | <Yes /> | <No /> | <Yes /> | <No /> |
-| Smart Stack or tiles | <Yes /> | <No /> | <Yes /> | <No /> |
-| Request a sync from the watch | <Yes /> | <No /> | <No /> | <No /> |
-| Assignments, grades, announcements | <No /> | <No /> | <No /> | <No /> |
+| Current and next class | <Yes /> | <No>{watchOnMac}</No> | <Yes /> | <No>{watchOnFDroid}</No> |
+| Today's classes | <Yes /> | <No>{watchOnMac}</No> | <Yes /> | <No>{watchOnFDroid}</No> |
+| Virtual pass | <Yes /> | <No>{watchOnMac}</No> | <Yes /> | <No>{watchOnFDroid}</No> |
+| **Next class** on the watch face | <Yes /> | <No>{watchOnMac}</No> | <Yes /> | <No>{watchOnFDroid}</No> |
+| Smart Stack or tiles | <Yes /> | <No>{watchOnMac}</No> | <Yes /> | <No>{watchOnFDroid}</No> |
+| Request a sync from the watch | <Yes /> | <No>{watchOnMac}</No> | <No>There's no sync button on the watch. Open TigerDuck on your phone</No> | <No>{watchOnFDroid}</No> |
+| Assignments, grades, announcements | <No>Not supported yet</No> | <No>{watchOnMac}</No> | <No>Not supported yet</No> | <No>{watchOnFDroid}</No> |
 
 </div>
 
@@ -53,38 +54,6 @@ For watch features, the iPhone column is Apple Watch and the Android column is W
 
 ## Why they differ {/* #why */}
 
-### Mac {/* #mac */}
+**iPad** and iPhone use the same app. On an iPad, you can't [flip the device face down to open the virtual pass](./library.mdx#flip), and there is no Dynamic Island, but there are extra large widgets.
 
-The Mac version shows your class table, assignments, and course materials. School Mail, Library, Empty classrooms, and Clubs are currently only in the phone versions, Course evaluations is only on iPhone and iPad, and the Mac doesn't send notifications either.
-
-These are the differences for the features marked <Partly />:
-
-| Feature | What is missing on the Mac |
-|---|---|
-| Assignment list | There is no assignment page. Clicking an assignment opens Moodle in your browser |
-| Calendar | You can't open events, and **Still have class?** has to be set on your phone |
-| Scores | There are no credit statistics and no details for a single course |
-| Announcements | You can't filter by office or category, and **Important** isn't shown |
-| Information System | Sites open in your own browser, and you aren't signed in automatically |
-| Share a class table | You can't scan with the camera. Import from an image or a link instead |
-| Pen pals | You can view them, but pairing has to be done on an iPhone or iPad |
-
-### iPad {/* #ipad */}
-
-iPad and iPhone use the same app, and the features are almost identical. The difference is that you can't [flip an iPad face down to open the virtual pass](./library.mdx#flip), and it has no Dynamic Island, but it does have extra large widgets.
-
-### Android {/* #android */}
-
-The Android version is developed separately from the iPhone version, and doesn't have course evaluations or pen pals yet.
-
-Android lets apps run on a schedule in the background, so the phone itself keeps time for [due reminders](./notifications.mdx#assignments) and [Live Updates](./live-activities.mdx), and they work without TigerSync. On iPhone, the same features rely on push notifications from a server, so they need TigerSync.
-
-### F-Droid {/* #fdroid */}
-
-F-Droid's rules don't allow Google's services, and both push notifications and watch sync on Android are built on them. So the F-Droid version has no announcement notifications and no Wear OS support, and it doesn't upload your class table or assignments to the server.
-
-:::tip[Google Play or F-Droid?]
-
-If you want announcement notifications, a watch, or sync between several devices, choose the Google Play version. If your phone doesn't have Google's services, or you don't want to use them, choose the F-Droid version. The differences between the two are also described in [Install and sign in](./getting-started.mdx#fdroid).
-
-:::
+**F-Droid**'s rules don't allow Google's services, so that version has no push notifications, sync, or watch support. To choose a version, see [Install and sign in](./getting-started.mdx#fdroid).

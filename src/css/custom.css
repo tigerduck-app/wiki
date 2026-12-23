@@ -156,6 +156,59 @@ html[data-platform='fdroid'] [data-for]:not([data-for~='fdroid']) {
   color: #ffb340;
 }
 
+/* A symbol with a reason looks pressable, and leaves the row as tall as a plain one. */
+.mark-button {
+  display: inline-grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-block: -0.5rem;
+  padding: 0;
+  font: inherit;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  place-items: center;
+}
+
+.comparison :is(.mark, .mark-button) {
+  vertical-align: middle;
+}
+
+.mark-button:hover,
+.mark-button:has(+ :popover-open) {
+  background: var(--ifm-color-emphasis-200);
+}
+
+/* The clear edge joins the box to the symbol: the mouse can move onto the words. */
+.mark-reason {
+  position: absolute;
+  inset: auto;
+  width: max-content;
+  max-width: min(17rem, calc(100vw - 1rem));
+  margin: 0;
+  padding: 0.35rem 0;
+  overflow: visible;
+  color: #fff;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  text-align: left;
+  background: none;
+  border: 0;
+}
+
+.mark-reason > span {
+  display: block;
+  padding: 0.5rem 0.8rem;
+  background: #1c1c1e;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.2);
+}
+
+[data-theme='dark'] .mark-reason > span {
+  background: #3a3a3c;
+}
+
 /* A page outside every category has only itself in the breadcrumbs. */
 .theme-doc-breadcrumbs:not(:has(li:nth-child(3))) {
   display: none;
@@ -388,6 +441,10 @@ html[data-platform='fdroid'] [data-for]:not([data-for~='fdroid']) {
     animation: page-enter 0.25s var(--ease);
   }
 
+  .mark-reason:popover-open {
+    animation: appear 0.15s;
+  }
+
   /* The heading a link led to. `flow-root` keeps the color beside the floating simulator. */
   .arrived {
     display: flow-root;
@@ -409,6 +466,12 @@ html[data-platform='fdroid'] [data-for]:not([data-for~='fdroid']) {
 
   .qa[open]::details-content {
     height: auto;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
   }
 }
 

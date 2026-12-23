@@ -45,7 +45,7 @@ bun run capture                 # retake the app pictures from the phone simulat
 - Put what a reader must not miss in a notice with a title of its own: `:::tip[預設密碼是身分證字號]`, or `info`, `warning` and `danger`. `:::steps` around a numbered list draws the steps on a line, and `:::qa[問題]` makes a question card whose answer starts hidden.
 - A new page gets a card on the overview: `<Card screen="library">` with a picture from `static/img/screens/`, whose part to show is in `DETAILS`, or `<Card icon="bell">` when the simulator cannot show the feature. Do not make a picture up.
 - After adding a page or changing a title, run `bun run og <page>` on a Mac to draw its share picture.
-- In a table of what has what, write `<Yes />`, `<Partly />` and `<No />` instead of words.
+- In a table of what has what, write `<Yes />`, `<Partly />` and `<No />` instead of words. `<No>原因</No>` shows the reason when a reader points at the symbol or taps it. When the reason is unknown, write 「尚未支援」.
 - Give facts and reasons. Leave out reassurance, scenes, and a clause that repeats the obvious result of the one before it.
 - Give each heading an English id, `## 匯出 {/* #export */}`. The apps link to pages and headings, so keep both addresses once published.
 
