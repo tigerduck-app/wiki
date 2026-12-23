@@ -11,5 +11,7 @@
     "directory": "./build",
     "not_found_handling": "404-page"
   },
-  "routes": [{ "pattern": "wiki.tigerduck.app", "custom_domain": true }]
+  "routes": [{ "pattern": "wiki.tigerduck.app", "custom_domain": true }],
+  // Empty, but `wrangler preview`, which builds the pull requests, refuses to run without it.
+  "previews": {}
 }
