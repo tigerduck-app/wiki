@@ -1,17 +1,18 @@
 ---
 title: Features by platform
 description: Which features iPhone, iPad, Mac, Android, the F-Droid version, and watches have, and why they differ.
-source: 5dabd724d138
+source: 0d905f4c52e3
 ---
 
 TigerDuck doesn't have exactly the same features on every platform. Some differences come from the limits of the system, and some features aren't built yet. This page lists the differences in the current public release.
 
 <Yes /> complete, <Partly /> partly there, <No /> not available.
 
-## Study {/* #study */}
+<div className="comparison">
 
 | Feature | iPhone, iPad | Mac | Android | F-Droid |
 |---|:-:|:-:|:-:|:-:|
+| **Study** | | | | |
 | [Time machine on Home](./home.mdx#time-slider) | <Yes /> | <No /> | <Yes /> | <Yes /> |
 | [Edit Home](./home.mdx#edit) | <Yes /> | <No /> | <Yes /> | <Yes /> |
 | [Class table](./class-table.mdx) | <Yes /> | <Yes /> | <Yes /> | <Yes /> |
@@ -21,11 +22,7 @@ TigerDuck doesn't have exactly the same features on every platform. Some differe
 | [Calendar](./calendar.mdx) | <Yes /> | <Partly /> | <Yes /> | <Yes /> |
 | [Scores](./scores.mdx) | <Yes /> | <Partly /> | <Yes /> | <Yes /> |
 | [Course evaluations](./course-evaluation.mdx) | <Yes /> | <No /> | <No /> | <No /> |
-
-## Campus and friends {/* #campus */}
-
-| Feature | iPhone, iPad | Mac | Android | F-Droid |
-|---|:-:|:-:|:-:|:-:|
+| **Campus and friends** | | | | |
 | [Announcements](./bulletins.mdx) | <Yes /> | <Partly /> | <Yes /> | <Yes /> |
 | [School Mail](./mail.mdx) | <Yes /> | <No /> | <Yes /> | <Yes /> |
 | [Library](./library.mdx) | <Yes /> | <No /> | <Yes /> | <Yes /> |
@@ -34,18 +31,25 @@ TigerDuck doesn't have exactly the same features on every platform. Some differe
 | [Clubs](./clubs.mdx) | <Yes /> | <No /> | <Yes /> | <Yes /> |
 | [Share a class table](./class-table-sharing.mdx) | <Yes /> | <Partly /> | <Yes /> | <Yes /> |
 | [Pen pals](./pen-pals.mdx) | <Yes /> | <Partly /> | <No /> | <No /> |
-
-## Tools and sync {/* #tools */}
-
-| Feature | iPhone, iPad | Mac | Android | F-Droid |
-|---|:-:|:-:|:-:|:-:|
+| **Tools and sync** | | | | |
 | [Widgets](./widgets.mdx) | <Yes /> | <Yes /> | <Yes /> | <Yes /> |
 | [Live Activities, Live Updates](./live-activities.mdx) | <Yes /> | <No /> | <Yes /> | <Yes /> |
 | [Assignment due reminders](./notifications.mdx#assignments) | <Yes /> | <No /> | <Yes /> | <Yes /> |
 | [Announcement notifications](./notifications.mdx#bulletins) | <Yes /> | <No /> | <Yes /> | <No /> |
 | [New mail notifications](./notifications.mdx#mail) | <Yes /> | <No /> | <Yes /> | <Yes /> |
-| [Watch](./watch.mdx) | Apple Watch | <No /> | Wear OS | <No /> |
 | [TigerSync](./tigersync.mdx) | <Yes /> | <Yes /> | <Yes /> | <No /> |
+| **[Watch](./watch.mdx)** | | | | |
+| Current and next class | <Yes /> | <No /> | <Yes /> | <No /> |
+| Today's classes | <Yes /> | <No /> | <Yes /> | <No /> |
+| Virtual pass | <Yes /> | <No /> | <Yes /> | <No /> |
+| **Next class** on the watch face | <Yes /> | <No /> | <Yes /> | <No /> |
+| Smart Stack or tiles | <Yes /> | <No /> | <Yes /> | <No /> |
+| Request a sync from the watch | <Yes /> | <No /> | <No /> | <No /> |
+| Assignments, grades, announcements | <No /> | <No /> | <No /> | <No /> |
+
+</div>
+
+For watch features, the iPhone column is Apple Watch and the Android column is Wear OS. Both need the phone.
 
 ## Why they differ {/* #why */}
 
@@ -84,17 +88,3 @@ F-Droid's rules don't allow Google's services, and both push notifications and w
 If you want announcement notifications, a watch, or sync between several devices, choose the Google Play version. If your phone doesn't have Google's services, or you don't want to use them, choose the F-Droid version. The differences between the two are also described in [Install and sign in](./getting-started.mdx#fdroid).
 
 :::
-
-## Watches {/* #watch */}
-
-| Feature | Apple Watch | Wear OS |
-|---|:-:|:-:|
-| Current and next class | <Yes /> | <Yes /> |
-| Today's classes | <Yes /> | <Yes /> |
-| Virtual pass | <Yes /> | <Yes /> |
-| **Next class** on the watch face | <Yes /> | <Yes /> |
-| Smart Stack or tiles | <Yes /> | <Yes /> |
-| Request a sync from the watch | <Yes /> | Open TigerDuck on the phone |
-| Assignments, grades, announcements | <No /> | <No /> |
-
-The watch works together with a phone. [Watch](./watch.mdx) explains how.

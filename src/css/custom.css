@@ -322,11 +322,62 @@ html[data-platform='fdroid'] [data-for]:not([data-for~='fdroid']) {
   margin-top: var(--ifm-paragraph-margin-bottom);
 }
 
+/* One long table of every feature: its columns keep their width, and its header stays in view. */
+.comparison table {
+  display: table;
+  width: 100%;
+  overflow: visible;
+  table-layout: fixed;
+  border-collapse: separate;
+}
+
+.comparison th {
+  position: sticky;
+  top: var(--ifm-navbar-height);
+  z-index: 1;
+  background: var(--ifm-background-surface-color);
+}
+
+.comparison th:not(:first-child) {
+  padding-inline: 0.25rem;
+}
+
+.comparison th:first-child {
+  width: 32%;
+  border-top-left-radius: 11px;
+}
+
+.comparison th:last-child {
+  border-top-right-radius: 11px;
+}
+
+.comparison tbody tr {
+  background: none;
+}
+
+/* A group's name. */
+.comparison tr:has(td:empty) td {
+  background: var(--ifm-table-stripe-background);
+}
+
 /* A comparison of four platforms fits a phone. */
 @media (max-width: 576px) {
   .markdown :is(th, td) {
     padding: 0.55rem 0.4rem;
     font-size: 0.9rem;
+  }
+
+  .comparison th:not(:first-child) {
+    padding-inline: 0;
+    font-size: 0.75rem;
+  }
+
+  .comparison th:first-child {
+    width: 36%;
+  }
+
+  .comparison td:first-child {
+    padding-right: 0;
   }
 }
 

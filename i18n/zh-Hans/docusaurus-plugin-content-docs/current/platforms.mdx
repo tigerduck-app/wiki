@@ -1,17 +1,18 @@
 ---
 title: 各平台功能对照
 description: iPhone、iPad、Mac、Android、F-Droid 版和手表各有哪些功能，以及为什么不一样。
-source: 5dabd724d138
+source: 0d905f4c52e3
 ---
 
 TigerDuck 在每个平台上的功能不完全相同。有些是系统的限制，有些是还没做到。这一页列出目前正式版的差别。
 
 <Yes /> 功能完整，<Partly /> 少了一部分，<No /> 没有这个功能。
 
-## 学习 {/* #study */}
+<div className="comparison">
 
 | 功能 | iPhone、iPad | Mac | Android | F-Droid |
 |---|:-:|:-:|:-:|:-:|
+| **学习** | | | | |
 | [首页的时光机](./home.mdx#time-slider) | <Yes /> | <No /> | <Yes /> | <Yes /> |
 | [编辑首页](./home.mdx#edit) | <Yes /> | <No /> | <Yes /> | <Yes /> |
 | [课表](./class-table.mdx) | <Yes /> | <Yes /> | <Yes /> | <Yes /> |
@@ -21,11 +22,7 @@ TigerDuck 在每个平台上的功能不完全相同。有些是系统的限制�
 | [行事历](./calendar.mdx) | <Yes /> | <Partly /> | <Yes /> | <Yes /> |
 | [历年成绩](./scores.mdx) | <Yes /> | <Partly /> | <Yes /> | <Yes /> |
 | [教学评价](./course-evaluation.mdx) | <Yes /> | <No /> | <No /> | <No /> |
-
-## 校园和朋友 {/* #campus */}
-
-| 功能 | iPhone、iPad | Mac | Android | F-Droid |
-|---|:-:|:-:|:-:|:-:|
+| **校园和朋友** | | | | |
 | [公告](./bulletins.mdx) | <Yes /> | <Partly /> | <Yes /> | <Yes /> |
 | [邮箱](./mail.mdx) | <Yes /> | <No /> | <Yes /> | <Yes /> |
 | [图书馆](./library.mdx) | <Yes /> | <No /> | <Yes /> | <Yes /> |
@@ -34,18 +31,25 @@ TigerDuck 在每个平台上的功能不完全相同。有些是系统的限制�
 | [社团](./clubs.mdx) | <Yes /> | <No /> | <Yes /> | <Yes /> |
 | [课表分享](./class-table-sharing.mdx) | <Yes /> | <Partly /> | <Yes /> | <Yes /> |
 | [笔友](./pen-pals.mdx) | <Yes /> | <Partly /> | <No /> | <No /> |
-
-## 工具和同步 {/* #tools */}
-
-| 功能 | iPhone、iPad | Mac | Android | F-Droid |
-|---|:-:|:-:|:-:|:-:|
+| **工具和同步** | | | | |
 | [小组件](./widgets.mdx) | <Yes /> | <Yes /> | <Yes /> | <Yes /> |
 | [实时活动、实时更新](./live-activities.mdx) | <Yes /> | <No /> | <Yes /> | <Yes /> |
 | [作业到期提醒](./notifications.mdx#assignments) | <Yes /> | <No /> | <Yes /> | <Yes /> |
 | [公告通知](./notifications.mdx#bulletins) | <Yes /> | <No /> | <Yes /> | <No /> |
 | [新邮件通知](./notifications.mdx#mail) | <Yes /> | <No /> | <Yes /> | <Yes /> |
-| [手表](./watch.mdx) | Apple Watch | <No /> | Wear OS | <No /> |
 | [TigerSync](./tigersync.mdx) | <Yes /> | <Yes /> | <Yes /> | <No /> |
+| **[手表](./watch.mdx)** | | | | |
+| 现在和下一节课 | <Yes /> | <No /> | <Yes /> | <No /> |
+| 今天的课 | <Yes /> | <No /> | <Yes /> | <No /> |
+| 虚拟入馆证 | <Yes /> | <No /> | <Yes /> | <No /> |
+| 表盘上的“下一堂课” | <Yes /> | <No /> | <Yes /> | <No /> |
+| 智能叠放或功能块 | <Yes /> | <No /> | <Yes /> | <No /> |
+| 在手表上请求同步 | <Yes /> | <No /> | <No /> | <No /> |
+| 作业、成绩、公告 | <No /> | <No /> | <No /> | <No /> |
+
+</div>
+
+手表的功能，iPhone 那一栏是 Apple Watch，Android 那一栏是 Wear OS，都要搭配手机使用。
 
 ## 为什么不一样 {/* #why */}
 
@@ -84,17 +88,3 @@ F-Droid 的规范不允许使用 Google 的服务，而 Android 的推送和手�
 想要公告通知、手表或多台设备同步，选 Google Play 版。手机没有 Google 服务，或不想用到它们，选 F-Droid 版。两个版本的差别也写在[安装与登录](./getting-started.mdx#fdroid)。
 
 :::
-
-## 手表 {/* #watch */}
-
-| 功能 | Apple Watch | Wear OS |
-|---|:-:|:-:|
-| 现在和下一节课 | <Yes /> | <Yes /> |
-| 今天的课 | <Yes /> | <Yes /> |
-| 虚拟入馆证 | <Yes /> | <Yes /> |
-| 表盘上的“下一堂课” | <Yes /> | <Yes /> |
-| 智能叠放或功能块 | <Yes /> | <Yes /> |
-| 在手表上请求同步 | <Yes /> | 打开手机上的 TigerDuck |
-| 作业、成绩、公告 | <No /> | <No /> |
-
-手表要搭配手机使用，做法写在[手表](./watch.mdx)。
