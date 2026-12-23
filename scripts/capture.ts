@@ -27,6 +27,11 @@ const SCREENS: Record<string, (page: Page) => Promise<unknown>> = {
   'class-table': tab(1),
   mail: tab(2),
   library: tab(3),
+  clubs: async (page) => {
+    await tab(1)(page);
+    await page.getByRole('button').first().click();
+    await page.locator('[role=menuitem], [role=menu] button').nth(1).click();
+  },
   assignment: (page) => page.getByText('Homework 3').first().click(),
   calendar: more(2),
   scores: more(4),

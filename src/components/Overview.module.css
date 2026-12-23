@@ -1,0 +1,241 @@
+.hero,
+.visual {
+  background: color-mix(in srgb, var(--brand-yellow) 14%, #fff);
+}
+
+[data-theme='dark'] :is(.hero, .visual) {
+  background: color-mix(in srgb, var(--brand-yellow) 5%, #1c1c1e);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  margin-bottom: 2rem;
+  border-radius: 20px;
+}
+
+.words {
+  padding: 2rem 1.5rem 0;
+}
+
+.words h1 {
+  font-size: 1.75rem;
+}
+
+.devices {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  height: 17rem;
+  padding-top: 2rem;
+}
+
+.phone {
+  flex: none;
+  width: 9.5rem;
+  height: fit-content;
+  overflow: hidden;
+  border: 5px solid #1c1c1e;
+  border-radius: 26px;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.18);
+}
+
+[data-theme='dark'] .phone {
+  border-color: #3a3a3c;
+}
+
+.phone img,
+.visual img {
+  width: 100%;
+  height: auto;
+}
+
+/* The class table in front, with the others behind its shoulders. */
+.phone:nth-child(1) {
+  margin: 2.5rem -2.5rem 0 0;
+}
+
+.phone:nth-child(2) {
+  z-index: 1;
+}
+
+.phone:nth-child(3) {
+  margin: 2.5rem 0 0 -2.5rem;
+}
+
+.watch {
+  position: absolute;
+  bottom: 1rem;
+  left: calc(50% + 3.5rem);
+  z-index: 2;
+  width: 7rem;
+  height: auto;
+  filter: drop-shadow(0 8px 16px rgb(0 0 0 / 0.3));
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: var(--ifm-leading);
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 14px;
+  transition: border-color var(--ifm-transition-fast) var(--ease);
+}
+
+.card:hover {
+  border-color: var(--ifm-color-primary);
+}
+
+.card:focus-within {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.card a {
+  font-weight: 700;
+  outline: none;
+}
+
+.card a::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.card a:hover {
+  text-decoration: none;
+}
+
+.visual {
+  display: flex;
+  flex: none;
+  justify-content: center;
+  height: 9rem;
+  overflow: hidden;
+}
+
+/* The top of the screen, without its status bar. */
+.visual img {
+  align-self: flex-start;
+  width: 82%;
+  margin-top: 0.9rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  object-fit: cover;
+  object-position: bottom;
+  aspect-ratio: 402 / 812;
+  transition: translate 0.25s var(--ease);
+}
+
+.card:hover .visual img {
+  translate: 0 -4px;
+}
+
+.visual svg {
+  align-self: center;
+  width: 3rem;
+  height: 3rem;
+}
+
+.text {
+  padding: 0.8rem 1rem;
+  font-size: 0.9rem;
+}
+
+.text p {
+  margin-bottom: 0.2rem;
+}
+
+/* A group without pictures: small cards with the icon at the side. */
+.cards:not(:has([data-kind='screen'])) .card {
+  flex-direction: row;
+}
+
+.cards:not(:has([data-kind='screen'])) .visual {
+  width: 4rem;
+  height: auto;
+}
+
+.cards:not(:has([data-kind='screen'])) .visual svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+@media (max-width: 576px) {
+  .cards:not(:has([data-kind='screen'])) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 997px) {
+  .hero {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+  .words {
+    padding: 2rem 0 2rem 2.5rem;
+  }
+
+  .words h1 {
+    font-size: 2.25rem;
+  }
+
+  .devices {
+    height: 23rem;
+  }
+
+  .phone {
+    width: 12rem;
+  }
+
+  .watch {
+    left: calc(50% + 4rem);
+    width: 8.5rem;
+  }
+
+  .cards:has([data-kind='screen']) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .visual {
+    height: 11rem;
+  }
+}
+
+/* Once, when the overview opens. */
+@media (prefers-reduced-motion: no-preference) {
+  .phone,
+  .watch {
+    animation: rise 0.6s var(--ease) backwards;
+  }
+
+  .phone:nth-child(2) {
+    animation-delay: 0.08s;
+  }
+
+  .phone:nth-child(3) {
+    animation-delay: 0.16s;
+  }
+
+  .watch {
+    animation-delay: 0.24s;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}

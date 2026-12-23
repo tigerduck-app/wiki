@@ -7,7 +7,7 @@ import {LOCALES, blob, pages, sourcePath, state, translationPath} from './transl
 function shape(line) {
   const links = [...line.matchAll(/\]\(([^)]+)\)/g)].map(([, to]) => (to.startsWith('http') ? 'http' : to)).sort();
   const kind =
-    line.match(/^#+ |^:::\w*|^\s*<\/?\w+( (is|screen)="[^"]*")?|^\s*(-|\d+\.) |^\s*```\w*/)?.[0] ??
+    line.match(/^#+ |^:::\w*|^\s*<\/?\w+( (is|screen|icon)="[^"]*")?|^\s*(-|\d+\.) |^\s*```\w*/)?.[0] ??
     (line.startsWith('|') ? `${line.split('|').length} cells` : line.trim() && 'text');
   return [kind, line.match(/\{\/\* #[\w-]+ \*\/\}/)?.[0], ...links].filter(Boolean).join(' ');
 }
