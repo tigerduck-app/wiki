@@ -1,0 +1,11 @@
+{
+  "theme.SearchBar.label": {
+    "message": "搜尋"
+  },
+  "theme.SearchBar.noResultsText": {
+    "message": "找不到結果"
+  },
+  "theme.SearchBar.seeAll": {
+    "message": "查看全部 {count} 筆結果"
+  }
+}

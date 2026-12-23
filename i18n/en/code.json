@@ -1,0 +1,32 @@
+{
+  "platform.select": {
+    "message": "Platform"
+  },
+  "platform.ios": {
+    "message": "iPhone / iPad"
+  },
+  "platform.mac": {
+    "message": "Mac"
+  },
+  "platform.android": {
+    "message": "Android"
+  },
+  "platform.fdroid": {
+    "message": "Android (F-Droid)"
+  },
+  "simulator.title": {
+    "message": "TigerDuck simulator"
+  },
+  "simulator.start": {
+    "message": "Try it"
+  },
+  "simulator.iphone": {
+    "message": "Shown on iPhone"
+  },
+  "notice.untranslated": {
+    "message": "This page is not translated yet, so it is shown in Traditional Chinese."
+  },
+  "notice.unsupported": {
+    "message": "{platform} does not have this feature."
+  }
+}

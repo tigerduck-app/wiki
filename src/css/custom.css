@@ -1,30 +1,75 @@
-/**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
- */
-
-/* You can override the default Infima variables here. */
+/* Colors from the website's src/styles/tokens.css. The light theme's links are a darker blue than
+   its #007aff, which is too pale for text on white (4.0:1; WCAG AA asks for 4.5:1). */
 :root {
-  --ifm-color-primary: #2e8555;
-  --ifm-color-primary-dark: #29784c;
-  --ifm-color-primary-darker: #277148;
-  --ifm-color-primary-darkest: #205d3b;
-  --ifm-color-primary-light: #33925d;
-  --ifm-color-primary-lighter: #359962;
-  --ifm-color-primary-lightest: #3cad6e;
-  --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  --ifm-color-primary: #0066d6;
+  --ifm-color-primary-dark: #005cc1;
+  --ifm-color-primary-darker: #0057b6;
+  --ifm-color-primary-darkest: #004796;
+  --ifm-color-primary-light: #0070eb;
+  --ifm-color-primary-lighter: #0075f6;
+  --ifm-color-primary-lightest: #1685ff;
+  --ifm-font-family-base: Inter, 'Noto Sans TC', -apple-system, 'PingFang TC', system-ui, sans-serif;
+  --ifm-font-color-base: #1c1c1e;
+  --ifm-navbar-shadow: none;
+  --brand-yellow: #ffcc00;
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
+:root:lang(zh-Hans) {
+  --ifm-font-family-base: Inter, -apple-system, 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+}
+
 [data-theme='dark'] {
-  --ifm-color-primary: #25c2a0;
-  --ifm-color-primary-dark: #21af90;
-  --ifm-color-primary-darker: #1fa588;
-  --ifm-color-primary-darkest: #1a8870;
-  --ifm-color-primary-light: #29d5b0;
-  --ifm-color-primary-lighter: #32d8b4;
-  --ifm-color-primary-lightest: #4fddbf;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+  --ifm-color-primary: #4da3ff;
+  --ifm-color-primary-dark: #2b91ff;
+  --ifm-color-primary-darker: #1a88ff;
+  --ifm-color-primary-darkest: #006fe6;
+  --ifm-color-primary-light: #6fb5ff;
+  --ifm-color-primary-lighter: #80beff;
+  --ifm-color-primary-lightest: #b3d8ff;
+  --ifm-background-color: #000;
+  --ifm-background-surface-color: #1c1c1e;
+  --ifm-font-color-base: #fff;
+}
+
+.navbar {
+  border-bottom: 2px solid var(--brand-yellow);
+}
+
+/* What a page says for other platforms (src/components/Platform.tsx). */
+html[data-platform='ios'] [data-for]:not([data-for~='ios']),
+html[data-platform='mac'] [data-for]:not([data-for~='mac']),
+html[data-platform='android'] [data-for]:not([data-for~='android']),
+html[data-platform='fdroid'] [data-for]:not([data-for~='fdroid']) {
+  display: none;
+}
+
+.platform-select {
+  max-width: 9.5rem;
+  margin-right: 0.5rem;
+  padding: 0.3rem 0.5rem;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  background: var(--ifm-background-surface-color);
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 8px;
+}
+
+/* Up to this width the theme lays the search button over the bar's right end: keep it clear, and
+   leave the site's name out, so the platform switch fits beside it. */
+@media (max-width: 996px) {
+  .platform-select {
+    margin-right: 2.75rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .navbar__title {
+    display: none;
+  }
+}
+
+/* A page outside every category has only itself in the breadcrumbs. */
+.theme-doc-breadcrumbs:not(:has(li:nth-child(3))) {
+  display: none;
 }
