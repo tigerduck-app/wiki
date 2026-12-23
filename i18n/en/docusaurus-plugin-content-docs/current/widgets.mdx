@@ -1,10 +1,10 @@
 ---
 title: Widgets
 description: What each TigerDuck widget shows, how to add one to your Home Screen or desktop, how to choose a class table, and how often the content updates.
-source: e6d1413a1272
+source: ae1fa3b0ee20
 ---
 
-Put your class table on your Home Screen, and you can see which classroom your next class is in as soon as you unlock your phone, without opening the app first. TigerDuck has three class table widgets and one library shortcut. They differ in size and in how much they show, so pick the one that suits you, or use several at once.
+TigerDuck has three class table widgets and one library shortcut. They differ in size and in how much they show, and you can use several at once.
 
 ## Which widgets there are {/* #list */}
 
@@ -56,7 +56,7 @@ Tap any class table widget to open your [Class table](./class-table.mdx) in Tige
 
 ### Next Class {/* #next-class */}
 
-This is the most useful one when you are rushing between classrooms. It works out by itself what to show right now:
+This widget works out by itself what to show right now:
 
 | Right now | What it shows |
 |---|---|
@@ -66,7 +66,7 @@ This is the most useful one when you are rushing between classrooms. It works ou
 
 <Platform is="ios mac">
 
-The classroom is in extra large text, so you can read it at a glance while walking. The medium size shows a countdown when there is still some time before class, and if there is enough space, it also lists the class after that at the bottom. When two classes overlap, the small size says "Ongoing +1", which means there is one more class at the same time.
+The classroom is in extra large text. The medium size shows a countdown when there is still some time before class, and if there is enough space, it also lists the class after that at the bottom. When two classes overlap, the small size says "Ongoing +1", which means there is one more class at the same time.
 
 </Platform>
 
@@ -82,7 +82,7 @@ This lists each of today's classes in order of time. The class you are in is hig
 
 <Platform is="ios mac">
 
-The medium size lists only classes that haven't ended, each with its start time, course name, and classroom. The large size lists the whole day and adds the end times, and classes that are over are dimmed. If you have classes tomorrow, the extra large size puts them in a column at the side, which is handy when you pack your bag in the evening. The portrait extra large size is a timeline with the hours on it, and it also marks the current time.
+The medium size lists only classes that haven't ended, each with its start time, course name, and classroom. The large size lists the whole day and adds the end times, and classes that are over are dimmed. If you have classes tomorrow, the extra large size puts them in a column at the side. The portrait extra large size is a timeline with the hours on it, and it also marks the current time.
 
 </Platform>
 
@@ -108,7 +108,7 @@ Changes announced by the school or a teacher also show up in the widgets, and lo
 | Different classroom or time | The text changes color |
 | Assessment (exam, quiz, whole-class presentation) | A dashed line under the course name |
 
-**Next Class** skips cancelled classes and tells you the next one you really have to go to. On holidays and before the semester starts, **Schedule (Today)** lists no classes, and **Next Class** skips those days too. If you do have class on a holiday, you can set that in [Calendar](./calendar.mdx), and the widgets show that day as usual.
+**Next Class** skips cancelled classes. On holidays and before the semester starts, **Schedule (Today)** lists no classes, and **Next Class** skips those days too. If you do have class on a holiday, you can set that in [Calendar](./calendar.mdx), and the widgets show that day as usual.
 
 [Class table](./class-table.mdx#changes) explains how these changes are found.
 
@@ -222,8 +222,6 @@ Buttons may have different names and places on different brands' home screens, b
 
 ## Lock screen, Control Center, and Quick Settings {/* #lock-screen */}
 
-You can reach these places without going back to the home screen, so they are good for the things you use most.
-
 <Platform is="ios">
 
 You can put **Next Class** on the Lock Screen. It has three looks:
@@ -286,8 +284,6 @@ Quick Settings has a **Virtual pass** tile, which you can reach by swiping down 
 
 3. **Drag Virtual pass to the area at the top**
 
-   The closer it is to the front, the easier it is to reach.
-
 :::
 
 If you tap this tile while the phone is locked, you have to unlock it before your virtual pass opens, because the QR code is equivalent to your ID card.
@@ -296,7 +292,7 @@ If you tap this tile while the phone is locked, you have to unlock it before you
 
 ## Choose whose class table to show {/* #class-table */}
 
-**Schedule (Today)** and **Schedule (Week)** can show someone else's class table. If you want to know when your roommate finishes class, and whether to wait and eat together, add one more widget that shows only their class table.
+**Schedule (Today)** and **Schedule (Week)** can show someone else's class table.
 
 :::steps
 
@@ -310,7 +306,7 @@ If you tap this tile while the phone is locked, you have to unlock it before you
 
 3. **Choose a class table**
 
-   The default is **My class table**. Once you choose another one, the widget changes to that person's classes.
+   The default is **My class table**.
 
 :::
 
@@ -334,7 +330,7 @@ On Android 12 or later, touch and hold the widget, then tap the pencil or settin
 
 :::info[If the other person's class table is gone]
 
-If you delete an imported class table, the widget isn't left blank. It changes back to your own class table automatically.
+If you delete an imported class table, the widget changes back to your own class table automatically.
 
 :::
 
@@ -342,7 +338,7 @@ If you delete an imported class table, the widget isn't left blank. It changes b
 
 ## Change how widgets look {/* #appearance */}
 
-Courses have the same colors as in the app's class table, and when you change a color there, the widgets change too. You can also adjust the following:
+Courses have the same colors as in the app's class table, and you change them there. You can also adjust the following:
 
 <Platform is="ios">
 
@@ -394,8 +390,6 @@ For more options, see [Appearance and customization](./customization.mdx).
 
 ## How often widgets update {/* #refresh */}
 
-The information in a widget is of two kinds, and each kind updates in its own way.
-
 **Which class you are at now** moves forward by itself. TigerDuck gives the widget your class table in advance. After that, even if you don't open the app, the widget moves on to the next class when a class starts, when it ends, and after midnight, and the progress during class moves about every 5 minutes.
 
 **Changes to the class table itself** have to wait until TigerDuck has updated, for example a course you just added, a color you changed, or a last-minute room change. Widgets don't connect to the school's systems themselves. They show what the app last gave them.
@@ -410,7 +404,7 @@ The app gives new content to the widgets at these times:
 
 :::info[Why widgets can't update at any time]
 
-iPhone and iPad limit how many times a day each widget can refresh. TigerDuck updates them only when the content has really changed, and saves the refreshes for when they are needed.
+iPhone and iPad limit how many times a day each widget can refresh, so TigerDuck updates them only when the content has really changed.
 
 :::
 
@@ -422,7 +416,7 @@ The app gives new content to the widgets when you open it, when you switch back 
 
 :::tip[Keep the widgets on your Mac up to date]
 
-Opening TigerDuck once a day is enough. If you only check when and in which classroom your classes are, you normally don't have to do anything special.
+Open TigerDuck once a day to get cancelled classes, room changes, and other changes.
 
 :::
 

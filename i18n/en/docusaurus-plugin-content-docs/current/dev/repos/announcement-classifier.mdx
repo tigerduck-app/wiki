@@ -1,12 +1,12 @@
 ---
 title: announcement-classifier
 description: The model that classifies NTUST's Moodle course announcements.
-source: 9ac78b568710
+source: 4712067f00a8
 ---
 
 This model tags Moodle course announcements with 20 kinds of labels, such as exam change, cancelled class, new assignment and materials. One announcement can have several. It is a fine-tuned `intfloat/multilingual-e5-base` that only classifies and doesn't generate text. The backend uses it to classify announcements, then picks out the ones to pass to an LLM, which extracts course changes from them.
 
-Its main user is the backend: once course announcements are fetched, they come here first for classification, and the result decides which ones are worth passing on to the LLM. The model can run on a CPU. URLs, email addresses and student IDs are masked before it reads the text.
+The model can run on a CPU. URLs, email addresses and student IDs are masked before it reads the text.
 
 | Item | Details |
 |---|---|

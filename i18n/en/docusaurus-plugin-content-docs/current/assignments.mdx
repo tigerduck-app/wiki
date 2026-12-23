@@ -1,22 +1,22 @@
 ---
 title: Assignments and Moodle
 description: How TigerDuck gets your assignments from Moodle, how it organizes the list, and how to read a course's announcements, materials, grades, members and forums.
-source: 7fc048895388
+source: f105591fc724
 ---
 
-After you sign in to the school system, TigerDuck gathers the Moodle assignments of all your courses this semester into one list, sorted by due time. Open an assignment to see its description, attachments, submission status and the teacher's feedback. Open a course to see its announcements, materials and grades on Moodle. You don't have to open the website and find the course again every time.
+After you sign in to the school system, TigerDuck gathers the Moodle assignments of all your courses this semester into one list, sorted by due time. Open an assignment to see its description, attachments, submission status and the teacher's feedback. Open a course to see its announcements, materials and grades on Moodle.
 
 <Simulator screen="assignment" alt="An assignment page, showing the due time, description, attachments and submission status">Tap an assignment in the **Assignments** list on Home</Simulator>
 
 ## Where assignments come from {/* #sources */}
 
-The app gets the assignment list directly from Moodle, for the courses you have this semester. It lists only assignments that you can submit, so if you are a teaching assistant for a course, the work its students have to hand in doesn't count as yours.
+The app gets the assignment list directly from Moodle, for the courses you have this semester. It lists only assignments that you can submit, so if you are a teaching assistant for a course, the work its students have to hand in isn't on the list.
 
 Assignments appear in three places: the assignment list on [Home](./home.mdx), the due dates on the [calendar](./calendar.mdx), and the details of each course in the [class table](./class-table.mdx).
 
 <Platform is="ios android fdroid">
 
-On the class table, a course with assignments you haven't submitted has an extra book icon, so you can tell without opening the course.
+On the class table, a course with assignments you haven't submitted has an extra book icon.
 
 </Platform>
 
@@ -147,9 +147,9 @@ By default, the list shows only how much time is left before the deadline. To se
 
 **Saving a draft doesn't count as submitting.** If you upload a file to Moodle but don't press the final submit button, Moodle treats it as a draft, and TigerDuck keeps the assignment under **Incomplete**.
 
-**For a group assignment, one submission counts for everyone.** After a groupmate submits for the group, you see **Submitted** too. You don't need to submit it again yourself.
+**For a group assignment, one submission counts for everyone.** After a groupmate submits for the group, you see **Submitted** too.
 
-**If the teacher gives you an extension, your due time changes too.** When a teacher gives you a personal extension on Moodle, the list, the assignment page, the calendar and the reminders all use your new deadline and stop showing the original time for the whole class.
+**If the teacher gives you an extension, your due time changes too.** When a teacher gives you a personal extension on Moodle, the list, the assignment page, the calendar and the reminders all use your new deadline.
 
 **Some items were never meant to be submitted on Moodle.** Teachers may also use Moodle assignments to record exam grades or work handed in on paper. An item like this becomes complete only after its grade is out.
 
@@ -291,7 +291,7 @@ Before an assignment is due, TigerDuck sends you a notification at the times you
 
 :::warning[Don't rely on reminders alone]
 
-Before a reminder is sent, Moodle has to confirm whether you have submitted the assignment. If Moodle can't be reached at that moment, the reminder may not be sent, to avoid reminding you about something you have already submitted. Keep track of the due times of important assignments yourself, and don't wait for a notification before you start.
+Before a reminder is sent, Moodle has to confirm whether you have submitted the assignment. If Moodle can't be reached at that moment, the reminder may not be sent, to avoid reminding you about something you have already submitted. Keep track of the due times of important assignments yourself.
 
 :::
 
@@ -356,9 +356,9 @@ If an announcement is about a class time, a classroom or an exam, TigerDuck also
 
 ### Materials {/* #materials */}
 
-Materials are listed by section, the way the teacher arranged them on Moodle. If the teacher arranged them by week, this week's section is marked and the page scrolls straight to it, so when you open it before class, you see the files for today.
+Materials are listed by section, the way the teacher arranged them on Moodle. If the teacher arranged them by week, this week's section is marked and the page scrolls straight to it.
 
-Tap a file to download and open it. Tap it again partway through to stop the download. Downloaded files stay on your device, so you don't have to download them again next time. A file is downloaded again only when the teacher replaces it with a new version. When you open a file in TigerDuck, Moodle also records that you viewed it.
+Tap a file to download and open it. Tap it again partway through to stop the download. Downloaded files stay on your device. A file is downloaded again only when the teacher replaces it with a new version. When you open a file in TigerDuck, Moodle also records that you viewed it.
 
 <Platform is="ios android fdroid">
 
@@ -385,8 +385,6 @@ Only files, folders and links are listed here. Text the teacher wrote in a secti
 </Platform>
 
 ### Files you can open without another app {/* #file-viewer */}
-
-You can open many files right in TigerDuck, without saving them somewhere else first or looking for an app that can read them.
 
 <Platform is="ios">
 
@@ -440,7 +438,7 @@ This deletes only the copies on your device. The materials on Moodle aren't affe
 
 ### Assignments and grades {/* #course-grades */}
 
-**Assignments** lists every assignment of the course, including those you have submitted, which helps you check at the end of the semester that you haven't missed any. Home shows only the combined list for this semester, so this is the faster place to check a single course.
+**Assignments** lists every assignment of the course, including those you have submitted, which helps you check at the end of the semester that you haven't missed any. Home shows only the combined list for this semester, so check a single course here.
 
 **Grades** lists your grade and the maximum grade for each item. If Moodle provides a course total, it is at the top. Items with feedback have an extra icon, and you can tap them to expand the feedback.
 
@@ -452,7 +450,7 @@ Items without a grade yet show "—".
 
 <Platform is="android fdroid">
 
-Only items that already have a grade are listed here. Items that haven't been graded don't appear.
+Only items that already have a grade are listed here.
 
 </Platform>
 
@@ -466,13 +464,13 @@ These are the grades the teacher entered on Moodle, and they may not include eve
 
 Members are grouped into teachers, teaching assistants, auditors and students. Students are listed in order of student ID, and you can search by name, student ID or department.
 
-Tap a person to open their member page. It shows their profile picture, student ID, department, email address and the groups the teacher put them in. **Courses in common** at the bottom lists, by semester, the courses you have both taken. If you see a familiar name when you form a group, open their page to find out which course you know them from.
+Tap a person to open their member page. It shows their profile picture, student ID, department, email address and the groups the teacher put them in. **Courses in common** at the bottom lists, by semester, the courses you have both taken.
 
 Tap the email address to write to them. If you have signed in to [School Mail](./mail.mdx) in TigerDuck, the message is sent from your school mail. Otherwise, the mail app on your device opens.
 
 <Platform is="ios android fdroid">
 
-By default, you are at the top of the list, so that you can find your own page easily. If you don't want this, go to **Settings** > **Other settings** > **Moodle** and turn off **Pin myself**.
+By default, you are at the top of the list. If you don't want this, go to **Settings** > **Other settings** > **Moodle** and turn off **Pin myself**.
 
 On your own member page, you can choose **Change profile picture**, or tap the pencil to edit your profile on Moodle.
 
@@ -502,13 +500,13 @@ If the teacher has written a course summary, it appears in the course's details.
 
 ## Open in Moodle {/* #open-in-moodle */}
 
-To submit assignments, reply to discussions, or use features TigerDuck doesn't have, such as quizzes and polls, you have to go to Moodle itself. Each of a course's Moodle pages has **Open in Moodle** in the upper-right corner. It opens the matching page directly, so you don't have to find the course from the Moodle home page again.
+To submit assignments, reply to discussions, or use features TigerDuck doesn't have, such as quizzes and polls, you have to go to Moodle itself. Each of a course's Moodle pages has **Open in Moodle** in the upper-right corner. It opens the matching page directly.
 
 <Platform is="ios android fdroid">
 
 If you have the Moodle app installed, pages open in it by default. If you don't, they open in TigerDuck's built-in browser. If you want to use both, go to **Settings** > **Other settings** > **Moodle** and set **Open Moodle in** to **In-app browser** or **Moodle app**. This setting doesn't appear if the Moodle app isn't on your phone.
 
-When a page opens in the built-in browser, TigerDuck signs you in to Moodle, so you don't have to enter your student ID and password again.
+When a page opens in the built-in browser, TigerDuck signs you in to Moodle.
 
 </Platform>
 
@@ -538,7 +536,7 @@ Automatic sign-in uses a one-time key from Moodle. Each account can get only one
 
 ## When Moodle can't be reached {/* #outage */}
 
-When Moodle is under maintenance or has a problem, TigerDuck keeps the assignments, announcements and grades from the last update, so nothing goes blank. Materials you have already downloaded still open as usual.
+When Moodle is under maintenance or has a problem, TigerDuck keeps the assignments, announcements and grades from the last update. Materials you have already downloaded still open as usual.
 
 <Platform is="ios">
 
@@ -564,7 +562,7 @@ When an update fails, a row appears above the content with the reason and **Retr
 | Moodle returned an unexpected HTTP status | Moodle is too busy or has an error. Try again in a few minutes, and don't keep retrying |
 | Unable to connect. Please check your network connection. | Check your own network first |
 
-You don't have to do anything when your sign-in credentials expire. The app uses the password stored on your device to get new ones automatically. You need to sign in again only if you have changed your school system password.
+When your sign-in credentials expire, the app uses the password stored on your device to get new ones automatically. You need to sign in again only if you have changed your school system password.
 
 :::warning[If Moodle won't open right before a deadline]
 

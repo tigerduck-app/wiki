@@ -2,10 +2,10 @@
 title: Notifications
 description: Which notifications TigerDuck sends, who sends them, where to turn them on or off, and what to check when a reminder doesn't arrive.
 platforms: [ios, android, fdroid]
-source: 394817f355e4
+source: 171b072c4d58
 ---
 
-TigerDuck notifies you when an assignment is almost due, when the school posts an announcement you care about, or when new mail arrives. This page lists who sends each kind of notification, whether it's on by default, what it needs, and where to check when one doesn't arrive.
+TigerDuck notifies you when an assignment is almost due, when the school posts an announcement you care about, or when new mail arrives.
 
 <Platform is="mac">
 
@@ -15,7 +15,7 @@ TigerDuck on the Mac doesn't send any notifications, and its settings have no no
 
 ## What notifications there are {/* #overview */}
 
-Notifications come from two places. Some are pushed to your device by **TigerDuck's server**, and others are worked out and shown by **your own device**. Once you know who sends a notification, you know what to check when it doesn't arrive: the server side, or your phone's permissions and power-saving settings.
+Notifications come from two places. Some are pushed to your device by **TigerDuck's server**, and others are worked out and shown by **your own device**. The source decides what to check when a notification doesn't arrive: the server side, or your phone's permissions and power-saving settings.
 
 <Platform is="ios">
 
@@ -161,7 +161,7 @@ Also, this row only checks whether the app is **forbidden** to run in the backgr
 
 ## Due reminders {/* #assignments */}
 
-Assignment due times are on Moodle, and when you're busy it's easy to forget to look. TigerDuck reminds you at several points before the deadline, and tapping the notification opens that assignment.
+TigerDuck reminds you at several points before an assignment's deadline, and tapping the notification opens that assignment.
 
 <Platform is="ios android fdroid">
 
@@ -200,7 +200,7 @@ TigerDuck's server schedules and sends the reminders, because iOS doesn't let an
 - **All courses** and **Assignments** are on in **Synced content**, so that the server knows which courses you take and what assignments you have
 - **Assignment due reminders** is on in **Synced content**
 
-Reminders are marked as Time Sensitive notifications, so they reach you even when you use a Focus or Scheduled Summary, and you don't find out only after the assignment is overdue. Once the deadline passes, any reminders still in Notification Center are removed automatically.
+Reminders are marked as Time Sensitive notifications, so they reach you even when you use a Focus or Scheduled Summary. Once the deadline passes, any reminders still in Notification Center are removed automatically.
 
 </Platform>
 
@@ -214,7 +214,7 @@ At most 60 reminders are scheduled at a time. If you have a lot of assignments, 
 
 <Platform is="ios android">
 
-The reminder switch and times sync through [TigerSync](./tigersync.mdx). If you change them on one device, your other devices change too.
+The reminder switch and times sync to your other devices through [TigerSync](./tigersync.mdx).
 
 </Platform>
 
@@ -238,7 +238,7 @@ For some assignments on Moodle, you have to press a submit button after you uplo
 
 ### A last check before sending {/* #assignment-check */}
 
-You may have submitted the assignment from your computer a moment ago, and TigerDuck doesn't know yet. So before a reminder appears, TigerDuck asks Moodle whether the assignment really hasn't been submitted. If it has, you aren't disturbed.
+You may have submitted the assignment from your computer a moment ago, and TigerDuck doesn't know yet. So before a reminder appears, TigerDuck asks Moodle whether the assignment really hasn't been submitted. If it has, the reminder isn't sent.
 
 This also means that **reminders may not appear when Moodle can't be reached**. When TigerDuck can't check, it chooses not to send the reminder, because missing one is better than pushing you to submit something you already submitted.
 
@@ -295,11 +295,11 @@ If you leave offices or categories empty, that side means "all". For more exampl
 
 :::warning[No rules, no notifications]
 
-If push notifications are on but you don't have a single rule, **you won't get any announcements at all**. When announcement notifications don't arrive, first check whether your list of rules is empty.
+If push notifications are on but you don't have a single rule, **you won't get any announcements at all**.
 
 :::
 
-Announcement notifications don't need TigerSync. Rules belong only to the device you set them on and don't sync to your other devices, so set them up separately on your phone and your tablet.
+Announcement notifications don't need TigerSync. Rules don't sync to your other devices, so set them up separately on your phone and your tablet.
 
 </Platform>
 
@@ -317,7 +317,7 @@ The Mac doesn't get push notifications for announcements. Set them up on your ph
 
 ## New mail notifications {/* #mail */}
 
-After you sign in to [School Mail](./mail.mdx), TigerDuck checks whether your school mailbox has new mail. Your device connects directly to the school's mail server to do this, without going through TigerDuck's server, so neither your mail password nor the content of your mail leaves your device.
+After you sign in to [School Mail](./mail.mdx), TigerDuck checks whether your school mailbox has new mail. Your device connects directly to the school's mail server to do this, and neither your mail password nor the content of your mail goes through TigerDuck's server.
 
 <Platform is="ios">
 
@@ -355,7 +355,7 @@ The Mac has no School Mail, so it has no new mail notifications either.
 
 <Platform is="ios android fdroid">
 
-School mailboxes often get a lot of announcement mail. Instead of turning notifications off completely, you can silence only the mail that isn't important. It still appears in your mailbox as usual.
+School mailboxes often get a lot of announcement mail. You can choose which mail doesn't notify you. It still appears in your mailbox as usual.
 
 | Setting | Default | What it does |
 |---|---|---|
@@ -364,7 +364,7 @@ School mailboxes often get a lot of announcement mail. Instead of turning notifi
 | Moodle submission receipts | Off | You aren't notified about the confirmation mail Moodle sends after you submit an assignment |
 | Custom mute rules | None | You choose which mail doesn't notify you, by sender, recipient, or subject |
 
-When quiet hours end, you **don't get the notifications you missed**, so remember to open your mailbox in the morning and take a look.
+When quiet hours end, you **don't get the notifications you missed**.
 
 These settings are stored only on this device, and they go back to the defaults after you sign out of School Mail.
 
@@ -386,7 +386,7 @@ Before class, during class, and when an assignment is almost due, a card that up
 
 **Settings** > **Notifications** > **Moodle notifications** is different from the kinds above. It changes **your notification preferences on Moodle**, such as which things Moodle emails you about. Moodle sends these notifications, and TigerDuck has nothing to do with them.
 
-Normally you can change these only in the preferences on the Moodle website. Changes you make here are saved straight to Moodle, so the settings on the website change too. Gray items are locked on Moodle and can't be changed.
+Normally you can change these only in the preferences on the Moodle website. Changes you make here are saved straight to Moodle. Gray items are locked on Moodle and can't be changed.
 
 </Platform>
 
@@ -406,7 +406,7 @@ The Mac doesn't have this page. Change these settings on your phone or on the Mo
 
 <Platform is="ios">
 
-**Account and sync problems** are reminders that your sign-in has stopped working, and they have no switch. When you get one, take care of it. Otherwise the server can't get your new assignments, and your due reminders stop too:
+**Account and sync problems** are reminders that your sign-in has stopped working, and they have no switch. Until you sign in again, the server can't get your new assignments, and your due reminders stop too:
 
 | Notification | What happened |
 |---|---|
@@ -450,7 +450,7 @@ Android splits TigerDuck's notifications into several channels. You can set the 
 | Server notifications (sound), Server notifications (silent) | Extra notifications from the developers |
 | System notifications | Account and sync problems |
 
-For example, if you want assignment reminders to make a sound and announcements to stay quiet, set **School bulletins** to silent. You don't have to turn announcements off in TigerDuck.
+For example, if you want assignment reminders to make a sound and announcements to stay quiet, set **School bulletins** to silent.
 
 To choose whether Live Updates make a sound, go to **Settings** > **Notifications** > **Notification switches and settings** > **Live Updates** and change the options under **Sound**. By default, **Class starting soon** and **Assignment warning** make a sound, and **In class** doesn't.
 
@@ -482,7 +482,7 @@ Check these in order:
 
 1. **Make sure Sync course information is on**
 
-   It's in **Settings** > **TigerSync**. After you sign out and sign in again, it's off, and you have to turn it on yourself. This one is easy to miss.
+   It's in **Settings** > **TigerSync**. After you sign out and sign in again, it's off, and you have to turn it on yourself.
 
 2. **Make sure All courses, Assignments, and Assignment due reminders are all on in Synced content**
 
@@ -594,7 +594,7 @@ No. The server sends the reminders, and without your class table and assignments
 
 :::qa[Will I be notified about a canceled class or a room change?]
 
-No. [Course changes](./class-table.mdx#changes) are marked on your class table, but you don't get a notification. Look at your class table before you head out and you'll know.
+No. [Course changes](./class-table.mdx#changes) are marked on your class table, but you don't get a notification.
 
 :::
 

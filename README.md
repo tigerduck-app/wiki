@@ -32,6 +32,8 @@ bun run capture                 # retake the app pictures from the phone simulat
 | `src/components/Overview.tsx` | The overview's top and its cards. Icons are from Tabler Icons (MIT). |
 | `scripts/translations.mjs` | Which translations are missing or outdated. |
 | `scripts/capture.ts` | The screens it takes pictures of, and how to reach each. |
+| `scripts/og.ts` | Draws the picture each page's link shows when shared. |
+| `src/theme/DocItem/Metadata/` | The share tags, and the card with buttons on Discord. |
 
 ## Writing a page
 
@@ -41,7 +43,10 @@ bun run capture                 # retake the app pictures from the phone simulat
 - When a platform lacks the whole feature, leave it out of the page's `platforms` front matter, and the page says so.
 - `<Simulator screen="library" alt="...">` shows a picture that turns into the live simulator. Its content says how to reach the screen from Home, where the simulator starts.
 - Put what a reader must not miss in a notice with a title of its own: `:::tip[預設密碼是身分證字號]`, or `info`, `warning` and `danger`. `:::steps` around a numbered list draws the steps on a line, and `:::qa[問題]` makes a question card whose answer starts hidden.
-- A new page gets a card on the overview: `<Card screen="library">` with a picture from `static/img/screens/`, or `<Card icon="bell">` when the simulator cannot show the feature. Do not make a picture up.
+- A new page gets a card on the overview: `<Card screen="library">` with a picture from `static/img/screens/`, whose part to show is in `DETAILS`, or `<Card icon="bell">` when the simulator cannot show the feature. Do not make a picture up.
+- After adding a page or changing a title, run `bun run og <page>` on a Mac to draw its share picture.
+- In a table of what has what, write `<Yes />`, `<Partly />` and `<No />` instead of words.
+- Give facts and reasons. Leave out reassurance, scenes, and a clause that repeats the obvious result of the one before it.
 - Give each heading an English id, `## 匯出 {/* #export */}`. The apps link to pages and headings, so keep both addresses once published.
 
 ## Translating a page

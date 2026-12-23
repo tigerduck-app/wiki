@@ -1,10 +1,10 @@
 ---
 title: Install and sign in
 description: Which version to download, what the app asks the first time you open it, how to sign in, and what happens when sign-in fails, when you sign out and when you delete your account.
-source: ef336e5a5e5c
+source: dc85bad7ed9b
 ---
 
-Install TigerDuck, sign in once with your school account, and your class table, assignments and grades appear on their own. This page starts with the download and goes on to what to do when sign-in fails, what signing out clears, and how to delete your account.
+Install TigerDuck, sign in once with your school account, and your class table, assignments and grades appear on their own.
 
 ## Choose a version {/* #download */}
 
@@ -64,7 +64,7 @@ The first time you open TigerDuck, you see these screens in order:
 
 5. **Sign in**
 
-   Enter your student ID and your school system password, then tap **Sign in to school system**. If you want to look around first, choose **Skip for now**.
+   Enter your student ID and your school system password, then tap **Sign in to school system**. If you don't want to sign in yet, choose **Skip for now**.
 
 6. **Notification & reminder permissions**
 
@@ -102,7 +102,7 @@ The first time you open TigerDuck, you see these screens in order:
 
 5. **Sign in**
 
-   Enter your student ID and your school system password, then tap **Sign in to school system**. If you want to look around first, choose **Skip for now**.
+   Enter your student ID and your school system password, then tap **Sign in to school system**. If you don't want to sign in yet, choose **Skip for now**.
 
 6. **Notification & reminder permissions**
 
@@ -136,7 +136,7 @@ The first time you open TigerDuck, you see these screens in order:
 
 4. **Sign in**
 
-   Enter your student ID and your school system password, then tap **Sign in to school system**. If you want to look around first, choose **Skip for now**.
+   Enter your student ID and your school system password, then tap **Sign in to school system**. If you don't want to sign in yet, choose **Skip for now**.
 
 5. **Notification & reminder permissions**
 
@@ -158,13 +158,13 @@ The Mac app has no introduction pages. The first time you open it, you see the s
 
 1. Enter your student ID and your school system password.
 2. Decide whether to turn on **Enable TigerSync**.
-3. Click **Sign in**. If you want to look around first, choose **Skip for now**.
+3. Click **Sign in**. If you don't want to sign in yet, choose **Skip for now**.
 
 :::
 
 </Platform>
 
-You can get into the app without signing in, but your class table, assignments and Scores are all empty. When you're ready, sign in from **Settings** > **Account**.
+You can get into the app without signing in, but your class table, assignments and Scores are all empty. You can sign in later from **Settings** > **Account**.
 
 ## Sign in {/* #sign-in */}
 
@@ -192,7 +192,7 @@ After you sign in to the school system, Library and School Mail still ask you to
 
 All three accounts are in **Settings** > **Account**. You sign in to and out of each one separately, and they don't affect each other. If you only need your class table, the school system is enough. Sign in to the other two when you need them.
 
-The School Mail sign-in screen fills in your school system account and password for you, but **it doesn't submit them automatically**. You have to tap the sign-in button yourself. Your mail password isn't always the same as your school system password, and the school locks an account after repeated wrong passwords, which cuts off even the campus Wi-Fi. So TigerDuck doesn't guess for you.
+The School Mail sign-in screen fills in your school system account and password for you, but **it doesn't submit them automatically**. You have to tap the sign-in button yourself. This is because your mail password isn't always the same as your school system password, and the school locks an account after repeated wrong passwords, which cuts off even the campus Wi-Fi.
 
 [Library](./library.mdx#sign-in) explains how to sign in to the library, and [School Mail](./mail.mdx) explains how to sign in to your mail.
 
@@ -244,7 +244,7 @@ The F-Droid version doesn't upload your class table or assignments. It doesn't a
 
 <Platform is="ios mac android">
 
-Either choice is fine for now. You can change it at any time in **Settings** > **TigerSync**, or turn off only some of the items. [TigerSync](./tigersync.mdx) has the details.
+You can change it at any time in **Settings** > **TigerSync**, or turn off only some of the items. [TigerSync](./tigersync.mdx) has the details.
 
 </Platform>
 
@@ -295,7 +295,7 @@ The Mac app doesn't send notifications, so it doesn't ask for permission to.
 
 ## If you can't sign in {/* #sign-in-problems */}
 
-Start with what the screen says. Different messages point to problems in different places.
+Check the message on the screen against this table.
 
 | What happens | Cause | What to do |
 |---|---|---|
@@ -320,7 +320,7 @@ One of the school's sign-in servers runs reCAPTCHA in the background, and only a
 
 ### The "Auto sign-in failed" banner {/* #auto-sign-in */}
 
-Your sign-in at the school expires every so often. When it does, TigerDuck signs in again with the password stored on your device, and you don't notice a thing. Only one case needs you: you changed your password at the school, and the device still has the old one.
+Your sign-in at the school expires every so often. When it does, TigerDuck signs in again automatically with the password stored on your device. Only one case needs you: you changed your password at the school, and the device still has the old one.
 
 When that happens, "Auto sign-in failed" appears at the top of the page, along with the reason the school gave.
 
@@ -365,7 +365,7 @@ TigerDuck's server stops sending push notifications to this device. Once you sig
 
 :::warning[After you sign in again, remember to turn TigerSync back on]
 
-Signing out also turns off TigerSync. When you later sign in from Settings, it stays off, and due reminders and Live Activities stop along with it. After you sign in, go to **Settings** > **TigerSync** and turn it on once.
+Signing out also turns off TigerSync. When you later sign in from Settings, it stays off, and due reminders and Live Activities stop along with it. After you sign in, go to **Settings** > **TigerSync** and turn it back on.
 
 :::
 
@@ -409,7 +409,7 @@ If the app crashes, if some data is wrong, or if there is a feature you want, te
 | [Feedback form](https://tigerduck.app/support-form) | Sending a report without signing up for anything |
 | **Feedback / Report issue** in **Settings** > **About** | Following the progress, if you have a GitHub account |
 
-Your report is much faster to handle if you include your phone model, system version and TigerDuck version. The version is in **Settings** > **About**. Copy the number in parentheses too, because that is what tells one update from another.
+Include your phone model, system version and TigerDuck version in your report. The version is in **Settings** > **About**. Copy the number in parentheses too, because that is what tells one update from another.
 
 :::danger[Don't post your password]
 
@@ -465,6 +465,6 @@ It is for development and testing, and makes the app connect to a different Tige
 
 :::qa[Can I use the app without signing in?]
 
-You can open the app and look around, but your class table, assignments and Scores have content only after you sign in.
+You can open the app, but your class table, assignments and Scores have content only after you sign in.
 
 :::

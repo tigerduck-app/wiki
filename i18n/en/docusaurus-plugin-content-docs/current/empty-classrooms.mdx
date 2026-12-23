@@ -2,10 +2,10 @@
 title: Empty classrooms
 description: How to find out which classrooms are free in a period, how TigerDuck picks a room for you between two classes, and why a room shown as free may be in use.
 platforms: [ios, android, fdroid]
-source: 893173da7eb9
+source: f4615e3796db
 ---
 
-When you have a period or two between classes and want a place to study, eat lunch or discuss a report, use **Empty classroom** to see which rooms in which buildings have no class right now. If you have classes that day, TigerDuck also looks at where your last class was and where your next one is, and picks a room that is on your way.
+Use **Empty classroom** to see which rooms in which buildings have no class right now. If you have classes that day, TigerDuck also looks at where your last class was and where your next one is, and picks a room that is on your way.
 
 <Simulator screen="empty-classrooms" alt="The Empty classroom page, with a suggested room, the buildings, and the times each room is free">Tap the **More** tab at the bottom, then tap **Empty classroom**</Simulator>
 
@@ -13,7 +13,7 @@ When you have a period or two between classes and want a place to study, eat lun
 
 **Empty classroom** is in the **More** tab. You need to sign in to the school system first, because the school's classroom system is visible only after you sign in.
 
-If you look for rooms often, you can put it in the tab bar at the bottom of the screen and save a tap. To find out how, read about the [bottom bar](./customization.mdx#tab-bar).
+If you look for rooms often, you can put it in the tab bar at the bottom of the screen. To find out how, read about the [bottom bar](./customization.mdx#tab-bar).
 
 This feature isn't available on Mac yet. Use your phone instead.
 
@@ -39,13 +39,13 @@ This feature isn't available on Mac yet. Use your phone instead.
 
 :::
 
-When you open the page, the current period is already selected. During a break, the next period is selected. If today's periods are all over, or there are no classes today, the page jumps to the first period of the next school day. So most of the time you see the answer as soon as you open the page, without changing the date first.
+When you open the page, the current period is already selected. During a break, the next period is selected. If today's periods are all over, or there are no classes today, the page jumps to the first period of the next school day.
 
-Periods that are over are dimmed, but you can still tap them to look back. The page also remembers the building you chose last time, so if you have classes in the same building every day, you don't have to choose it again.
+Periods that are over are dimmed, but you can still tap them to look back. The page also remembers the building you chose last time.
 
-:::tip[Find a place for tomorrow's discussion in advance]
+:::tip[If you looked in advance, check again before you leave]
 
-If your group is meeting in period 6 tomorrow, you can change the date to **Tomorrow** and the period to **6** today, see which building has empty classrooms, and tell your group where to meet. Someone may have booked the room since you looked the night before, so it's safer to check again before you leave.
+For example, if you looked the night before, someone may have booked the room since then.
 
 :::
 
@@ -66,7 +66,7 @@ The page lists only buildings that have classrooms in the school's system, so yo
 
 ## Understand the results {/* #read */}
 
-Next to each classroom is a green bar that shows the stretch of the day when the room stays free. The longer the bar, the longer you can stay, so you won't have to move after one period.
+Next to each classroom is a green bar that shows the stretch of the day when the room stays free. The longer the bar, the longer you can stay.
 
 Tap a classroom to open its full timetable for that day, which shows the status of every period:
 
@@ -86,7 +86,7 @@ Sometimes a card above the list tells you exactly which room to go to. It uses y
 
 TigerDuck picks a classroom in this order:
 
-1. If you have a class later, rooms where you can stay until that class starts come first, so you don't have to move partway through.
+1. If you have a class later, rooms where you can stay until that class starts come first.
 2. Then the room with the least walking. This adds up the walk from your last class and the walk to your next class, including stairs.
 3. Then the room that stays free the longest.
 
@@ -106,7 +106,7 @@ Suggestions appear only on the **Empty classroom** page, not on Home or the clas
 - You have a class before or after that period on that day, and TigerDuck knows which building it is in
 - There are still empty classrooms in that period
 
-This means that you don't get a suggestion on a day with no classes at all. When you switch to another date or period, the suggestion changes too, so you can plan where to spend tomorrow's free period.
+This means that you don't get a suggestion on a day with no classes at all. When you switch to another date or period, the suggestion changes too.
 
 [Course changes](./class-table.mdx#changes) are taken into account. If your next class has a room change, the suggestion uses the new location. If a class is cancelled, it isn't treated as a class you are going to.
 
@@ -116,7 +116,7 @@ The data comes from the school's classroom booking system (cour01.ntust.edu.tw).
 
 The opposite happens too. When a teacher cancels a class at short notice, the system still follows the fixed weekly timetable and shows a class, even though the room may actually be empty.
 
-:::warning[Take a look before you go in]
+:::warning[Before you go in, check that nobody is inside]
 
 **Free** only means that the school's system has no class and no registered booking. **It doesn't guarantee that you can use the classroom.** If people are already inside, or someone arrives with a booking record, let them have the room.
 

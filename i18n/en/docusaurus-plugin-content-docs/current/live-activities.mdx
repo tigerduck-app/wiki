@@ -2,10 +2,10 @@
 title: Live Activities and Live Updates
 description: The countdown that appears by itself for classes and for assignments that are almost due. Where it shows up, what has to be turned on, and what to check when it doesn't appear.
 platforms: [ios, android, fdroid]
-source: 22c3bca5099c
+source: 5aa889f02c5a
 ---
 
-When a class is about to start, a countdown appears on your phone by itself, with the classroom and how many minutes are left. Once the class starts, it changes to a countdown to the end of the class. It also appears when an assignment is almost due, to tell you how long you have left to submit it. You don't have to open TigerDuck for any of this.
+When a class is about to start, a countdown appears on your phone by itself, with the classroom and how many minutes are left. Once the class starts, it changes to a countdown to the end of the class. It also appears when an assignment is almost due, to tell you how long you have left to submit it.
 
 This feature is called **Live Activities** on iPhone and iPad, and **Live Updates** on Android. They look alike but work in completely different ways, so what you need to turn on is different too.
 
@@ -46,17 +46,17 @@ By default, it appears 15 minutes before class and 8 hours before an assignment 
 
 <Platform is="ios">
 
-During class and for assignments, there is also a progress bar, so you can see at a glance how much time has passed.
+During class and for assignments, there is also a progress bar that shows how much time has passed.
 
 </Platform>
 
 <Platform is="android fdroid">
 
-During class, there is also a progress bar, so you can see at a glance how much of the class has passed.
+During class, there is also a progress bar that shows how much of the class has passed.
 
 </Platform>
 
-When a class moves to another classroom or time at short notice, the countdown shows the new classroom and time. If it's a room you've never been to, check here and you won't go to the wrong place.
+When a class moves to another classroom or time at short notice, the countdown shows the new classroom and time.
 
 <Platform is="ios">
 
@@ -179,7 +179,7 @@ TigerDuck for Mac doesn't create Live Activities itself. The ones in the menu ba
 
 Every Android phone shows the Live Update in the notification shade, with the countdown, classroom, and teacher, plus a progress bar during class. Tap a class countdown to open the class table, or an assignment countdown to open that assignment.
 
-Some phones with Android 16 or later also show a chip in the status bar at the very top of the screen, so you can see the countdown without pulling down the notification shade.
+Some phones with Android 16 or later also show a chip in the status bar at the very top of the screen, with the countdown on it.
 
 </Platform>
 
@@ -314,8 +314,6 @@ ColorOS has a chip switch for each app, and it is **off** when the phone leaves 
 
 iOS doesn't let apps update data on a schedule in the background. While TigerDuck isn't open, it can't show the countdown to the end of class at 9:10 by itself, and it can't put the countdown away when class ends. A server has to do this through Apple's push notification service, so the server must know when your classes are and when your assignments are due.
 
-The whole process goes like this:
-
 :::steps
 
 1. **The app gives the server what comes next**
@@ -356,7 +354,7 @@ TigerDuck's server sends the iPhone's Live Activities through Apple's push notif
 
 Only iPhone and iPad need a server, because iOS doesn't let apps update data on a schedule in the background.
 
-Android lets apps set system alarms, so Live Updates **run entirely on your phone**. TigerDuck sets itself an alarm for the next time a class starts, a class ends, or an assignment is due, and updates the countdown when the time comes. It appears on time even without an internet connection, and the alarms are set again after you restart the phone.
+Android lets apps set system alarms, so Live Updates **run entirely on your phone**. TigerDuck sets an alarm for the next time a class starts, a class ends, or an assignment is due, and updates the countdown when the time comes. It appears on time even without an internet connection, and the alarms are set again after you restart the phone.
 
 </Platform>
 
@@ -416,13 +414,13 @@ For each scenario, you can choose whether it makes a sound when it appears. The 
 | **Play sound for Class starting soon** | On |
 | **Play sound for Assignment warning** | On |
 
-The sound plays once, at the moment the scenario starts, and the countdown after that stays silent. There is also no sound when the countdown changes from your class to an assignment, so you don't have to worry about it going off in the middle of class.
+The sound plays once, at the moment the scenario starts. There is no sound when the countdown changes from your class to an assignment.
 
 You can also turn Live Updates on or off quickly from the menu at the top right of Home.
 
 :::tip[To see the classroom on the lock screen]
 
-**Show detailed content on lock screen** is off by default, so the lock screen only says that there is a notification, without the course name or classroom. Turn it on, and you don't have to unlock your phone on the way to class. If you still can't see them after that, go to the system's notification settings and allow TigerDuck to show content on the lock screen.
+**Show detailed content on lock screen** is off by default, so the lock screen only says that there is a notification, without the course name or classroom. Turn it on to show them. If you still can't see them after that, go to the system's notification settings and allow TigerDuck to show content on the lock screen.
 
 :::
 
@@ -432,7 +430,7 @@ You can also turn Live Updates on or off quickly from the menu at the top right 
 
 <Platform is="ios android">
 
-**Display scenarios** and **Timing** sync to your other devices through [TigerSync](./tigersync.mdx), while the main switch is set separately on each device. This way your iPhone can show the countdown and your iPad not, and both still have the same time settings.
+**Display scenarios** and **Timing** sync to your other devices through [TigerSync](./tigersync.mdx), while the main switch is set separately on each device.
 
 </Platform>
 

@@ -2,18 +2,16 @@
 title: TigerSync
 description: What TigerSync syncs, what the server still receives after you turn it off, how changes from two devices are merged, and how to delete your data from the server.
 platforms: [ios, mac, android]
-source: d44d9a456319
+source: 17fb07523710
 ---
 
 TigerSync shows the same class table and the same assignment status on your phone, tablet and computer. Rename a course, change its color or mark an assignment as complete on your iPhone, and the change is there when you open TigerDuck on your Mac. It works on Apple devices and on the Google Play version for Android, and the two sync with each other as well.
 
-This page also explains what data the server stores, why your password isn't part of it, and how to turn sync off and delete the data when you don't want it.
-
 ## When you need it {/* #when */}
 
-**You have a phone, and also a computer or a tablet.** You check your phone in class, then do your assignments on a Mac or an iPad back at the dorm. Without TigerSync, each device gets the class table from the school on its own, and the names and colors you changed and the courses you added by hand stay only on the device where you made the change.
+**You have a phone, and also a computer or a tablet.** Without TigerSync, each device gets the class table from the school on its own, and the names and colors you changed and the courses you added by hand stay only on the device where you made the change.
 
-**You got a new phone.** After you sign in to the school system on the new phone, the courses you added, the courses you deleted, your course colors, the names you changed and your assignment marks all come back from the server, so you don't have to set them up again. This also works when you move from Android to iPhone, or the other way around.
+**You got a new phone.** After you sign in to the school system on the new phone, the courses you added, the courses you deleted, your course colors, the names you changed and your assignment marks all come back from the server. This also works when you move from Android to iPhone, or the other way around.
 
 **You use an iPhone or iPad and want due reminders for assignments.** TigerDuck's server sends these reminders, and it first needs to know which assignments you have, so they need TigerSync. [Features that need TigerSync](#features) explains why.
 
@@ -157,7 +155,7 @@ Reminder settings, clubs, layouts and similar settings aren't deleted with them.
 
 ## What is still sent when sync is off {/* #minimum */}
 
-The first row of the TigerSync settings is **Essential information**. It is always on, and you can't turn it off. Semester start and end dates, the calendar and announcements are all downloaded from TigerDuck's server. Without them, the class table wouldn't know which week it is, and the announcements page would be empty. When sync is off and you open the status dot next to the title, TigerSync shows **Minimal**, which refers to this state.
+The first row of the TigerSync settings is **Essential information**. It is always on, and you can't turn it off. Semester start and end dates, the calendar and announcements are all downloaded from TigerDuck's server. Without them, the class table wouldn't know which week it is, and the announcements page would be empty. When sync is off and you open the status dot next to the title, TigerSync shows **Minimal**.
 
 Besides these public downloads, the server still receives a few kinds of information:
 
@@ -185,7 +183,7 @@ The [privacy policy](https://tigerduck.app/privacy-policy) has the full list and
 
 <Platform is="ios">
 
-**Due reminders and Live Activities** have to appear at an exact time, such as ten minutes before class. iOS doesn't let apps update themselves on a schedule in the background, so the only way is for the server to send a push notification at that time. To work out the times, the server needs to know your class table and assignments first, so these two features can't do without TigerSync.
+**Due reminders and Live Activities** have to appear at an exact time, such as ten minutes before class. iOS doesn't let apps update themselves on a schedule in the background, so the only way is for the server to send a push notification at that time. To work out the times, the server needs to know your class table and assignments first.
 
 Reminders are sent to each device separately, so **every iPhone or iPad that should get reminders needs TigerSync turned on**. Both features need **All courses** under **Synced content**. Due reminders and the assignment countdown in Live Activities also need **Assignments**. [Notifications](./notifications.mdx#assignments) lists the exact conditions.
 
@@ -219,9 +217,9 @@ The class table that **pen pals** see comes from the synced copy on the server, 
 
 The rule is that **the last change wins**, and each field counts separately. If you rename a course on your phone and change the color of the same course on your Mac, both changes are kept. Only when you rename it on both devices does the later name win.
 
-Changes you make without an internet connection aren't lost. The app records them on the device, sends them once it can connect, and tells the server how long ago you made them, so a change that arrives late doesn't overwrite a newer one. The server only looks at how much time has passed, not at the device's clock, so it doesn't matter if your phone's time is wrong.
+If you make a change without an internet connection, the app records it on the device, sends it once it can connect, and tells the server how long ago you made it, so a change that arrives late doesn't overwrite a newer one. The server only looks at how much time has passed, not at the device's clock, so it doesn't matter if your phone's time is wrong.
 
-The app gets the latest data from the server when you open it. If you made a change on one device and want to see it on another, open TigerDuck on the other one.
+The app gets the latest data from the server when you open it.
 
 <Platform is="ios">
 
@@ -242,7 +240,7 @@ Only the types in the list are affected. For example, if the window only says th
 
 :::tip[If you don't know which to choose]
 
-Think about which device you have been making changes on lately. If it was the other one, choose **Use Server**. If you tidied up your class table on this one a moment ago, choose **Use Local**.
+If you have been making changes on the other device lately, choose **Use Server**. If you tidied up your class table on this one a moment ago, choose **Use Local**.
 
 :::
 
@@ -285,7 +283,7 @@ Tap **Device ID** to copy it.
 
 ## Sign out or delete your account {/* #leave */}
 
-Signing out, removing the app and deleting your account are three different things, and each affects different data:
+Signing out, removing the app and deleting your account each affect different data:
 
 | Action | Data on this device | Data on the server |
 |---|---|---|

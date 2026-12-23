@@ -1,10 +1,10 @@
 ---
 title: Scores
 description: See your grades, GPA, rank and credits for every semester, and how TigerDuck estimates your GPA before ranks are published.
-source: fae0b2539902
+source: b038e2b02c0e
 ---
 
-**Scores** puts the grade of every course you have taken since you enrolled, and your GPA and rank for each semester, on one page. You don't have to sign in to the school's grades system each time or work out your GPA with a calculator. Right after a semester ends, before ranks are out, it estimates your GPA from the grades that have been submitted so far.
+**Scores** puts the grade of every course you have taken since you enrolled, and your GPA and rank for each semester, on one page. Right after a semester ends, before ranks are out, it estimates your GPA from the grades that have been submitted so far.
 
 <Simulator screen="scores" alt="The Scores page, showing credits, the GPA trend chart and the grades of each semester">Tap **More** at the bottom, then tap **Scores**</Simulator>
 
@@ -12,7 +12,7 @@ source: fae0b2539902
 
 TigerDuck uses your school system account to get data directly from the school's grades system (`stuinfosys.ntust.edu.tw`). The grades, credits, GPA and ranks are all the school's records. Only a GPA marked **Provisional** is calculated by TigerDuck, and [Provisional GPA](#provisional) below explains how.
 
-If you have signed in to the school system, you can see your grades as soon as you open this page. There is nothing else to set up.
+If you have signed in to the school system, you can see your grades as soon as you open this page.
 
 :::info[Your grades are stored only on your device]
 
@@ -26,7 +26,7 @@ The courses from past semesters in your [class table](./class-table.mdx#sources)
 
 When you open this page, it first shows what was saved last time, so you can read it without a network connection. TigerDuck gets your grades from the school again automatically only if the last update was more than a day ago. Most grades don't change for weeks or even months, so there is no need to get them every time you open the page.
 
-At the end of a semester, when you are waiting for grades, once a day is too slow. You can update the page yourself:
+At the end of a semester, when you are waiting for grades, you can update the page yourself:
 
 <Platform is="ios android fdroid">
 
@@ -46,7 +46,7 @@ TigerDuck gets your grades only when you open this page, so you don't get a noti
 
 :::
 
-When the school's system can't be reached, the page keeps showing the previous content and doesn't go blank.
+When the school's system can't be reached, the page keeps showing the previous content.
 
 <Platform is="ios mac">
 
@@ -112,14 +112,14 @@ Each table lists courses, credits and grades. The upper-right corner shows the G
 
 ## GPA trend chart {/* #trend */}
 
-The trend chart joins the GPA of each semester into a line, so its direction shows whether you are improving or slipping. You can switch the chart between two calculations:
+The trend chart joins the GPA of each semester into a line. You can switch the chart between two calculations:
 
 | Option | The GPA and rank you see |
 |---|---|
 | **Semester** | That one semester only |
 | **Cumulative** | Everything from when you enrolled up to that semester |
 
-To see how well you did in one semester, look at **Semester**. To see where you stand overall, look at **Cumulative**. Scholarship, exchange and graduate school applications may ask for either one, so check which one the application guidelines name before you switch.
+Scholarship, exchange and graduate school applications may ask for either one, so check which one the application guidelines name before you switch.
 
 <Platform is="ios">
 
@@ -243,7 +243,7 @@ The table on Mac shows the grade text exactly as the school gives it. Courses gr
 
 <Platform is="ios android fdroid">
 
-Tap a course to open its details. Besides the grade, course code and credits, you see who taught it, the classroom, the enrollment and the class times. If you are writing a résumé or an application and need to remember who taught a course in your first year, you can look it up here.
+Tap a course to open its details. Besides the grade, course code and credits, you see who taught it, the classroom, the enrollment and the class times.
 
 The teacher, classroom and class times come from [the class table for that semester](./class-table.mdx#sources) on your device. If you see "No enrollment data available for this course", the class table for that semester usually hasn't been downloaded yet. Go to the class table page, switch to that semester, wait until the courses appear, and then come back.
 
@@ -289,7 +289,7 @@ TigerDuck has no app lock for now, and no switch to hide your grades. This page 
 
 :::danger[Leave this page before you share your screen]
 
-In an online meeting, a live stream or a presentation, the grades, GPA and ranks on your screen appear to others exactly as you see them. Before you send a classmate a screenshot of the trend chart, remember to crop out your name and the other semesters.
+In an online meeting, a live stream or a presentation, others can see the grades, GPA and ranks on your screen. Before you send a classmate a screenshot of the trend chart, remember to crop out your name and the other semesters.
 
 :::
 
@@ -297,7 +297,7 @@ In an online meeting, a live stream or a presentation, the grades, GPA and ranks
 
 <Platform is="ios android fdroid">
 
-If you check your grades often in the last weeks of the semester, you can put this page at the bottom of the screen and save a tap on **More**. Go to **Settings** > **Appearance** > **Customize bottom bar** and add **Scores**. The bottom bar holds up to four features, so if it is full, remove one first.
+Go to **Settings** > **Appearance** > **Customize bottom bar** and add **Scores**. The bottom bar holds up to four features, so if it is full, remove one first.
 
 </Platform>
 
@@ -311,7 +311,7 @@ On Mac, **Scores** is in the sidebar by default. If it is missing, go to **Setti
 
 :::qa[My grades are out. Why does this page still say Pending?]
 
-This page may show content that is up to a day old. Update it yourself first. If it still says **Pending**, the school's grades system doesn't have the grade for this course yet either, and you can only wait a little longer.
+This page may show content that is up to a day old. Update it yourself first. If it still says **Pending**, the school's grades system doesn't have the grade for this course yet either.
 
 :::
 

@@ -1,10 +1,10 @@
 ---
 title: Class table
 description: Which systems TigerDuck's class table comes from, why it connects to them, and how to edit, switch, and export class tables.
-source: 235dc2660b58
+source: cb0472bb8af7
 ---
 
-After you sign in to the school system, TigerDuck builds your class table for this semester and every past one, so you don't have to type in a single course. You can rename courses, change their colors, add courses you'd like to sit in on, put club activities on the same table, or export the whole class table to another calendar.
+After you sign in to the school system, TigerDuck automatically builds your class table for this semester and every past one. You can rename courses, change their colors, add courses you'd like to sit in on, put club activities on the same table, or export the whole class table to another calendar.
 
 <Simulator screen="class-table" alt="The class table page, showing a week of courses and classrooms">Tap the **Class table** tab at the bottom</Simulator>
 
@@ -33,7 +33,7 @@ The grades system lists every course you've taken, including NTU System courses.
 
 ### Why it connects to Moodle {/* #why-moodle */}
 
-Everything current about a course is on Moodle, such as announcements, materials, assignments, the member list, and the forums. Once Moodle is connected, you can open a course on your class table and see all of this, without opening a web page and finding the course again.
+Everything current about a course is on Moodle, such as announcements, materials, assignments, the member list, and the forums. Once Moodle is connected, you can open a course on your class table and see all of this.
 
 ### Why it also checks the course search system {/* #why-course-query */}
 
@@ -61,13 +61,13 @@ When you sign in, the app sends your student ID, your Moodle access token, and d
 
 3. **Past semesters are added in the background**
 
-   Starting from the year you entered the school, TigerDuck downloads the class table of every semester and stores it on your device. After that, you see the content right away when you switch semesters.
+   Starting from the year you entered the school, TigerDuck downloads the class table of every semester and stores it on your device.
 
 :::
 
 :::tip[You switched to a past semester and it's empty?]
 
-Right after you sign in, past semesters are still downloading in the background. Every course in every semester has to be looked up once, so the more courses you've taken, the longer it takes. Look at the current semester first, then switch back a little later.
+Right after you sign in, past semesters are still downloading in the background. Every course in every semester has to be looked up once, so the more courses you've taken, the longer it takes. Switch back a little later.
 
 :::
 
@@ -93,7 +93,7 @@ Click the semester in the toolbar to switch to another one. Every semester since
 
 :::info[When a school system is down for maintenance]
 
-When a school system can't be reached, your class table keeps the content from the last update and doesn't go blank. Update it again once the system is back.
+When a school system can't be reached, your class table keeps the content from the last update. Update it again once the system is back.
 
 :::
 
@@ -109,7 +109,7 @@ A horizontal line marks the current time, and "W5" at the top left means week 5 
 
 ### Course changes {/* #changes */}
 
-When an instructor announces a cancelled class, a room change, or an exam on Moodle, the class table marks it, so you don't have to go through the announcements one by one.
+When an instructor announces a cancelled class, a room change, or an exam on Moodle, the class table marks it.
 
 <Platform is="ios android fdroid">
 
@@ -151,7 +151,7 @@ Tap or click a course to open its details:
 
 :::tip[One tap to copy]
 
-In the details, tap the classroom, the instructor, or the course code to copy it to the clipboard. You don't have to type it again when you email the instructor or fill in a form.
+In the details, tap the classroom, the instructor, or the course code to copy it to the clipboard.
 
 :::
 
@@ -197,7 +197,7 @@ Deleting a course only removes it from your class table in TigerDuck. It doesn't
 
 :::warning[TigerDuck doesn't ask you to confirm]
 
-The course is deleted as soon as you choose **Delete**. If you delete the wrong one, use [Add a course](#add) to put it back.
+If you delete the wrong course, use [Add a course](#add) to put it back.
 
 <Platform is="ios android fdroid">
 
@@ -251,7 +251,7 @@ You can also add a course that conflicts with another. The search result shows w
 
 ## Switch class tables {/* #switch */}
 
-Besides your own class table, TigerDuck can hold other people's. When you want to find a time to eat together or discuss a report, switch to theirs to see whether they have class.
+Besides your own class table, TigerDuck can hold other people's.
 
 <Platform is="ios mac">
 
@@ -267,7 +267,7 @@ First import a class table with the share code a classmate gives you. After that
 
 <Platform is="ios android fdroid">
 
-The fastest way is to use the **Class table** tab at the bottom of the screen:
+To switch, use the **Class table** tab at the bottom of the screen:
 
 | Gesture | Result |
 |---|---|
@@ -297,7 +297,7 @@ You can only view other people's class tables, not edit them. To send your class
 
 <Platform is="ios android fdroid">
 
-After you subscribe to a club, its club sessions, meetings, and events appear on the same class table as your courses, so you can see at a glance whether you have something on in the evening.
+After you subscribe to a club, its club sessions, meetings, and events appear on the same class table as your courses.
 
 :::steps
 
@@ -327,11 +327,11 @@ The Mac app doesn't show club activities for now. Subscribe to clubs and view th
 
 <Platform is="ios android fdroid">
 
-The export options are all in **More actions**. Which one to use depends on what you need it for:
+The export options are all in **More actions**.
 
 To let classmates see your class table in TigerDuck, see [Share a class table](./class-table-sharing.mdx).
 
-**Export screenshot** saves the semester you're viewing as an image. It's good for sending to family and friends or using as a wallpaper.
+**Export screenshot** saves the semester you're viewing as an image.
 
 **Export ICS** creates a calendar file that you can add to other calendars such as Google Calendar and Apple Calendar. Each course repeats every week until the last day of the semester, except on holidays, and the calendar also shows the classroom and the instructor.
 
@@ -386,7 +386,7 @@ These options are under **Class table** in **Settings** > **General**.
 | Setting | Default | What it does |
 |---|---|---|
 | Show classrooms | On | Shows the classroom in each cell |
-| Outline required courses | Off | Puts an outline around required courses so you can tell them from electives |
+| Outline required courses | Off | Puts an outline around required courses |
 | Show all periods | Off | Also lists the periods when you have no class |
 
 <Platform is="ios android fdroid">

@@ -1,10 +1,10 @@
 ---
 title: app-translation
 description: Android、Apple 与后端共用的翻译字符串。
-source: 5cf192656bcb
+source: 6fd4a7a3b753
 ---
 
-两个 App 和后端显示的所有界面字符串都在这里，分成 `shared`、`android`、`apple`、`backend` 四组，共 51 个语言。三个程序 repo 用 git submodule 引入。想帮忙翻译或修正用词，改这里就好。
+两个 App 和后端显示的所有界面字符串都在这里，分成 `shared`、`android`、`apple`、`backend` 四组，共 51 个语言。三个程序 repo 用 git submodule 引入。要翻译或修正用词，只改这里。
 
 Android 和 Apple 在构建时从这里生成各自的资源文件，后端使用 repo 内生成好的版本，所以三边只要移动 submodule 的 pin 就能拿到新字符串。
 

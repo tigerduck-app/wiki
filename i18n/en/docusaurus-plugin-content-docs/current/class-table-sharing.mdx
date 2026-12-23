@@ -1,10 +1,10 @@
 ---
 title: Share a class table
 description: How to send your class table to others as a QR code or a link, how to import someone else's, and what data a share code contains.
-source: 6757899ed6ac
+source: 14b8448a947d
 ---
 
-When you want to compare free periods with a classmate or find a time to discuss a report, you can turn your class table into a QR code or a link and send it. Once they import it, your class table appears in their TigerDuck, and they can switch to it at any time.
+You can turn your class table into a QR code or a link and send it to someone. Once they import it, your class table appears in their TigerDuck.
 
 A share code never expires, and you don't need TigerSync to make or import one. It records your class table at the moment you create it and doesn't change when you add or drop courses later. If you want someone to always see your latest class table, see [Pen pals](./pen-pals.mdx).
 
@@ -78,11 +78,11 @@ A share code never expires, and you don't need TigerSync to make or import one. 
 
 If you only want to find a time to meet this semester, the current semester is enough. **All semesters** also includes your past class tables, which is useful for students in lower years who want to see the order you took your courses in. It includes at most the 24 most recent semesters.
 
-Courses you added yourself are shared too, but courses you deleted from the class table aren't. So before you share, take a look at the class table for that semester: the courses you see there are the courses the other person gets. Club activities aren't included in a share code.
+Courses you added yourself are shared too, but courses you deleted from the class table aren't. Club activities aren't included in a share code.
 
 ### Compatible with TAT {/* #tat */}
 
-**Compatible with TAT** switches to the share code format of another app, "TAT". **Turn it on only if the other person uses TAT**. If they use TigerDuck, leave it off.
+**Compatible with TAT** switches to the share code format of another app, "TAT". **Turn it on only if the other person uses TAT**.
 
 | | Regular share code | Compatible with TAT |
 |---|---|---|
@@ -90,7 +90,7 @@ Courses you added yourself are shared too, but courses you deleted from the clas
 | Semesters | One semester or all semesters | One semester only |
 | Contents | Student ID, course codes, time shared | Student ID, course codes, weekdays and periods of the classes |
 | If they don't have the app installed | They see a page for downloading TigerDuck | TigerDuck's page doesn't open |
-| Checks whether the content is damaged | Yes | No |
+| Checks whether the content is damaged | <Yes /> | <No /> |
 
 You can't turn on this switch when **All semesters** is selected. The TAT format also has no room for course codes that aren't nine characters long, so those courses are skipped.
 
@@ -143,8 +143,6 @@ On some phones, scanning a QR code with the camera opens the browser first inste
 The share page doesn't send its content to a server. The student ID and courses are decoded in the other person's browser. When you paste the link into a chat, the preview only shows a fixed introduction and doesn't show your student ID.
 
 ## Import someone else's class table {/* #import */}
-
-You may receive a QR code, a screenshot, or a link. You can import all three.
 
 <Platform is="ios">
 
@@ -209,7 +207,7 @@ Whichever way you use, TigerDuck asks you to confirm first and doesn't import an
 
 You need an internet connection to import. If you see "Couldn't load course details", the course search system can't be reached for the moment. Tap **Retry** to try again.
 
-It's fine if you tap a link before you've signed in. TigerDuck remembers it and opens the import screen after you sign in. Don't close the app in the meantime, or you'll have to tap the link again.
+If you tap a link before you've signed in, TigerDuck remembers it and opens the import screen after you sign in. Don't close the app in the meantime, or you'll have to tap the link again.
 
 ## Does an imported class table update? {/* #copy */}
 
@@ -241,7 +239,7 @@ You can only view someone else's class table. You can't add or delete courses, a
 
 ## Manage imported class tables {/* #manage */}
 
-The gestures for switching are on the [Class table](./class-table.mdx#switch) page. This section explains how to organize the list.
+The gestures for switching are on the [Class table](./class-table.mdx#switch) page.
 
 <Platform is="ios android fdroid">
 
@@ -253,7 +251,7 @@ After you import your first class table, **Class tables** appears in **Settings*
 | Long-press menu | They're only listed when you touch and hold the **Class table** tab |
 | Other | They're kept in **Other** at the bottom of the touch-and-hold menu, so you need one more tap to see them |
 
-Drag the handle on the right to change the order or to move a class table to another section. Put classmates you make plans with every day in **Double-tap rotation**, and class tables you only look at now and then in **Other**. The menu stays short, and double-tapping doesn't switch to them. Your own class table is always at the top and can't be moved.
+Drag the handle on the right to change the order or to move a class table to another section. Your own class table is always at the top and can't be moved.
 
 Tap a name to rename it, and swipe left on a row to delete it.
 
@@ -285,19 +283,19 @@ Imported class tables are only stored on this device. They aren't synced through
 
 ### Show one in a widget {/* #widget */}
 
-The widgets for today's schedule and the weekly class table can show someone else's class table instead. If you often wait for the same classmate to finish class, put their class table on your home screen so you don't have to open the app to check. To add a widget and switch its class table, see [Widgets](./widgets.mdx).
+The widgets for today's schedule and the weekly class table can show someone else's class table instead. To add a widget and switch its class table, see [Widgets](./widgets.mdx).
 
 ## Send an image instead {/* #image */}
 
 <Platform is="ios android fdroid">
 
-If the other person doesn't use TigerDuck and only wants a quick look at which days you have class, an image is easiest. On the class table page, choose **Export screenshot** from **More actions** to save the semester you're viewing as an image. For details, see [Export your class table](./class-table.mdx#export).
+If the other person doesn't use TigerDuck, you can send an image instead. On the class table page, choose **Export screenshot** from **More actions** to save the semester you're viewing as an image. For details, see [Export your class table](./class-table.mdx#export).
 
-The image shows the course names and times, and also the classrooms if you show them on your class table. The other person doesn't need to install any app. But an image can't be imported into TigerDuck, and they can't use it to switch between class tables or compare them.
+The image shows the course names and times, and also the classrooms if you show them on your class table. An image can't be imported into TigerDuck.
 
 :::warning[Your student ID is at the top right of the image]
 
-**Export screenshot** prints your student ID at the top right of the image. Before you post it in public, crop it out or cover it with a photo editor.
+Before you post the image in public, crop out your student ID or cover it with a photo editor.
 
 :::
 
@@ -313,7 +311,7 @@ You can't export a class table as an image on the Mac for now. Use your phone, o
 
 :::qa[Can a share code be used more than once?]
 
-Yes. Many people can import the same share code, and it doesn't expire, so you don't have to create a new one for each person. You only need to make another one when you've added or dropped courses and want to give others your new class table.
+Yes. Many people can import the same share code, and it doesn't expire. You only need to make another one when you've added or dropped courses and want to give others your new class table.
 
 :::
 

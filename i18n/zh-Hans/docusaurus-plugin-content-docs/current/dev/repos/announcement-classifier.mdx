@@ -1,12 +1,12 @@
 ---
 title: announcement-classifier
 description: 把台科大 Moodle 课程公告分类的模型。
-source: 9ac78b568710
+source: 4712067f00a8
 ---
 
 为 Moodle 课程公告标上 20 类标签，例如考试异动、停课、新作业、教材，一条可以有多个。它是 `intfloat/multilingual-e5-base` 的微调模型，只做分类、不生成文字。后端用它分类公告，再挑出需要交给 LLM 提取课程变动的部分。
 
-用户主要是后端：课程公告抓回来后先送到这里分类，结果决定哪些公告值得再交给 LLM 处理。模型可在 CPU 上运行；读取文字前会遮掉网址、email 与学号。
+模型可在 CPU 上运行；读取文字前会遮掉网址、email 与学号。
 
 | 项目 | 内容 |
 |---|---|
