@@ -84,6 +84,53 @@ html[data-platform='fdroid'] [data-for]:not([data-for~='fdroid']) {
 .theme-admonition,
 .steps,
 .qa {
+  display: flow-root;
+}
+
+.theme-admonition {
+  --ifm-alert-border-radius: 12px;
+  --ifm-alert-shadow: none;
+  border: 1px solid color-mix(in srgb, var(--ifm-alert-border-color) 40%, transparent);
+  border-left: 5px solid var(--ifm-alert-border-color);
+}
+
+/* The theme's capitals would turn TigerDuck into TIGERDUCK. */
+.theme-admonition [class*='admonitionHeading'] {
+  text-transform: none;
+}
+
+.steps > ol {
+  margin-left: 0.95rem;
+  padding-left: 0;
+  list-style: none;
+  counter-reset: step;
+  border-left: 2.5px solid var(--ifm-color-emphasis-300);
+}
+
+.steps > ol > li {
+  position: relative;
+  margin-block: 1.25rem;
+  padding-left: 1.9rem;
+  counter-increment: step;
+}
+
+.steps > ol > li::before {
+  position: absolute;
+  top: -0.1rem;
+  left: -1.05rem;
+  display: grid;
+  width: 1.9rem;
+  height: 1.9rem;
+  color: #1c1c1e;
+  font-weight: 700;
+  font-size: 0.875rem;
+  background: var(--brand-yellow);
+  border-radius: 50%;
+  content: counter(step);
+  place-items: center;
+}
+
+.qa {
   margin-bottom: 0.75rem;
   border: 1px solid var(--ifm-color-emphasis-300);
   border-radius: 12px;
@@ -176,4 +223,12 @@ html[data-platform='fdroid'] [data-for]:not([data-for~='fdroid']) {
 
 :is(.theme-admonition, .qa) [data-for] + p {
   margin-top: var(--ifm-paragraph-margin-bottom);
+}
+
+/* A comparison of four platforms fits a phone. */
+@media (max-width: 576px) {
+  .markdown :is(th, td) {
+    padding: 0.55rem 0.4rem;
+    font-size: 0.9rem;
+  }
 }
