@@ -1,8 +1,23 @@
 {
+  "sidebar.user.category.開始使用": {
+    "message": "开始使用"
+  },
   "sidebar.user.category.學習": {
     "message": "学习"
   },
   "sidebar.user.category.校園": {
     "message": "校园"
+  },
+  "sidebar.user.category.朋友": {
+    "message": "朋友"
+  },
+  "sidebar.user.category.工具": {
+    "message": "工具"
+  },
+  "sidebar.user.category.設定": {
+    "message": "设置"
+  },
+  "sidebar.dev.category.各 repo": {
+    "message": "各 repo"
   }
 }

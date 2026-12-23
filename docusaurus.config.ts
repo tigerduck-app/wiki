@@ -69,6 +69,8 @@ const config: Config = {
       title: 'TigerDuck Wiki',
       logo: {alt: '', src: 'img/logo.png'},
       items: [
+        {type: 'docSidebar', sidebarId: 'user', label: '使用說明', position: 'left'},
+        {type: 'docSidebar', sidebarId: 'dev', label: '開發者', position: 'left'},
         {type: 'custom-platform', position: 'right'},
         {type: 'localeDropdown', position: 'right'},
       ],
