@@ -1,0 +1,113 @@
+---
+title: 圖書館
+description: 用虛擬入館證進圖書館，以及最快打開它的方法。
+platforms: [ios, android, fdroid]
+---
+
+登入圖書館後，用手機上的「虛擬入館證」QR Code 就能入館。
+
+<Simulator screen="library" alt="圖書館頁，顯示虛擬入館證的 QR Code">點下方的「圖書館」分頁</Simulator>
+
+## 登入圖書館 {/* #sign-in */}
+
+1. 點「圖書館」分頁。
+2. 輸入圖書館的帳號和密碼。
+
+圖書館和校務系統是**不同的帳號**，要分開登入。密碼可能與校務系統不同，預設為身分證字號。
+
+帳號和密碼只存在你的裝置上，登入時直接傳給圖書館，不經過 TigerDuck 的伺服器。
+
+## 使用入館證 {/* #pass */}
+
+QR Code 每 30 秒自動更新，**需要網路**。
+
+<Platform is="ios">
+頁面打開時，QR Code 會自動調亮。截圖和錄影拍不到 QR Code。
+</Platform>
+<Platform is="android fdroid">
+頁面打開時，螢幕會自動調到最亮。這一頁不能截圖或錄影。
+</Platform>
+
+## 更快打開入館證 {/* #shortcuts */}
+
+### 翻面打開 {/* #flip */}
+
+把手機正面朝下，就會直接打開入館證。
+
+1. 先登入圖書館。
+2. 到「設定」>「頁面」>「圖書館」，打開「翻轉顯示 QR」。
+3. 打開 TigerDuck，把手機由正面朝上翻成朝下。
+
+翻面只在這些時間有作用：
+
+| 週一至週五 | 週六、週日 |
+|---|---|
+| 08:10–23:30 | 08:30–21:30 |
+
+<Platform is="ios">
+iPad 沒有這個功能。
+</Platform>
+<Platform is="android fdroid">
+手機沒有所需的感測器時，不會出現這個設定。
+</Platform>
+
+### 長按 App 圖示 {/* #app-icon */}
+
+在主畫面長按 TigerDuck，選「虛擬入館證」。
+
+### 系統捷徑 {/* #system */}
+
+<Platform is="ios">
+
+把「虛擬入館證」加到控制中心或鎖定畫面。支援動作按鈕的 iPhone，也可以把它指定給動作按鈕。
+
+</Platform>
+
+<Platform is="android fdroid">
+
+編輯快速設定面板，加入「虛擬入館證」方塊。手機鎖定時，要先解鎖才會打開。
+
+</Platform>
+
+### 主畫面小工具 {/* #widget */}
+
+加入「圖書館 QR 捷徑」小工具，點一下就會打開入館證。
+
+### 手錶 {/* #watch */}
+
+<Platform is="ios">
+
+在 iPhone 登入後，Apple Watch 會自動同步。打開手錶上的 TigerDuck，往右滑到最左邊，就是入館證。點兩下可以放大。
+
+</Platform>
+
+<Platform is="android">
+
+在手機登入後，Wear OS 手錶會自動同步。打開手錶上的 TigerDuck，滑到最左邊，就是入館證。點兩下可以放大。
+
+</Platform>
+
+<Platform is="ios android">
+手機不在身邊時，只要手錶有網路，而且七天內和手機同步過，一樣可以使用。
+</Platform>
+<Platform is="fdroid">
+F-Droid 版不支援手錶。
+</Platform>
+
+## 登出圖書館 {/* #sign-out */}
+
+點右上角的選單，選「登出圖書館」。裝置和手錶上的圖書館帳號、密碼都會刪除，校務系統不受影響。
+
+## 常見問題 {/* #faq */}
+
+**為什麼沒有網路就看不到 QR Code？**
+
+每張 QR Code 只有效 30 秒，更新時需要連線。
+
+**QR Code 沒有出現怎麼辦？**
+
+點「重試」。如果回到登入畫面，表示圖書館不接受已儲存的密碼，請重新登入。
+
+**翻面為什麼沒有反應？**
+
+確認已登入圖書館、TigerDuck 開在畫面上，而且在上面列出的時間內。
