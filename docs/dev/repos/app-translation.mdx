@@ -1,0 +1,28 @@
+---
+title: app-translation
+description: Android、Apple 與後端共用的翻譯字串。
+---
+
+兩個 App 和後端顯示的所有介面字串都在這裡，分成 `shared`、`android`、`apple`、`backend` 四組，共 51 個語言。三個程式 repo 用 git submodule 引入。想幫忙翻譯或修正用詞，改這裡就好。
+
+Android 和 Apple 在建置時從這裡產生各自的資源檔，後端使用 repo 內產生好的版本，所以三邊只要移動 submodule 的 pin 就能拿到新字串。
+
+| 項目 | 內容 |
+|---|---|
+| 語言 | JSON 字串，Python 工具 |
+| 授權 | AGPL-3.0 |
+| 版本 | 沒有版本號，各 repo 以 commit pin |
+| 部署 | 隨 App 與後端建置打包 |
+| Repo | [tigerduck-app/app-translation](https://github.com/tigerduck-app/app-translation) |
+
+## 改之前要知道 {/* #before */}
+
+- 開 PR 前先在 Discord 和核心開發者討論。新增或修改 `shared` 的 key 需要兩位核心開發者同意，因為兩個 App 都會拿到。
+- CI 會檢查每個語言的 key 完全一致，且沒有該翻卻還是英文的值。本來就該用英文的值要登記在 `config/same-as-english.json`。
+- 移除 key 會讓 Android 建置失敗、Apple App 顯示 key 名稱，先確認沒有人使用。
+
+流程見[共用規範](../conventions.mdx#translation)。
+
+## 文件 {/* #docs */}
+
+[CONTRIBUTING.md](https://github.com/tigerduck-app/app-translation/blob/main/CONTRIBUTING.md)、[CONVENTIONS.md](https://github.com/tigerduck-app/app-translation/blob/main/CONVENTIONS.md)。

@@ -1,0 +1,28 @@
+---
+title: tigerduck-backend
+description: 兩個 TigerDuck App 背後的服務：帳號、同步、公告與推播。
+---
+
+TigerDuck 官方 App 使用的後端，負責帳號、TigerSync、代抓 Moodle 作業、公告抓取與分類、課程異動，以及 APNs / FCM 推播。它只為 TigerDuck 自己的 App 服務，不是對外公開的 API。同一個 repo 裡的 `portal/` 是營運者的管理工具。
+
+App 在裝置上自己登入學校，只把 Moodle token 交給後端；校務系統密碼不經過這裡。所有狀態放在 Postgres，排程工作跟著服務一起跑，重啟後會接著做。公告分類、課程異動擷取另外依賴 [announcement-classifier](./announcement-classifier.mdx) 和一個 LLM 服務。
+
+| 項目 | 內容 |
+|---|---|
+| 語言 | Python 3.13（FastAPI、SQLAlchemy、APScheduler） |
+| 授權 | AGPL-3.0 |
+| 版本 | 4.20.0 |
+| 部署 | TigerDuck 維護者營運的正式服務 |
+| Repo | [tigerduck-app/tigerduck-backend](https://github.com/tigerduck-app/tigerduck-backend) |
+
+## 改之前要知道 {/* #before */}
+
+- 舊版 App 仍在使用者手上，介面改動要向下相容，見[跨 repo 改動的順序](../features.mdx#order-backend)。
+- 資料庫結構有變動要附 Alembic migration。
+- 排程工作假設只有一個實例在跑，新增定期工作時注意重複發送。
+- 對學校系統的請求要節制，程式裡有請求配額與退避機制。
+- 改到資料的收集或保存時，隱私權政策可能要一起改。
+
+## 文件 {/* #docs */}
+
+[README](https://github.com/tigerduck-app/tigerduck-backend/blob/dev/README.md)、`server/AGENTS.md`、[GLOSSARY.md](https://github.com/tigerduck-app/tigerduck-backend/blob/dev/GLOSSARY.md)。

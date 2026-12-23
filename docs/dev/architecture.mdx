@@ -1,0 +1,63 @@
+---
+title: 系統架構
+description: TigerDuck 各部分如何分工，資料怎麼在學校系統、App、後端、推播服務與網站之間流動。
+---
+
+TigerDuck 由兩個 App、一個後端、兩個網站和幾個共用的資料與工具 repo 組成。大原則是：需要學校帳號密碼的事由手機直接向學校做；需要在 App 沒開時仍能運作、或需要多台裝置與多人共享的事，才交給後端。
+
+## 組成與資料流 {/* #diagram */}
+
+```mermaid
+flowchart TB
+  school["學校系統與 Moodle"]
+  data["app-translation、name-abbr"]
+  share["share.tigerduck.app"]
+  apps["Apple App 與 Android App"]
+  backend["tigerduck-backend"]
+  llm["公告分類模型與 LLM"]
+  push["APNs 與 FCM"]
+
+  data -->|建置時打包| apps
+  share -->|開啟 App| apps
+  school <-->|登入、課表、成績、信箱| apps
+  apps <-->|帳號與同步| backend
+  school -->|公告、作業、開課資料| backend
+  backend <-->|分類與摘要| llm
+  backend -->|推播內容| push
+```
+
+推播由 APNs 與 FCM 送回 App。手錶的資料來自配對的手機，不直接連線後端。官網 `tigerduck.app` 是獨立的靜態網站，不在這張圖裡。
+
+## 在手機上做的事 {/* #on-device */}
+
+- **學校登入**：App 自己完成 NTUST SSO。校務系統密碼加密存在裝置的安全儲存區，不傳到 TigerDuck 後端。由手機各自登入，也避免大量登入集中在同一個來源而觸發學校的 rate limit。
+- **取得 Moodle token**：走 Moodle 官方 App 的 OIDC 登入流程。`/login/token.php` 會把每次請求算成一次登入失敗，約十次就鎖帳號，所以不使用（[決策紀錄 0019](https://github.com/tigerduck-app/tigerduck-app/blob/dev/docs/decisions/0019-moodle-oidc-token-flow.md)）。
+- **直接向學校查詢**：選課清單、成績、空教室、圖書館入館 QR Code、社團、教學評量的填寫與送出。
+- **校園信箱**：手機直接連學校郵件伺服器（IMAP / SMTP），信件與密碼都不經過後端。
+- **Android 的提醒**：作業到期提醒由 Android 自己在裝置上排程，後端只替 iPhone 與 iPad 送這類推播。
+
+## 在後端做的事 {/* #on-server */}
+
+- **帳號**：登入時 App 把學號和 Moodle token 交給後端，後端向 Moodle 確認後建立帳號；token 加密保存。
+- **代抓作業**：有了 token，App 沒開時後端仍能更新作業與繳交狀態，繳交後撤回提醒。
+- **TigerSync**：課表、作業標記、顏色與設定在多台裝置間同步。
+- **推播**：即時動態要在 App 沒開時啟動，因此由 iPhone、iPad 上傳接下來 48 小時的內容，伺服器到點送出。公告與同步通知也由後端發送。
+- **公告**：後端抓學校各處室公告、去重，再用自架的 LLM 分類與摘要，只需要做一次就能給所有人用。
+- **課程異動**：讀取 Moodle 課程公告，用 [announcement-classifier](./repos/announcement-classifier.mdx) 分類、LLM 擷取停課與調課等資訊。通過檢查的項目可依設定自動套用，其餘由維護者審核。
+- **開課目錄**：學校沒有一次取得整學期課程的介面，後端定期整理成目錄，讓 App 在裝置上搜尋課程。
+- **筆友**：配對與分享範圍由後端控管。
+
+## F-Droid 版本的差異 {/* #fdroid */}
+
+F-Droid 版不使用 Google 服務，因此沒有 FCM 推播、沒有 Wear OS，也不會上傳課表與作業；仍會向後端下載公告與行事曆，登入時也會建立帳號。
+
+## 網站與共用資料 {/* #sites-and-data */}
+
+[tigerduck-web](./repos/tigerduck-web.mdx) 是官網與隱私權政策；[web-share](./repos/web-share.mdx) 是分享 QR Code 指向的頁面，課表內容在瀏覽器解碼，不送到伺服器。[app-translation](./repos/app-translation.mdx) 與 [name-abbr](./repos/name-abbr.mdx) 以 submodule 方式放進 App（後端只用翻譯），在建置時打包。
+
+資料保存哪些、多久，以[隱私權政策](https://tigerduck.app/privacy-policy)為準。改動資料流時，也要一併檢查政策是否需要更新。
+
+## 延伸閱讀 {/* #more */}
+
+- [Apple 的決策紀錄](https://github.com/tigerduck-app/tigerduck-app/tree/dev/docs/decisions)：跨多個檔案的設計原因。
+- [後端 README](https://github.com/tigerduck-app/tigerduck-backend/blob/dev/README.md)：公告、同步與推播管線的細節。
