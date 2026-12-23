@@ -13,7 +13,11 @@ const config: Config = {
   baseUrl: '/',
   // Pages are served without a trailing slash, as Workers static assets serves `page.html`.
   trailingSlash: false,
-  future: {v4: true},
+  future: {
+    v4: true,
+    // @swc/html unpacks itself into a cache folder, and refuses every one on Cloudflare's build machines.
+    faster: {swcHtmlMinimizer: false},
+  },
 
   onBrokenLinks: 'throw',
   onBrokenAnchors: 'throw',

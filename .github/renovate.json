@@ -1,0 +1,38 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests",
+    ":semanticCommitTypeAll(chore)"
+  ],
+  "enabledManagers": ["bun", "github-actions"],
+  "labels": ["dependencies"],
+  "semanticCommits": "enabled",
+  "timezone": "Asia/Taipei",
+  "schedule": ["before 9am on monday"],
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 2,
+  "automerge": false,
+  "minimumReleaseAge": "3 days",
+  "vulnerabilityAlerts": {
+    "labels": ["dependencies", "security"]
+  },
+  "packageRules": [
+    {
+      "description": "Major updates wait for a tick on the Dependency Dashboard.",
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "groupName": "GitHub Actions"
+    },
+    {
+      "description": "Nothing here reaches a reader. The Docusaurus packages stay with the rest of Docusaurus.",
+      "matchDepTypes": ["devDependencies"],
+      "matchPackageNames": ["!@docusaurus/**"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "development tools"
+    }
+  ]
+}
