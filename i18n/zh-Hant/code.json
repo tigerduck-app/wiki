@@ -7,5 +7,17 @@
   },
   "theme.SearchBar.seeAll": {
     "message": "查看全部 {count} 筆結果"
+  },
+  "theme.admonition.info": {
+    "message": "補充"
+  },
+  "theme.admonition.tip": {
+    "message": "小撇步"
+  },
+  "theme.admonition.warning": {
+    "message": "注意"
+  },
+  "theme.admonition.danger": {
+    "message": "警告"
   }
 }

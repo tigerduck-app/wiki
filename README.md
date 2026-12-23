@@ -29,10 +29,12 @@ bun run capture                 # retake the app pictures from the phone simulat
 
 ## Writing a page
 
-- Take every statement from the apps' code, not from their READMEs, and quote labels as `zh-Hant.json` in [app-translation](https://github.com/tigerduck-app/app-translation) has them.
+- Explain why, not only how: say what TigerDuck does in the background, which systems it connects to and for what reason.
+- Take every statement from the released apps' code, not from their READMEs. Leave out what is only on `dev`, and a reason nobody confirmed. Quote labels as `zh-Hant.json` in [app-translation](https://github.com/tigerduck-app/app-translation) has them.
 - Put steps that differ in `<Platform is="ios mac android fdroid">`, naming the platforms they are for, with its content on lines of its own. Keep headings outside: the table of contents lists them on every platform.
 - When a platform lacks the whole feature, leave it out of the page's `platforms` front matter, and the page says so.
 - `<Simulator screen="library" alt="...">` shows a picture that turns into the live simulator. Its content says how to reach the screen from Home, where the simulator starts.
+- Put what a reader must not miss in a notice with a title of its own: `:::tip[預設密碼是身分證字號]`, or `info`, `warning` and `danger`. `:::steps` around a numbered list draws the steps on a line, and `:::qa[問題]` makes a question card.
 - Give each heading an English id, `## 匯出 {/* #export */}`. The apps link to pages and headings, so keep both addresses once published.
 
 ## Links from the apps

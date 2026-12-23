@@ -37,5 +37,17 @@
   },
   "notice.unsupported": {
     "message": "{platform} 没有这个功能。"
+  },
+  "theme.admonition.info": {
+    "message": "补充"
+  },
+  "theme.admonition.tip": {
+    "message": "小技巧"
+  },
+  "theme.admonition.warning": {
+    "message": "注意"
+  },
+  "theme.admonition.danger": {
+    "message": "警告"
   }
 }

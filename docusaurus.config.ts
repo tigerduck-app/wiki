@@ -39,6 +39,7 @@ const config: Config = {
           sidebarPath: './sidebars.ts',
           editUrl: `${REPO_URL}/edit/main/`,
           editLocalizedFiles: true,
+          admonitions: {keywords: ['steps', 'qa'], extendDefaults: true},
         },
         blog: false,
         pages: false,

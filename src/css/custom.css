@@ -73,3 +73,138 @@ html[data-platform='fdroid'] [data-for]:not([data-for~='fdroid']) {
 .theme-doc-breadcrumbs:not(:has(li:nth-child(3))) {
   display: none;
 }
+
+/* The page's blocks, after freshman's (github.com/NTUST-OpenSource/freshman): a short bar under each
+   section's heading, tinted notices, steps on a line, and question cards. */
+.markdown > h2 {
+  margin-top: 3rem;
+}
+
+.markdown > h2::after {
+  display: block;
+  width: 1.75rem;
+  height: 4px;
+  margin-top: 0.4rem;
+  content: '';
+  background: var(--brand-yellow);
+  border-radius: 2px;
+}
+
+/* `flow-root` keeps these beside the floating simulator instead of behind it. */
+.theme-admonition,
+.steps,
+.qa {
+  display: flow-root;
+}
+
+.theme-admonition {
+  --ifm-alert-border-radius: 12px;
+  --ifm-alert-shadow: none;
+  border: 1px solid color-mix(in srgb, var(--ifm-alert-border-color) 40%, transparent);
+  border-left: 5px solid var(--ifm-alert-border-color);
+}
+
+.theme-admonition [class*='admonitionHeading'] {
+  text-transform: none;
+}
+
+.steps > ol {
+  margin-left: 0.95rem;
+  padding-left: 0;
+  list-style: none;
+  counter-reset: step;
+  border-left: 2.5px solid var(--ifm-color-emphasis-300);
+}
+
+.steps > ol > li {
+  position: relative;
+  margin-block: 1.25rem;
+  padding-left: 1.9rem;
+  counter-increment: step;
+}
+
+.steps > ol > li::before {
+  position: absolute;
+  top: -0.1rem;
+  left: -1.05rem;
+  display: grid;
+  width: 1.9rem;
+  height: 1.9rem;
+  color: #1c1c1e;
+  font-weight: 700;
+  font-size: 0.875rem;
+  background: var(--brand-yellow);
+  border-radius: 50%;
+  content: counter(step);
+  place-items: center;
+}
+
+.qa {
+  margin-bottom: 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 12px;
+}
+
+.qa > :last-child {
+  margin-bottom: 0;
+}
+
+.qa-question {
+  position: relative;
+  margin-bottom: 0.5rem;
+  padding-left: 2rem;
+  font-weight: 700;
+}
+
+.qa-question::before {
+  position: absolute;
+  top: 0.15em;
+  left: 0;
+  display: grid;
+  width: 1.4rem;
+  height: 1.4rem;
+  color: #1c1c1e;
+  font-size: 0.8rem;
+  background: var(--brand-yellow);
+  border-radius: 50%;
+  content: 'Q';
+  place-items: center;
+}
+
+.markdown table {
+  width: fit-content;
+  max-width: 100%;
+  overflow: auto;
+  border: 1px solid var(--ifm-table-border-color);
+  border-radius: 12px;
+  border-spacing: 0;
+}
+
+.markdown th,
+.markdown td {
+  border-width: 0 0 1px;
+}
+
+.markdown tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Breaks a narrow first column between words, at punctuation, and not inside a word. */
+.markdown :is(th, td:first-child) {
+  word-break: keep-all;
+}
+
+.markdown thead th {
+  text-align: left;
+  border-bottom-width: 1px;
+}
+
+/* A platform's text can end a notice or a card, with other platforms' hidden text after it. */
+:is(.theme-admonition, .qa) [data-for] > :last-child {
+  margin-bottom: 0;
+}
+
+:is(.theme-admonition, .qa) [data-for] + p {
+  margin-top: var(--ifm-paragraph-margin-bottom);
+}
