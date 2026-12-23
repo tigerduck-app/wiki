@@ -3,7 +3,7 @@ import test from 'node:test';
 import {headScript} from '../src/platforms.ts';
 
 /** Runs the <head> script in a page with this address, stored choice and browser. */
-function run({search = '', saved = null, userAgent = 'Macintosh', blocked = false}) {
+function run({search = '', saved = null, userAgent = 'iPhone', maxTouchPoints = 5, blocked = false}) {
   const store = {platform: saved};
   const root = {dataset: {}};
   const localStorage = {
@@ -19,7 +19,7 @@ function run({search = '', saved = null, userAgent = 'Macintosh', blocked = fals
   const page = {
     location: {search},
     localStorage,
-    navigator: {userAgent},
+    navigator: {userAgent, maxTouchPoints},
     document: {documentElement: root},
     CSS: {supports: () => true},
   };
@@ -38,6 +38,9 @@ test('the last choice wins over the device', () => {
 test('a first visit follows the device, and is not stored as a choice', () => {
   assert.deepEqual(run({userAgent: 'Linux; Android 16'}), {shown: 'android', saved: null});
   assert.equal(run({}).shown, 'ios');
+  assert.equal(run({userAgent: 'Macintosh', maxTouchPoints: 0}).shown, 'mac');
+  assert.equal(run({userAgent: 'Macintosh'}).shown, 'ios', 'an iPad');
+  assert.equal(run({userAgent: 'Windows NT 10.0', maxTouchPoints: 10}).shown, 'ios');
 });
 
 test('unknown values are ignored', () => {

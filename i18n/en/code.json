@@ -40,5 +40,23 @@
   },
   "theme.admonition.danger": {
     "message": "Warning"
+  },
+  "platform.hint": {
+    "message": "Choose your device to see its steps"
+  },
+  "mark.yes": {
+    "message": "Yes"
+  },
+  "mark.partly": {
+    "message": "Partial"
+  },
+  "mark.no": {
+    "message": "No"
+  },
+  "embed.open": {
+    "message": "Open page"
+  },
+  "embed.download": {
+    "message": "Get the app"
   }
 }

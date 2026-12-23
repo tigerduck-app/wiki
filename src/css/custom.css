@@ -48,20 +48,112 @@ html[data-platform='fdroid'] [data-for]:not([data-for~='fdroid']) {
 /* Up to this width the theme moves the bar's items into the side menu and lays the search button over
    its right end. The platform switch stays in the bar, clear of the button; the site's name gives way. */
 @media (max-width: 996px) {
-  .navbar__item:has(> .platform-toggle) {
-    display: inline-block;
+  .platform-select {
     margin-right: 9.5rem;
+  }
+
+  .platform-select .navbar__item {
+    display: inline-block;
   }
 }
 
 @media (max-width: 576px) {
-  .navbar__item:has(> .platform-toggle) {
+  .platform-select {
     margin-right: 2.5rem;
   }
 
   .navbar__title {
     display: none;
   }
+}
+
+/* The first visit's pointer to the platform menu, after freshman's (src/components/PlatformHint.tsx). */
+.platform-select {
+  position: relative;
+}
+
+.platform-select[data-hint] .platform-toggle {
+  border-radius: 4px;
+  outline: 2px solid var(--brand-yellow);
+  outline-offset: 5px;
+}
+
+.platform-hint {
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: max-content;
+  max-width: min(17rem, calc(100vw - 5rem));
+  padding: 0.5rem 0.5rem 0.5rem 0.9rem;
+  color: #1c1c1e;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  background: var(--brand-yellow);
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 0.18);
+}
+
+.platform-hint::before {
+  position: absolute;
+  top: -0.28rem;
+  right: 1.4rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  background: inherit;
+  border-radius: 2px;
+  rotate: 45deg;
+  content: '';
+}
+
+.platform-hint button {
+  display: flex;
+  flex: none;
+  padding: 0.3rem;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.platform-hint button:hover {
+  background: rgb(0 0 0 / 0.12);
+}
+
+.platform-hint svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* The symbols of a comparison (src/components/Mark.tsx). */
+.mark {
+  width: 1.35em;
+  height: 1.35em;
+  vertical-align: -0.3em;
+  stroke-width: 2.5;
+}
+
+.mark--yes {
+  color: #1f9d4d;
+}
+
+.mark--partly {
+  color: #c77700;
+}
+
+.mark--no {
+  color: var(--ifm-color-emphasis-500);
+}
+
+[data-theme='dark'] .mark--yes {
+  color: #4cd07d;
+}
+
+[data-theme='dark'] .mark--partly {
+  color: #ffb340;
 }
 
 /* A page outside every category has only itself in the breadcrumbs. */
@@ -240,7 +332,8 @@ html[data-platform='fdroid'] [data-for]:not([data-for~='fdroid']) {
 
 /* Motion, after freshman's: each one answers something the reader did. src/motion.ts adds the classes. */
 @media (prefers-reduced-motion: no-preference) {
-  .page-enter {
+  .page-enter,
+  .platform-hint {
     animation: page-enter 0.25s var(--ease);
   }
 

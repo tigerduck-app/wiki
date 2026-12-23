@@ -1,6 +1,7 @@
 import {useEffect, useState, type ReactNode} from 'react';
 import {translate} from '@docusaurus/Translate';
 import DropdownNavbarItem from '@theme/NavbarItem/DropdownNavbarItem';
+import PlatformHint, {usePlatformHint} from '@site/src/components/PlatformHint';
 import {platformLabel} from '@site/src/platformLabel';
 import {PLATFORM_KEY, PLATFORMS, type Platform} from '@site/src/platforms';
 
@@ -13,6 +14,7 @@ interface Props {
 /** The navbar's platform switch, drawn as the language menu beside it. */
 export default function PlatformSelect({mobile, position}: Props): ReactNode {
   const [platform, setPlatform] = useState<Platform>('ios');
+  const hint = usePlatformHint();
   useEffect(() => setPlatform(document.documentElement.dataset.platform as Platform), []);
   if (mobile) return null;
 
@@ -32,22 +34,27 @@ export default function PlatformSelect({mobile, position}: Props): ReactNode {
   }
 
   return (
-    <DropdownNavbarItem
-      // A new menu for each choice: a touch screen would otherwise keep the old one open.
-      key={platform}
-      className="platform-toggle"
-      position={position}
-      label={platformLabel(platform)}
-      aria-label={`${translate({id: 'platform.select', message: '平台'})}: ${platformLabel(platform)}`}
-      items={PLATFORMS.map((id) => ({
-        label: platformLabel(id),
-        href: `?platform=${id}`,
-        className: id === platform ? 'dropdown__link--active' : undefined,
-        onClick: (event: React.MouseEvent) => {
-          event.preventDefault();
-          choose(id);
-        },
-      }))}
-    />
+    <div className="platform-select" data-hint={hint.shown || undefined}>
+      <div onPointerEnter={hint.dismiss} onClick={hint.dismiss}>
+        <DropdownNavbarItem
+          // A new menu for each choice: a touch screen would otherwise keep the old one open.
+          key={platform}
+          className="platform-toggle"
+          position={position}
+          label={platformLabel(platform)}
+          aria-label={`${translate({id: 'platform.select', message: '平台'})}: ${platformLabel(platform)}`}
+          items={PLATFORMS.map((id) => ({
+            label: platformLabel(id),
+            href: `?platform=${id}`,
+            className: id === platform ? 'dropdown__link--active' : undefined,
+            onClick: (event: React.MouseEvent) => {
+              event.preventDefault();
+              choose(id);
+            },
+          }))}
+        />
+      </div>
+      {hint.shown && <PlatformHint onClose={hint.dismiss} />}
+    </div>
   );
 }

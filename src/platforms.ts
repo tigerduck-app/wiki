@@ -7,7 +7,7 @@ export const PLATFORM_KEY = 'platform';
 /**
  * Runs in <head>, before the first paint, so a page never shows another platform's steps first.
  * The platform comes from `?platform=` (the apps' links), then the last choice, then the device.
- * A computer gets the iPhone's: most readers want the phone app's steps, whatever they read on.
+ * An iPad says it is a Mac, but a Mac has no touch screen. A device TigerDuck has no app for gets the iPhone's.
  *
  * It also loads the website's fonts, except on Apple's WebKit, which uses the system's as there.
  */
@@ -20,8 +20,10 @@ export const headScript = `(function () {
     if (asked) localStorage.setItem('${PLATFORM_KEY}', asked);
     saved = pick(localStorage.getItem('${PLATFORM_KEY}'));
   } catch (e) {}
-  document.documentElement.dataset.platform =
-    asked || saved || (/Android/.test(navigator.userAgent) ? 'android' : 'ios');
+  var device = /Android/.test(navigator.userAgent) ? 'android'
+    : /Macintosh/.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1) ? 'mac'
+    : 'ios';
+  document.documentElement.dataset.platform = asked || saved || device;
   if (CSS.supports('font', '-apple-system-body')) return;
   var fonts = document.createElement('link');
   fonts.rel = 'stylesheet';

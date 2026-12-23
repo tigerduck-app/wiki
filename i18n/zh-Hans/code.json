@@ -49,5 +49,23 @@
   },
   "theme.admonition.danger": {
     "message": "警告"
+  },
+  "platform.hint": {
+    "message": "选择设备，显示对应的步骤"
+  },
+  "mark.yes": {
+    "message": "有"
+  },
+  "mark.partly": {
+    "message": "部分"
+  },
+  "mark.no": {
+    "message": "没有"
+  },
+  "embed.open": {
+    "message": "打开页面"
+  },
+  "embed.download": {
+    "message": "下载 App"
   }
 }
