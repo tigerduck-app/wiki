@@ -22,7 +22,9 @@ bun run capture                 # retake the app pictures from the phone simulat
 |---|---|
 | `docs/` | The pages, in Traditional Chinese: the source of every translation. |
 | `i18n/<locale>/` | Translations. A page without one is shown in Traditional Chinese with a notice. |
+| `docs/dev/` | The developer section: what no single repository holds. Everything else stays in each repository. |
 | `sidebars.ts` | The order of the pages. |
+| `SYNC.md` | The app versions the pages describe, and how to update them after a release. |
 | `src/platforms.ts` | The platforms, and the script that picks one before the first paint. |
 | `src/simulator.ts` | The phone simulator's address. |
 | `scripts/capture.ts` | The screens it takes pictures of, and how to reach each. |
