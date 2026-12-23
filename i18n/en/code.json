@@ -28,5 +28,17 @@
   },
   "notice.unsupported": {
     "message": "{platform} does not have this feature."
+  },
+  "theme.admonition.info": {
+    "message": "Note"
+  },
+  "theme.admonition.tip": {
+    "message": "Tip"
+  },
+  "theme.admonition.warning": {
+    "message": "Caution"
+  },
+  "theme.admonition.danger": {
+    "message": "Warning"
   }
 }

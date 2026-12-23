@@ -13,6 +13,7 @@ bun run start --locale en       # another language
 bun run build && bun run serve  # every language, with search
 bun run typecheck
 bun run test
+bun run translations            # the pages each language lacks or has from an older source
 bun run capture                 # retake the app pictures from the phone simulator; needs Google Chrome
 ```
 
@@ -27,6 +28,7 @@ bun run capture                 # retake the app pictures from the phone simulat
 | `SYNC.md` | The app versions the pages describe, and how to update them after a release. |
 | `src/platforms.ts` | The platforms, and the script that picks one before the first paint. |
 | `src/simulator.ts` | The phone simulator's address. |
+| `scripts/translations.mjs` | Which translations are missing or outdated. |
 | `scripts/capture.ts` | The screens it takes pictures of, and how to reach each. |
 
 ## Writing a page
@@ -38,6 +40,15 @@ bun run capture                 # retake the app pictures from the phone simulat
 - `<Simulator screen="library" alt="...">` shows a picture that turns into the live simulator. Its content says how to reach the screen from Home, where the simulator starts.
 - Put what a reader must not miss in a notice with a title of its own: `:::tip[預設密碼是身分證字號]`, or `info`, `warning` and `danger`. `:::steps` around a numbered list draws the steps on a line, and `:::qa[問題]` makes a question card whose answer starts hidden.
 - Give each heading an English id, `## 匯出 {/* #export */}`. The apps link to pages and headings, so keep both addresses once published.
+
+## Translating a page
+
+Change `docs/` first. A pull request may leave the translations for later: the page keeps its older text in the other languages, and the checks list it.
+
+- Keep the lines of the source: each line of a translation is the same line of `docs/`. `bun run test` compares headings, notices, links, lists and tables.
+- The translation is in `i18n/<locale>/docusaurus-plugin-content-docs/current/`, and its `source` front matter names the source it was made from. For an outdated page, `bun run translations` prints the `git diff` command that shows what changed since.
+- Quote labels as `en.json` and `zh-Hans.json` in app-translation have them.
+- When the page matches the source again, record it: `bun run translations stamp i18n/en/docusaurus-plugin-content-docs/current/library.mdx`.
 
 ## Links from the apps
 

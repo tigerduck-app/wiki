@@ -16,6 +16,7 @@ The user pages describe released apps. After a release, compare the new tag with
 3. Change the text for the platforms that got the release only. A feature new to a platform also changes `platforms` in the page's front matter, [platforms.mdx](docs/platforms.mdx) and, when it is hard to find, [tips.mdx](docs/tips.mdx).
 4. Work through the list below.
 5. Retake the pictures with `bun run capture` when the simulator changed.
+6. Bring the translations up to date: [README](README.md#translating-a-page).
 
 ## Text that waits for a change
 

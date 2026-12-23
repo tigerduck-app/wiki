@@ -9,6 +9,7 @@
     "clear": "docusaurus clear",
     "typecheck": "tsc",
     "write-translations": "docusaurus write-translations",
+    "translations": "node scripts/translations.mjs",
     "capture": "bun scripts/capture.ts",
     "deploy": "docusaurus build && wrangler deploy",
     "test": "node --test scripts/*.test.mjs"
