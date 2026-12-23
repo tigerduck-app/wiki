@@ -15,12 +15,24 @@ const NOW = new Date('2026-12-22T10:41:00+08:00');
 
 const tab = (index: number) => (page: Page) => page.getByRole('tab').nth(index).click();
 
+/** A page behind More, by its place in More's grid. */
+const more = (index: number) => async (page: Page) => {
+  await tab(4)(page);
+  await page.locator('.td-ph-feature:visible').nth(index).click();
+};
+
 /** How to reach each screen from Home, the simulator's first screen. */
 const SCREENS: Record<string, (page: Page) => Promise<unknown>> = {
   home: async () => {},
   'class-table': tab(1),
   mail: tab(2),
   library: tab(3),
+  assignment: (page) => page.getByText('Homework 3').first().click(),
+  calendar: more(2),
+  scores: more(4),
+  'information-system': more(5),
+  bulletins: more(7),
+  'empty-classrooms': more(8),
 };
 
 const names = process.argv.slice(2);
