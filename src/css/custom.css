@@ -50,11 +50,15 @@ html[data-platform='fdroid'] [data-for]:not([data-for~='fdroid']) {
 @media (max-width: 996px) {
   .navbar__item:has(> .platform-toggle) {
     display: inline-block;
-    margin-right: 2.5rem;
+    margin-right: 9.5rem;
   }
 }
 
 @media (max-width: 576px) {
+  .navbar__item:has(> .platform-toggle) {
+    margin-right: 2.5rem;
+  }
+
   .navbar__title {
     display: none;
   }
@@ -291,4 +295,28 @@ html[data-platform='fdroid'] [data-for]:not([data-for~='fdroid']) {
   ::view-transition-new(root) {
     animation: none;
   }
+}
+
+.footer {
+  --ifm-footer-background-color: transparent;
+  --ifm-footer-padding-horizontal: 0;
+  --ifm-footer-padding-vertical: 1.25rem;
+  margin-top: 3rem;
+  font-size: 0.875rem;
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.footer .container {
+  padding: 0;
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin: 0;
+}
+
+.footer :is(.footer__link-separator, svg) {
+  display: none;
 }
