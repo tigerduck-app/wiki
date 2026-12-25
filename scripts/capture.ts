@@ -1,60 +1,44 @@
 /**
  * Takes the wiki's app pictures from the phone simulator, in both languages and themes:
  *
- *     bun run capture              every screen
- *     bun run capture class-table  only the named ones
+ *     bun run capture              every picture
+ *     bun run capture class-table  only the named screens
  *
- * Writes static/img/screens/<lang>/<screen>-<theme>.webp. Needs Google Chrome. The clock stands at
- * 10:41 on a Tuesday in Taipei, so the class table and the time machine have a class to show.
+ * Writes static/img/screens/<lang>/<screen>-<theme>.webp. Needs Google Chrome.
  */
 import {mkdirSync, writeFileSync} from 'node:fs';
-import {chromium, type Page} from 'playwright-core';
+import {chromium} from 'playwright-core';
 import {SIMULATOR_SIZE, SIMULATOR_URL} from '../src/simulator';
 
-const NOW = new Date('2026-12-22T10:41:00+08:00');
-
-const tab = (index: number) => (page: Page) => page.getByRole('tab').nth(index).click();
-
-/** A page behind More, by its place in More's grid. */
-const more = (index: number) => async (page: Page) => {
-  await tab(4)(page);
-  await page.locator('.td-ph-feature:visible').nth(index).click();
-};
-
-/** How to reach each screen from Home, the simulator's first screen. */
-const SCREENS: Record<string, (page: Page) => Promise<unknown>> = {
-  home: async () => {},
-  'class-table': tab(1),
-  mail: tab(2),
-  library: tab(3),
-  clubs: async (page) => {
-    await tab(1)(page);
-    await page.getByRole('button').first().click();
-    await page.locator('[role=menuitem], [role=menu] button').nth(1).click();
-  },
-  assignment: (page) => page.getByText('Homework 3').first().click(),
-  calendar: more(2),
-  scores: more(4),
-  'information-system': more(5),
-  bulletins: more(7),
-  'empty-classrooms': more(8),
-};
+/** The screens the overview, the share pictures and the top of a page show, by the simulator's names. */
+const SCREENS = [
+  'home',
+  'class-table',
+  'mail',
+  'library',
+  'clubs',
+  'course-home-assignment',
+  'calendar',
+  'scores',
+  'information-system',
+  'announcements',
+  'empty-classrooms',
+];
 
 const names = process.argv.slice(2);
-const unknown = names.filter((name) => !(name in SCREENS));
-if (unknown.length) throw new Error(`No screen named ${unknown.join(', ')}; there are ${Object.keys(SCREENS).join(', ')}`);
+const unknown = names.filter((name) => !SCREENS.includes(name));
+if (unknown.length) throw new Error(`No picture named ${unknown.join(', ')}; there are ${SCREENS.join(', ')}`);
 
-const screens = names.length ? names : Object.keys(SCREENS);
+const screens = names.length ? names : SCREENS;
 const browser = await chromium.launch({channel: 'chrome'});
 
 async function capture(lang: string, theme: string) {
   mkdirSync(`static/img/screens/${lang}`, {recursive: true});
   for (const name of screens) {
-    const page = await browser.newPage({viewport: SIMULATOR_SIZE, deviceScaleFactor: 2, timezoneId: 'Asia/Taipei'});
-    await page.clock.setFixedTime(NOW);
-    await page.goto(`${SIMULATOR_URL}?lang=${lang}&theme=${theme}`, {waitUntil: 'networkidle'});
-    await SCREENS[name](page);
-    await page.waitForTimeout(1200); // the tab's animation, and the glass that pictures the page behind it
+    const page = await browser.newPage({viewport: SIMULATOR_SIZE, deviceScaleFactor: 2});
+    await page.goto(`${SIMULATOR_URL}/ios/?${new URLSearchParams({lang, theme, screen: name})}`);
+    // The way to the screen, its icons, and the glass. The network says nothing: the simulator goes on fetching its other screens.
+    await page.waitForTimeout(5000);
     const session = await page.context().newCDPSession(page);
     const {data} = await session.send('Page.captureScreenshot', {
       format: 'webp',

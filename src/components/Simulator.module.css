@@ -1,56 +1,44 @@
-.figure {
-  --scale: 0.68;
-  width: calc(402px * var(--scale));
-  margin: 0 auto var(--ifm-leading);
+/* The upper part of a phone, standing in a card. */
+.card {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 19rem;
+  margin-bottom: var(--ifm-leading);
+  padding: 1.5rem 0 0;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--brand-yellow) 16%, var(--ifm-background-color));
+  border: 0;
+  border-radius: 20px;
+  cursor: pointer;
 }
 
 @media (min-width: 997px) {
-  .figure {
+  .card {
     float: right;
+    width: 18rem;
     margin-left: 2rem;
   }
 }
 
-.screen {
-  position: relative;
-  height: calc(874px * var(--scale));
-  /* Not `hidden`: the frame keeps its unscaled height, so a focus inside it could scroll the box. */
-  overflow: clip;
-  border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: 32px;
-}
-
-.frame {
-  position: absolute;
-  top: 0;
-  left: 0;
-  border: 0;
-  opacity: 0;
-  transform: scale(var(--scale));
-  transform-origin: 0 0;
-  transition: opacity var(--ifm-transition-slow) var(--ease);
-}
-
-.frame[data-ready] {
-  opacity: 1;
+/* Phone.tsx has a live one beside the page. */
+@media (min-width: 1200px) {
+  .card {
+    display: none;
+  }
 }
 
 .image {
-  width: 100%;
-  height: 100%;
+  width: 15rem;
+  height: auto;
+  border: 5px solid #1c1c1e;
+  border-radius: 34px;
 }
 
 .start {
   position: absolute;
-  bottom: 88px;
+  bottom: 1rem;
   left: 50%;
   transform: translateX(-50%);
   box-shadow: var(--ifm-global-shadow-md);
-}
-
-.caption {
-  margin-top: 0.5rem;
-  color: var(--ifm-color-secondary-darkest);
-  font-size: 0.875rem;
-  text-align: center;
 }

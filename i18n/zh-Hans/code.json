@@ -29,6 +29,9 @@
   "simulator.start": {
     "message": "试用"
   },
+  "simulator.close": {
+    "message": "关闭"
+  },
   "simulator.iphone": {
     "message": "画面为 iPhone 版"
   },

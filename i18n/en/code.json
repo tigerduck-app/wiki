@@ -20,6 +20,9 @@
   "simulator.start": {
     "message": "Try it"
   },
+  "simulator.close": {
+    "message": "Close"
+  },
   "simulator.iphone": {
     "message": "Shown on iPhone"
   },

@@ -1,0 +1,197 @@
+/* The phone's column, from the width Phone.tsx starts it at. It is wider than the theme's contents. */
+.column {
+  position: sticky;
+  top: calc(var(--ifm-navbar-height) + 1rem);
+  display: none;
+  /* Stays in place at the end of the page, beside the footer. */
+  margin-bottom: -8.5rem;
+}
+
+.stand {
+  /* As wide as it can be with the phone's 434 x 900 in the height left. */
+  width: min(100%, 340px, (100dvh - var(--taken)) * 434 / 900);
+  margin: 0 auto;
+  aspect-ratio: 434 / 900;
+}
+
+.column .stand {
+  --taken: calc(var(--ifm-navbar-height) + 7.5rem);
+}
+
+@media (min-width: 1200px) {
+  .column {
+    display: block;
+  }
+
+  .column + :global(.theme-doc-toc-desktop) {
+    display: none;
+  }
+
+  :global(.row) > :global(.col):has(> .column) {
+    flex: 0 0 372px;
+    max-width: 372px;
+  }
+
+  :global(.row):has(> :global(.col) > .column) > :global(.col):first-child {
+    max-width: calc(100% - 372px) !important;
+  }
+}
+
+.note {
+  margin: 0.5rem 0 0;
+  color: var(--ifm-color-secondary-darkest);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  text-align: center;
+}
+
+[data-theme='dark'] .note {
+  color: var(--ifm-color-emphasis-700);
+}
+
+.contents {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 0.75rem;
+}
+
+.contents > summary {
+  position: relative;
+  padding: 0.4rem 2.25rem 0.4rem 0.9rem;
+  overflow: hidden;
+  font-weight: 600;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  list-style: none;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.contents > summary::-webkit-details-marker {
+  display: none;
+}
+
+.contents > summary::after {
+  position: absolute;
+  top: 0.75rem;
+  right: 1rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  border: solid var(--ifm-color-emphasis-600);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  content: '';
+}
+
+.contents[open] > summary::after {
+  top: 1rem;
+  transform: rotate(-135deg);
+}
+
+.list {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  right: 0;
+  left: 0;
+  max-height: calc(100dvh - var(--ifm-navbar-height) - 5rem);
+  padding: 0.25rem 0;
+  overflow-y: auto;
+  font-size: 0.875rem;
+  background: var(--ifm-background-surface-color);
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 12px;
+  box-shadow: var(--ifm-global-shadow-md);
+}
+
+.open {
+  display: inline-flex;
+  gap: 0.2rem;
+  align-items: center;
+  margin-left: 0.6rem;
+  padding: 0.2rem 0.65rem 0.2rem 0.45rem;
+  color: var(--ifm-color-primary);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  font-family: inherit;
+  line-height: 1.25rem;
+  white-space: nowrap;
+  vertical-align: middle;
+  background: color-mix(in srgb, var(--ifm-color-primary) 12%, transparent);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.open svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.sheet {
+  --taken: 7rem;
+  width: 100%;
+  max-width: 30rem;
+  max-height: none;
+  margin: auto auto 0;
+  padding: 0 1rem max(1rem, env(safe-area-inset-bottom));
+  overflow: hidden;
+  color: inherit;
+  background: var(--ifm-background-surface-color);
+  border: 0;
+  border-radius: 20px 20px 0 0;
+}
+
+.sheet::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+
+:global(html):has(.sheet[open]) {
+  overflow: hidden;
+}
+
+.bar {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+  height: 3.25rem;
+}
+
+.bar strong {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.bar button {
+  display: grid;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: -0.6rem;
+  place-items: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sheet[open] {
+    animation: rise 0.3s var(--ease);
+  }
+
+  .sheet[open]::backdrop {
+    animation: appear 0.3s;
+  }
+}
+
+@keyframes rise {
+  from {
+    translate: 0 100%;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
