@@ -14,6 +14,66 @@
   aspect-ratio: 434 / 900;
 }
 
+.phone {
+  position: relative;
+}
+
+/* Lies on the simulator's screen, which is 402 x 874 at 16, 13 in its frame of 434 x 900, and has the color of the app's pages. */
+.cover {
+  position: absolute;
+  inset: calc(100% * 13 / 900) calc(100% * 16 / 434);
+  background: #f2f2f7;
+  border-radius: calc(100% * 57 / 402) / calc(100% * 57 / 874);
+  opacity: 0;
+  /* Out again a moment later: a sheet may still be coming up. */
+  transition: opacity 0.4s ease 0.15s;
+  pointer-events: none;
+}
+
+.cover[data-on] {
+  opacity: 1;
+  transition: opacity 0.2s ease;
+  pointer-events: auto;
+}
+
+[data-theme='dark'] .cover {
+  background: #000;
+}
+
+/* The camera, which is a part of the frame. */
+.cover::before {
+  position: absolute;
+  top: calc(100% * 11 / 874);
+  left: calc(100% * 138 / 402);
+  width: calc(100% * 126 / 402);
+  height: calc(100% * 37 / 874);
+  background: #000;
+  border-radius: 999px;
+  content: '';
+}
+
+/* For the few screens that take more than a moment. */
+.cover[data-on]::after {
+  position: absolute;
+  top: calc(50% - 14px);
+  left: calc(50% - 14px);
+  width: 28px;
+  height: 28px;
+  border: 3px solid rgb(128 128 128 / 0.25);
+  border-top-color: rgb(128 128 128 / 0.8);
+  border-radius: 50%;
+  animation:
+    turn 0.8s linear infinite,
+    appear 0.3s 0.6s backwards;
+  content: '';
+}
+
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}
+
 .column .stand {
   --taken: calc(var(--ifm-navbar-height) + 7.5rem);
 }

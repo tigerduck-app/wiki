@@ -32,6 +32,8 @@ declare module 'react' {
         label: string;
         onescape?: () => void;
         ontouched?: () => void;
+        onready?: () => void;
+        onfailed?: () => void;
       };
     }
   }
@@ -53,38 +55,76 @@ export function useWide(): boolean | undefined {
   );
 }
 
-/** The simulator, on `screen`. It runs while it is in view, and shows another screen without a new start. */
+/** As long as Phone.module.css takes to cover the screen. */
+const COVER_MS = 200;
+
+/**
+ * The simulator, on `screen`. It runs while it is in view.
+ *
+ * It opens another screen by going there from Home, a tap at a time. The screen fades out before that
+ * and comes back once the simulator says `ready`.
+ */
 function Phone({screen, asked, onEscape}: {screen: string; asked?: Preview; onEscape?: () => void}): ReactNode {
-  const phone = useRef<HTMLElement & {start(): void; stop(): void}>(null);
-  const last = useRef(screen);
-  const touched = useRef(false);
-  useEffect(() => {
-    // Asked for the screen it was already told, the simulator stays wherever the reader went in it.
-    if (asked && last.current === screen && touched.current) {
-      touched.current = false;
-      phone.current?.stop();
-      phone.current?.start();
-    }
-    last.current = screen;
-  }, [asked, screen]);
   const {colorMode} = useColorMode();
   const {i18n} = useDocusaurusContext();
+  const phone = useRef<HTMLElement & {start(): void; stop(): void}>(null);
+  const [first] = useState(screen);
+  const [covered, setCovered] = useState(false);
+  /** What the simulator was told to show, and what it is to show by now. */
+  const told = useRef(screen);
+  const wanted = useRef(screen);
+  const opening = useRef(true);
+  const started = useRef(false);
+  const touched = useRef(false);
   useEffect(() => {
     // Offline, the phone's place stays empty and the page reads on.
     import(/* webpackIgnore: true */ `${SIMULATOR_URL}/embed.js`).catch(() => {});
   }, []);
+  useEffect(() => {
+    wanted.current = screen;
+    if (screen === told.current && !touched.current) {
+      if (!opening.current) setCovered(false);
+      return;
+    }
+    const tell = () => {
+      opening.current = true;
+      if (screen !== told.current) {
+        told.current = screen;
+        phone.current?.setAttribute('screen', screen);
+        return;
+      }
+      // Asked for the screen it was told already, it would stay wherever the reader went in it.
+      touched.current = false;
+      phone.current?.stop();
+      phone.current?.start();
+    };
+    // It covers its first start itself.
+    if (!started.current) return tell();
+    setCovered(true);
+    const timer = setTimeout(tell, COVER_MS);
+    return () => clearTimeout(timer);
+  }, [asked, screen]);
   return (
-    <tigerduck-simulator
-      ref={phone}
-      screen={screen}
-      lang={i18n.currentLocale === 'en' ? 'en' : 'zh'}
-      theme={colorMode}
-      label={translate({id: 'simulator.title', message: 'TigerDuck 模擬器'})}
-      onescape={onEscape}
-      ontouched={() => {
-        touched.current = true;
-      }}
-    />
+    <div className={styles.phone}>
+      <tigerduck-simulator
+        ref={phone}
+        screen={first}
+        lang={i18n.currentLocale === 'en' ? 'en' : 'zh'}
+        theme={colorMode}
+        label={translate({id: 'simulator.title', message: 'TigerDuck 模擬器'})}
+        onescape={onEscape}
+        ontouched={() => {
+          touched.current = true;
+        }}
+        onready={() => {
+          opening.current = false;
+          started.current = true;
+          if (told.current === wanted.current) setCovered(false);
+        }}
+        onfailed={() => setCovered(false)}
+      />
+      <div className={styles.cover} data-on={covered || undefined} aria-hidden />
+    </div>
   );
 }
 
