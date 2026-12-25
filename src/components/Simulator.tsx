@@ -1,55 +1,30 @@
-import {useState, type ReactNode} from 'react';
-import {useColorMode} from '@docusaurus/theme-common';
-import Translate, {translate} from '@docusaurus/Translate';
+import type {ReactNode} from 'react';
+import {useDoc} from '@docusaurus/plugin-content-docs/client';
+import Translate from '@docusaurus/Translate';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import ThemedImage from '@theme/ThemedImage';
-import Platform from '@site/src/components/Platform';
-import {SIMULATOR_SIZE, SIMULATOR_URL} from '@site/src/simulator';
+import {useShowPhone} from '@site/src/components/Phone';
+import {SIMULATOR_SIZE} from '@site/src/simulator';
 import styles from './Simulator.module.css';
 
-/**
- * A picture of `screen` (from scripts/capture.ts) that turns into the live simulator when asked.
- * The simulator always starts on Home, so the children say how to reach the screen from there.
- */
-export default function Simulator({screen, alt, children}: {screen: string; alt: string; children: ReactNode}): ReactNode {
-  const [running, setRunning] = useState(false);
-  const {colorMode} = useColorMode();
+/** The top of a page where the phone has no column: a picture of `screen` (from scripts/capture.ts) that opens it. */
+export default function Simulator({screen, alt}: {screen: string; alt: string}): ReactNode {
+  const {metadata} = useDoc();
   const {i18n} = useDocusaurusContext();
-  const lang = i18n.currentLocale === 'en' ? 'en' : 'zh';
-  const images = useBaseUrl(`/img/screens/${lang}/${screen}`);
-
+  const show = useShowPhone();
+  const images = useBaseUrl(`/img/screens/${i18n.currentLocale === 'en' ? 'en' : 'zh'}/${screen}`);
   return (
-    <figure className={styles.figure}>
-      <div className={styles.screen}>
-        <ThemedImage
-          className={styles.image}
-          alt={running ? '' : alt}
-          {...SIMULATOR_SIZE}
-          sources={{light: `${images}-light.webp`, dark: `${images}-dark.webp`}}
-        />
-        {running ? (
-          <iframe
-            ref={(frame) => frame?.focus({preventScroll: true})}
-            className={styles.frame}
-            {...SIMULATOR_SIZE}
-            src={`${SIMULATOR_URL}?lang=${lang}&theme=${colorMode}`}
-            title={translate({id: 'simulator.title', message: 'TigerDuck 模擬器'})}
-            // The picture stays until the simulator can take its place.
-            onLoad={({currentTarget}) => currentTarget.setAttribute('data-ready', '')}
-          />
-        ) : (
-          <button type="button" className={`button button--primary ${styles.start}`} onClick={() => setRunning(true)}>
-            <Translate id="simulator.start">試用</Translate>
-          </button>
-        )}
-      </div>
-      <figcaption className={styles.caption}>
-        {running && children}
-        <Platform is="mac android fdroid">
-          <Translate id="simulator.iphone">畫面為 iPhone 版</Translate>
-        </Platform>
-      </figcaption>
-    </figure>
+    <button type="button" className={styles.card} onClick={() => show({screen, title: metadata.title})}>
+      <ThemedImage
+        className={styles.image}
+        alt={alt}
+        {...SIMULATOR_SIZE}
+        sources={{light: `${images}-light.webp`, dark: `${images}-dark.webp`}}
+      />
+      <span className={`button button--primary ${styles.start}`}>
+        <Translate id="simulator.start">查看預覽</Translate>
+      </span>
+    </button>
   );
 }

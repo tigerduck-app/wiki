@@ -18,10 +18,13 @@
     "message": "TigerDuck simulator"
   },
   "simulator.start": {
-    "message": "Try it"
+    "message": "Preview"
   },
-  "simulator.iphone": {
-    "message": "Shown on iPhone"
+  "simulator.close": {
+    "message": "Close"
+  },
+  "theme.TOCCollapsible.toggleButtonLabel": {
+    "message": "On this page"
   },
   "notice.untranslated": {
     "message": "This page is not translated yet, so it is shown in Traditional Chinese."

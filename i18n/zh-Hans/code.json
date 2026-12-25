@@ -27,10 +27,10 @@
     "message": "TigerDuck 模拟器"
   },
   "simulator.start": {
-    "message": "试用"
+    "message": "查看预览"
   },
-  "simulator.iphone": {
-    "message": "画面为 iPhone 版"
+  "simulator.close": {
+    "message": "关闭"
   },
   "notice.untranslated": {
     "message": "本页尚未翻译，先显示繁体中文。"

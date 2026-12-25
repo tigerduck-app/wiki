@@ -31,15 +31,15 @@ const ICONS: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
 const DETAILS: Record<string, {top: number; centered?: boolean}> = {
   home: {top: 140},
   'class-table': {top: 262},
-  assignment: {top: 150},
-  calendar: {top: 215},
+  'course-home-assignment': {top: 138},
+  calendar: {top: 228},
   scores: {top: 318},
-  bulletins: {top: 168},
-  mail: {top: 178},
-  library: {top: 150, centered: true},
+  announcements: {top: 110},
+  mail: {top: 164},
+  library: {top: 166, centered: true},
   'empty-classrooms': {top: 118},
   'information-system': {top: 178},
-  clubs: {top: 140},
+  clubs: {top: 124},
 };
 
 function usePictures(): string {

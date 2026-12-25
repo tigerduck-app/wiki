@@ -1,5 +1,6 @@
 /* Colors from the website's src/styles/tokens.css. The light theme's links are a darker blue than
-   its #007aff, which is too pale for text on white (4.0:1; WCAG AA asks for 4.5:1). */
+   its #007aff, which is too pale for text on white (4.0:1; WCAG AA asks for 4.5:1). The dark theme is
+   gray where the website is black. */
 :root {
   --ifm-color-primary: #0066d6;
   --ifm-color-primary-dark: #005cc1;
@@ -27,8 +28,8 @@
   --ifm-color-primary-light: #6fb5ff;
   --ifm-color-primary-lighter: #80beff;
   --ifm-color-primary-lightest: #b3d8ff;
-  --ifm-background-color: #000;
-  --ifm-background-surface-color: #1c1c1e;
+  --ifm-background-color: #1b1b1d;
+  --ifm-background-surface-color: #28282b;
   --ifm-font-color-base: #fff;
 }
 
