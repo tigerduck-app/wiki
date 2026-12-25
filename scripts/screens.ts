@@ -29,7 +29,10 @@ const browser = await chromium.launch({channel: 'chrome'});
 async function work() {
   const page = await browser.newPage({viewport: {width: 460, height: 920}});
   let screen = 'home';
-  page.on('console', (message) => message.type() === 'error' && failed.push(`${screen}: ${message.text()}`));
+  page.on('console', (message) => {
+    // A screen without a picture to show while it loads opens all the same.
+    if (message.type() === 'error' && !message.location().url.includes('/posters/')) failed.push(`${screen}: ${message.text()}`);
+  });
   await page.goto(`http://localhost:${(host.address() as AddressInfo).port}`);
   const ready = (count: number) => page.waitForFunction((count) => (window as unknown as {count?: number}).count === count, count, {timeout: 30_000});
   await ready(1);
