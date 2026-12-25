@@ -4,7 +4,7 @@
 }
 
 [data-theme='dark'] :is(.hero, .visual) {
-  background: color-mix(in srgb, var(--brand-yellow) 5%, #1c1c1e);
+  background: color-mix(in srgb, var(--brand-yellow) 5%, var(--ifm-background-surface-color));
 }
 
 .hero {
