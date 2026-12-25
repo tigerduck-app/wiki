@@ -3,8 +3,11 @@
   position: sticky;
   top: calc(var(--ifm-navbar-height) + 1rem);
   display: none;
+  /* The phone is in the middle of the window's height, or right below the contents where it fills that. */
+  grid-template-rows: minmax(min-content, 1fr) auto minmax(0, 1fr);
+  height: calc(100dvh - var(--ifm-navbar-height) - 2rem);
   /* Stays in place at the end of the page, beside the footer. */
-  margin-bottom: -8.5rem;
+  margin-bottom: -9rem;
 }
 
 .stand {
@@ -75,12 +78,12 @@
 }
 
 .column .stand {
-  --taken: calc(var(--ifm-navbar-height) + 7.5rem);
+  --taken: calc(var(--ifm-navbar-height) + 5.25rem);
 }
 
 @media (min-width: 1200px) {
   .column {
-    display: block;
+    display: grid;
   }
 
   .column + :global(.theme-doc-toc-desktop) {
@@ -100,18 +103,6 @@
   :global(body):has(.column) :global(.theme-back-to-top-button) {
     right: calc(max(0px, (100vw - 1620px) / 2) + 388px);
   }
-}
-
-.note {
-  margin: 0.5rem 0 0;
-  color: var(--ifm-color-secondary-darkest);
-  font-size: 0.8125rem;
-  line-height: 1.25rem;
-  text-align: center;
-}
-
-[data-theme='dark'] .note {
-  color: var(--ifm-color-emphasis-700);
 }
 
 .contents {
@@ -200,7 +191,7 @@
 }
 
 .sheet {
-  --taken: 7rem;
+  --taken: 6rem;
   width: 100%;
   max-width: 30rem;
   max-height: none;

@@ -26,9 +26,6 @@
   "theme.TOCCollapsible.toggleButtonLabel": {
     "message": "On this page"
   },
-  "simulator.iphone": {
-    "message": "Shown on iPhone"
-  },
   "notice.untranslated": {
     "message": "This page is not translated yet, so it is shown in Traditional Chinese."
   },

@@ -16,7 +16,6 @@ import {useDoc} from '@docusaurus/plugin-content-docs/client';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import MDXHeading from '@theme/MDXComponents/Heading';
 import TOCItems from '@theme/TOCItems';
-import Platform from '@site/src/components/Platform';
 import DeviceMobile from '@site/src/icons/device-mobile.svg';
 import X from '@site/src/icons/x.svg';
 import {SCREENS} from '@site/src/screens';
@@ -128,16 +127,6 @@ function Phone({screen, asked, onEscape}: {screen: string; asked?: Preview; onEs
   );
 }
 
-function Note(): ReactNode {
-  return (
-    <Platform is="mac android fdroid">
-      <p className={styles.note}>
-        <Translate id="simulator.iphone">畫面為 iPhone 版</Translate>
-      </p>
-    </Platform>
-  );
-}
-
 /** The page's contents, folded so that the phone has the room. */
 function Contents(): ReactNode {
   const {toc} = useDoc();
@@ -184,7 +173,6 @@ export function PhoneColumn(): ReactNode {
     <div className={styles.column}>
       <Contents />
       <div className={styles.stand}>{useWide() && <Phone screen={shown?.screen ?? SCREENS[metadata.id].top} asked={shown} />}</div>
-      <Note />
     </div>
   );
 }
@@ -219,7 +207,6 @@ export function PhoneSheet({children}: {children: ReactNode}): ReactNode {
           <div className={styles.stand}>
             <Phone screen={shown.screen} onEscape={close} />
           </div>
-          <Note />
         </dialog>
       )}
     </Shown>

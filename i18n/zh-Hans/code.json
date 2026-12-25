@@ -32,9 +32,6 @@
   "simulator.close": {
     "message": "关闭"
   },
-  "simulator.iphone": {
-    "message": "画面为 iPhone 版"
-  },
   "notice.untranslated": {
     "message": "本页尚未翻译，先显示繁体中文。"
   },
