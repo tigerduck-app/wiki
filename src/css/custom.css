@@ -515,6 +515,11 @@ html[data-platform='fdroid'] [data-for]:not([data-for~='fdroid']) {
 }
 
 .footer .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.25rem;
   padding: 0;
 }
 
@@ -527,4 +532,13 @@ html[data-platform='fdroid'] [data-for]:not([data-for~='fdroid']) {
 
 .footer :is(.footer__link-separator, svg) {
   display: none;
+}
+
+.footer__copyright {
+  color: var(--ifm-color-emphasis-700);
+  font-variant-numeric: tabular-nums;
+}
+
+.footer__copyright a {
+  color: inherit;
 }

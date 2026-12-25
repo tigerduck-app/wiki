@@ -1,9 +1,21 @@
+import {execSync} from 'node:child_process';
+import {readFileSync} from 'node:fs';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import {themes as prismThemes} from 'prism-react-renderer';
 import {headScript} from './src/platforms';
 
 const REPO_URL = 'https://github.com/tigerduck-app/wiki';
+
+const COMMIT = execSync('git rev-parse HEAD', {encoding: 'utf8'}).trim();
+const SYNC = readFileSync('SYNC.md', 'utf8');
+
+/** The release of an app that the pages describe, without its `v`. */
+function described(repo: string): string {
+  const version = SYNC.match(new RegExp(`^\\| ${repo} \\| v(\\S+)`, 'm'))?.[1];
+  if (!version) throw new Error(`SYNC.md names no version of ${repo}`);
+  return version;
+}
 
 const config: Config = {
   title: 'TigerDuck Wiki',
@@ -88,6 +100,11 @@ const config: Config = {
         {label: 'Discord', href: 'https://tigerduck.app/discord'},
         {label: 'GitHub', href: 'https://github.com/tigerduck-app'},
       ],
+      copyright: [
+        `<a href="${REPO_URL}/commit/${COMMIT}" target="_blank" rel="noopener noreferrer">Wiki ${COMMIT.slice(0, 7)}</a>`,
+        `iOS ${described('tigerduck-app')}`,
+        `Android ${described('tigerduck-app-android')}`,
+      ].join(' · '),
     },
     prism: {theme: prismThemes.github, darkTheme: prismThemes.dracula},
   } satisfies Preset.ThemeConfig,
