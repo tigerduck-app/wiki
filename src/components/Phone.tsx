@@ -75,6 +75,18 @@ function Phone({screen, asked, onEscape}: {screen: string; asked?: Preview; onEs
   const opening = useRef(true);
   const started = useRef(false);
   const touched = useRef(false);
+  const tell = () => {
+    opening.current = true;
+    if (wanted.current !== told.current) {
+      told.current = wanted.current;
+      phone.current?.setAttribute('screen', wanted.current);
+      return;
+    }
+    // Asked for the screen it was told already, it would stay wherever the reader went in it.
+    touched.current = false;
+    phone.current?.stop();
+    phone.current?.start();
+  };
   useEffect(() => {
     // Offline, the phone's place stays empty and the page reads on.
     import(/* webpackIgnore: true */ `${SIMULATOR_URL}/embed.js`).catch(() => {});
@@ -85,21 +97,11 @@ function Phone({screen, asked, onEscape}: {screen: string; asked?: Preview; onEs
       if (!opening.current) setCovered(false);
       return;
     }
-    const tell = () => {
-      opening.current = true;
-      if (screen !== told.current) {
-        told.current = screen;
-        phone.current?.setAttribute('screen', screen);
-        return;
-      }
-      // Asked for the screen it was told already, it would stay wherever the reader went in it.
-      touched.current = false;
-      phone.current?.stop();
-      phone.current?.start();
-    };
     // It covers its first start itself.
     if (!started.current) return tell();
     setCovered(true);
+    // One at a time: taken back before it has begun, a change of screen never becomes `ready`.
+    if (opening.current) return;
     const timer = setTimeout(tell, COVER_MS);
     return () => clearTimeout(timer);
   }, [asked, screen]);
@@ -119,8 +121,12 @@ function Phone({screen, asked, onEscape}: {screen: string; asked?: Preview; onEs
           opening.current = false;
           started.current = true;
           if (told.current === wanted.current) setCovered(false);
+          else tell();
         }}
-        onfailed={() => setCovered(false)}
+        onfailed={() => {
+          started.current = false;
+          setCovered(false);
+        }}
       />
       <div className={styles.cover} data-on={covered || undefined} aria-hidden />
     </div>
