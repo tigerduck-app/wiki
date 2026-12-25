@@ -11,6 +11,7 @@
     "write-translations": "docusaurus write-translations",
     "translations": "node scripts/translations.mjs",
     "capture": "bun scripts/capture.ts",
+    "screens": "bun scripts/screens.ts",
     "og": "bun scripts/og.ts",
     "deploy": "docusaurus build && wrangler deploy",
     "test": "node --test scripts/*.test.mjs"
