@@ -2,10 +2,10 @@
 title: TigerSync
 description: What TigerSync syncs, what the server still receives after you turn it off, how changes from two devices are merged, and how to delete your data from the server.
 platforms: [ios, mac, android]
-source: 17fb07523710
+source: cdaa4f31105f
 ---
 
-TigerSync shows the same class table and the same assignment status on your phone, tablet and computer. Rename a course, change its color or mark an assignment as complete on your iPhone, and the change is there when you open TigerDuck on your Mac. It works on Apple devices and on the Google Play version for Android, and the two sync with each other as well.
+TigerSync shows the same class table and the same assignment status on your phone, tablet and computer. Rename a course, change its color or ignore an assignment on your iPhone, and the change is there when you open TigerDuck on your Mac. It works on Apple devices and on the Google Play version for Android, and the two sync with each other as well.
 
 ## When you need it {/* #when */}
 
@@ -23,7 +23,20 @@ The F-Droid version doesn't have TigerSync's sync features. See [The F-Droid ver
 
 ## What is synced {/* #what */}
 
-Each of these types of data has its own switch, so you can keep only the parts you want to sync. Every switch **is on by default**.
+Each type of data under **Synced content** has its own switch, so you can keep only the parts you want to sync. Every switch **is on by default**.
+
+<Platform is="ios mac">
+
+| Switch | Data it syncs |
+|---|---|
+| Class table | The courses of every semester: course codes, names, teachers, credits, classrooms and class times, including the courses you added or deleted by hand, the color of each course, and the course names you changed |
+| Assignments | Your assignment list (including descriptions and submission status), and the assignments you ignored |
+
+**Assignments** syncs together with **Class table**. While **Class table** is off, the **Assignments** switch is hidden and assignments no longer sync. When you turn **Class table** on again, your earlier choice comes back.
+
+</Platform>
+
+<Platform is="android fdroid">
 
 | Switch | Data it syncs |
 |---|---|
@@ -31,20 +44,16 @@ Each of these types of data has its own switch, so you can keep only the parts y
 | All courses | The class table of every semester: course codes, names, teachers, credits, classrooms and class times, including the courses you added or deleted by hand |
 | Course colours | The color you chose for each course |
 | Custom course names | The course names you changed |
-| Assignment due reminders | Whether reminders are on, and how long before the due time they come |
-| Live Activity or Live Updates | Which situations to show, and how early to show them |
+| Assignment due reminder settings | Whether reminders are on, and how long before the due time they come |
+| Live Updates settings | Which situations to show, and how early to show them |
 
 **Course colours** turns on and off together with **All courses**, because without synced courses there is nothing to apply the colors to. Ignoring all assignments of a course syncs only when both **Assignments** and **All courses** are on.
-
-<Platform is="mac">
-
-On the Mac, **Synced content** has only the three class table switches. Assignment marks have no switch of their own and sync along with **Sync course information**.
 
 </Platform>
 
 <Platform is="android">
 
-On Android, the phone itself sends due reminders and Live Updates, so these two switches are called **Assignment due reminder settings** and **Live Updates settings**. They only decide whether the **settings** match your other devices. If you turn them off, reminders still go off as usual.
+On Android, the phone itself sends due reminders and Live Updates, so **Assignment due reminder settings** and **Live Updates settings** only decide whether the **settings** match your other devices. If you turn them off, reminders still go off as usual.
 
 </Platform>
 
@@ -59,6 +68,7 @@ Some smaller pieces of data have no switch of their own and sync whenever TigerS
 
 Apple devices also sync these:
 
+- Your settings for due reminders and Live Activities, such as how early a reminder comes (not on the Mac)
 - Club events you ignored
 - The layout of Home and the tab bar (between iPhone and iPad, not the Mac)
 - Class table display settings, such as whether to show classrooms and the course name size
@@ -116,14 +126,18 @@ Each device has its own switches. If you turn sync off on your phone, your Mac k
 
 <Platform is="ios">
 
-When you turn off **Sync course information**, due reminders and Live Activities on this device stop too. Their two rows in Settings are dimmed and say "Turn on TigerSync first".
+When you turn off **Sync course information**, due reminders and Live Activities on this device stop too.
 
 Turning off only some items under **Synced content** can also disable other features. The server sends both due reminders and Live Activities, and without the data it doesn't know when to send them:
 
 | Turn off | What this device stops uploading | What stops working |
 |---|---|---|
-| All courses | Your class table | Due reminders, Live Activities |
+| Class table | Your class table, assignment list and marks | Due reminders, Live Activities |
 | Assignments | Your assignment list and marks | Due reminders, the assignment countdown in Live Activities |
+
+If you are using a feature that would stop, TigerDuck asks before it turns the switch off. For example, it asks "Turn off Assignments?" and says "Assignment due reminders will stop working."
+
+It works the other way round as well. When you turn on due reminders, Live Activities or their assignment countdown and the sync they need is off, TigerDuck asks "Turn on Assignment due reminders?" and lists what will be turned on with it. Tap **Turn on** to turn on everything at once.
 
 </Platform>
 
@@ -185,7 +199,7 @@ The [privacy policy](https://tigerduck.app/privacy-policy) has the full list and
 
 **Due reminders and Live Activities** have to appear at an exact time, such as ten minutes before class. iOS doesn't let apps update themselves on a schedule in the background, so the only way is for the server to send a push notification at that time. To work out the times, the server needs to know your class table and assignments first.
 
-Reminders are sent to each device separately, so **every iPhone or iPad that should get reminders needs TigerSync turned on**. Both features need **All courses** under **Synced content**. Due reminders and the assignment countdown in Live Activities also need **Assignments**. [Notifications](./notifications.mdx#assignments) lists the exact conditions.
+Reminders are sent to each device separately, so **every iPhone or iPad that should get reminders needs TigerSync turned on**. Both features need **Class table** under **Synced content**. Due reminders and the assignment countdown in Live Activities also need **Assignments**. [Notifications](./notifications.mdx#assignments) lists the exact conditions.
 
 </Platform>
 
@@ -203,7 +217,7 @@ TigerDuck on the Mac doesn't send notifications, so there are no reminders that 
 
 <Platform is="ios mac">
 
-The class table that **pen pals** see comes from the synced copy on the server, not directly from your device. You and your pen pal each need at least one device with **Sync course information** and **All courses** on. If either of you turns them off, sharing pauses. While it is paused, the name stays in the list, and sharing resumes when sync is turned on again.
+The class table that **pen pals** see comes from the synced copy on the server, not directly from your device. You and your pen pal each need at least one device with **Sync course information** and **Class table** on. If either of you turns them off, sharing pauses. While it is paused, the name stays in the list, and sharing resumes when sync is turned on again.
 
 </Platform>
 
@@ -227,28 +241,30 @@ The layout of Home and the tab bar are exceptions. Each is replaced as a whole, 
 
 </Platform>
 
-### "Sync Conflict" when you turn sync back on {/* #conflict */}
+### "Sync conflict" when you turn sync back on {/* #conflict */}
 
-If you turn off a type of data for a while and then turn it on again, this device and the server may no longer have the same content. TigerDuck doesn't know which copy you want, so it shows "Sync Conflict" and lists the differences, such as "Courses: 2 local-only, 1 server-only" (2 courses only on this device, 1 only on the server) or "Course colours: different on server".
+If you turn off a type of data for a while and then turn it on again, this device and the server may no longer have the same content. TigerDuck doesn't know which copy you want, so it shows "Sync conflict" and lists the differences, such as "Courses: 2 local-only, 1 server-only" (2 courses only on this device, 1 only on the server) or "Course colours: different on server".
 
 | Option | Result |
 |---|---|
-| Use Server | This device switches to the server's content, and changes on this device that haven't been sent are discarded |
-| Use Local | This device's content replaces what is on the server, and your other devices change to match later |
+| Use server | This device switches to the server's content, and changes on this device that haven't been sent are discarded |
+| Use local | This device's content replaces what is on the server, and your other devices change to match later |
 
 Only the types in the list are affected. For example, if the window only says that course colors are different, your courses and assignments don't change. Until you choose, changes to these types aren't sent, and the server's content doesn't overwrite them either.
 
 :::tip[If you don't know which to choose]
 
-If you have been making changes on the other device lately, choose **Use Server**. If you tidied up your class table on this one a moment ago, choose **Use Local**.
+If you have been making changes on the other device lately, choose **Use server**. If you tidied up your class table on this one a moment ago, choose **Use local**.
 
 :::
 
 If the server or this device has no courses at all, there are no two copies of your courses to compare, so the app doesn't ask about them.
 
-### Two different marks on the same assignment {/* #marks-conflict */}
+<Platform is="android fdroid">
 
-The other kind of "Sync Conflict" is only about assignments: the same assignment is marked as complete on this device but ignored on the server. The window lists the assignment's name and the mark on each side, such as "Local: Completed → Server: Ignored". Here too, choose **Use Server** or **Use Local**.
+The other kind of "Sync conflict" is only about assignments: the same assignment is marked as complete on this device but ignored on the server. The window lists the assignment's name and the mark on each side, such as "Local: Completed → Server: Ignored". Here too, choose **Use server** or **Use local**.
+
+</Platform>
 
 ## How your data is protected {/* #security */}
 
@@ -301,7 +317,7 @@ Library and School Mail have their own accounts and stay signed in when you sign
 
 ### Delete your account {/* #delete-account */}
 
-The app has no button that deletes your account directly. **Delete Account** at the bottom of **Settings** > **TigerSync** opens [a page that explains how to delete your account](https://tigerduck.app/delete-account). Follow these steps in order:
+The app has no button that deletes your account directly. **Delete account** at the bottom of **Settings** > **TigerSync** opens [a page that explains how to delete your account](https://tigerduck.app/delete-account). Follow these steps in order:
 
 :::steps
 
@@ -358,9 +374,9 @@ When you sign in to the school system, the F-Droid version also sends your stude
 Check these things in order:
 
 - Both devices are signed in with the same student ID
-- Both devices have **Sync course information** and **Synced content** > **All courses** on
+- Both devices have **Sync course information** on, and **Class table** (**All courses** on Android) under **Synced content**
 - You have opened TigerDuck on both devices, and both can connect to the internet
-- There is no "Sync Conflict" that you haven't answered yet
+- There is no "Sync conflict" that you haven't answered yet
 
 <Platform is="ios mac">
 
@@ -376,9 +392,9 @@ TigerSync uses your student ID to tell which devices belong to the same person. 
 
 :::
 
-:::qa[What if I chose "Use Server" or "Use Local" by mistake?]
+:::qa[What if I chose "Use server" or "Use local" by mistake?]
 
-There is no button to undo this choice. If you chose **Use Server**, the colors, course names and marks that were on this device have been replaced. If you chose **Use Local**, the ones on the server and your other devices have been replaced. Courses that are in the school's course selection system come back after the class table updates, but you have to set up the courses you added, the colors and the course names again.
+There is no button to undo this choice. If you chose **Use server**, the colors, course names and marks that were on this device have been replaced. If you chose **Use local**, the ones on the server and your other devices have been replaced. Courses that are in the school's course selection system come back after the class table updates, but you have to set up the courses you added, the colors and the course names again.
 
 :::
 

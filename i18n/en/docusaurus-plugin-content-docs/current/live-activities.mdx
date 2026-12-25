@@ -2,7 +2,7 @@
 title: Live Activities and Live Updates
 description: The countdown that appears by itself for classes and for assignments that are almost due. Where it shows up, what has to be turned on, and what to check when it doesn't appear.
 platforms: [ios, android, fdroid]
-source: 5aa889f02c5a
+source: 358c2aee0b88
 ---
 
 When a class is about to start, a countdown appears on your phone by itself, with the classroom and how many minutes are left. Once the class starts, it changes to a countdown to the end of the class. It also appears when an assignment is almost due, to tell you how long you have left to submit it.
@@ -102,7 +102,7 @@ It disappears by itself when the time is up. In these cases it disappears early,
 
 - Today is a holiday, or the semester hasn't started (except on a day you marked in [Calendar](./calendar.mdx) as having class as usual)
 - The class is cancelled
-- You have submitted the assignment, ignored it, or marked it as complete
+- You have submitted the assignment or ignored it
 
 <Platform is="ios">
 
@@ -226,7 +226,7 @@ Live Activities need all of these. If one is missing, they don't appear:
 | Requirement | Where | Default |
 |---|---|---|
 | **Sync course information** | **Settings** > **TigerSync** | On |
-| **All courses** | **Settings** > **TigerSync** > **Synced content** | On |
+| **Class table** | **Settings** > **TigerSync** > **Synced content** | On |
 | **Assignments** (only needed for assignment countdowns) | **Settings** > **TigerSync** > **Synced content** | On |
 | **Enable Live Activity** | **Settings** > **Notifications** > **Live Activity** | On |
 | The system permission for Live Activities | Check it in **Settings** > **Notifications** > **Notification permission settings** | On |
@@ -235,7 +235,7 @@ Live Activities need all of these. If one is missing, they don't appear:
 
 1. **Check that TigerSync is on**
 
-   Go to **Settings** > **TigerSync** and turn on **Sync course information**. While this switch is off, **Live Activity** under **Notifications** is grayed out and says "Turn on TigerSync first".
+   Go to **Settings** > **TigerSync** and turn on **Sync course information**. While this switch or **Class table** is off, tap **Live Activity** under **Notifications**, and TigerDuck asks whether to turn them on together.
 
 2. **Turn on Enable Live Activity**
 
@@ -332,7 +332,7 @@ iOS doesn't let apps update data on a schedule in the background. While TigerDuc
 
 :::
 
-This is also why **Sync course information** and **All courses** have to be on. When you turn off **Sync course information**, the app asks the server to cancel every Live Activity that hasn't been sent yet, and any that are showing are put away too. Your **Enable Live Activity** setting isn't changed, so everything goes back to how it was when you turn TigerSync on again.
+This is also why **Sync course information** and **Class table** have to be on. When you turn off **Sync course information**, the app asks the server to cancel every Live Activity that hasn't been sent yet, and any that are showing are put away too. Your **Enable Live Activity** setting isn't changed, so everything goes back to how it was when you turn TigerSync on again.
 
 :::warning[If you don't open TigerDuck for more than two days]
 
@@ -378,7 +378,7 @@ Everything is in **Settings** > **Notifications** > **Live Activity**.
 | **Assignment** | On | Counts down before the deadline |
 | **Assignment warning** | 8 hours | How long before the deadline it appears, from 1 to 8 hours |
 | The time for **Class starting soon** | 1 hour | How long before class it appears, from 5 minutes to 4 hours |
-| **Reset to defaults** | | Changes the scenarios and times back to the defaults above |
+| **Reset to default** | | Changes the scenarios and times back to the defaults above |
 
 **Settings** > **Appearance** > **Gradient usage** also has **Gradient in Live Activities**, which is off by default. It only has an effect when your accent color is a gradient.
 
@@ -454,9 +454,9 @@ First check whether it should appear at all: today may be a holiday, the class m
 
 :::steps
 
-1. **Check Sync course information and All courses**
+1. **Check Sync course information and Class table**
 
-   Both **Sync course information** in **Settings** > **TigerSync** and **All courses** in **Synced content** have to be on. Signing out of the school system also turns off **Sync course information**, and it **doesn't turn on by itself when you sign in again**. You have to turn it on yourself.
+   Both **Sync course information** in **Settings** > **TigerSync** and **Class table** in **Synced content** have to be on. Signing out of the school system also turns off **Sync course information**, and it **doesn't turn on by itself when you sign in again**. You have to turn it on yourself.
 
 2. **Check the main switch and the scenarios**
 
