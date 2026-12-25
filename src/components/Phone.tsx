@@ -60,8 +60,8 @@ const COVER_MS = 200;
 /**
  * The simulator, on `screen`. It runs while it is in view.
  *
- * It opens another screen by going there from Home, a tap at a time. The screen fades out before that
- * and comes back once the simulator says `ready`.
+ * It cuts from one screen to the next, with an empty one in between. So the screen fades out before it is
+ * told of another one, and comes back once the simulator says `ready`.
  */
 function Phone({screen, asked, onEscape}: {screen: string; asked?: Preview; onEscape?: () => void}): ReactNode {
   const {colorMode} = useColorMode();

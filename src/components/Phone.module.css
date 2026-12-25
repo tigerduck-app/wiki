@@ -28,8 +28,7 @@
   background: #f2f2f7;
   border-radius: calc(100% * 57 / 402) / calc(100% * 57 / 874);
   opacity: 0;
-  /* Out again a moment later: a sheet may still be coming up. */
-  transition: opacity 0.4s ease 0.15s;
+  transition: opacity 0.4s ease;
   pointer-events: none;
 }
 
