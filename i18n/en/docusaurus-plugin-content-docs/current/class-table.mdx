@@ -1,7 +1,7 @@
 ---
 title: Class table
 description: Which systems TigerDuck's class table comes from, why it connects to them, and how to edit, switch, and export class tables.
-source: 06a0938dc0ea
+source: 190235f3406e
 ---
 
 After you sign in to the school system, TigerDuck automatically builds your class table for this semester and every past one. You can rename courses, change their colors, add courses you'd like to sit in on, put club activities on the same table, or export the whole class table to another calendar.
@@ -395,6 +395,12 @@ These options are under **Class table** in **Settings** > **General**.
 | Outline required courses | Off | Puts an outline around required courses |
 | Show all periods | Off | Also lists the periods when you have no class |
 
+<Platform is="ios mac">
+
+**Show withdrawn courses** is off by default. When you turn it on, courses you dropped through late withdrawal (二次退選) stay on the class table in gray, marked **Withdrew**. In periods that another course or a club event takes, the other course or event is shown instead.
+
+</Platform>
+
 <Platform is="ios android fdroid">
 
 **Pin today's courses** is off by default. When you turn it on, the courses you have today are listed above the class table. If long course names take up several lines, or the text is too small to read, adjust **Course name size**.
@@ -431,7 +437,7 @@ Yes. NTU System courses from past semesters come from the grades system and appe
 
 :::qa[Does a course stay on my class table after a late withdrawal (二次退選)?]
 
-No. Once the school's system marks the course as withdrawn, updating the class table removes it.
+Not by default. Once the school's system marks the course as withdrawn, updating the class table removes it. To keep it, turn on [Show withdrawn courses](#settings).
 
 :::
 

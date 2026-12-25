@@ -4,7 +4,7 @@ The user pages describe released apps. After a release, compare the new tag with
 
 | Source | Version |
 |---|---|
-| tigerduck-app | v4.2.14 |
+| tigerduck-app | v4.2.15 |
 | tigerduck-app-android | v4.1.1 |
 | tigerduck-backend | `dev` at 54f85cb1 (4.20.0) |
 | Privacy policy, tigerduck-web | `main` at a9bf022 |
