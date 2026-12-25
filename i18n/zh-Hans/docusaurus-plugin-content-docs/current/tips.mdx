@@ -1,7 +1,7 @@
 ---
 title: 你可能不知道
 description: 二十个藏在长按、连点和设置里的 TigerDuck 功能。
-source: f8f5e2377639
+source: bb1fbc5d9ee0
 ---
 
 TigerDuck 有很多功能藏在长按、连点和设置里。这里挑了二十个，每一个都有链接可以看完整的说明。
@@ -226,7 +226,13 @@ Mac 目前不能导出课表，请在手机上操作。
 
 ### 滑一下就能整理作业 {/* #swipe */}
 
-<Platform is="ios android fdroid">
+<Platform is="ios">
+
+有些作业交的是纸质版，Moodle 不会知道你已经交了。在首页的作业列表向左滑，就会忽略那份作业，不再提醒你。
+
+</Platform>
+
+<Platform is="android fdroid">
 
 有些作业交的是纸质版，Moodle 不会知道你已经交了。在首页的作业列表向右滑，就会标示为完成；向左滑是忽略。两种都不会再提醒你。
 
@@ -234,11 +240,11 @@ Mac 目前不能导出课表，请在手机上操作。
 
 <Platform is="mac">
 
-有些作业交的是纸质版，Moodle 不会知道你已经交了。在作业上右键点击，就能标记为完成或忽略。
+有些作业交的是纸质版，Moodle 不会知道你已经交了。在作业上右键点击，选“忽略”，就会离开未完成的列表。
 
 </Platform>
 
-完整说明：[标示为完成和忽略](./assignments.mdx#marks)
+完整说明：[整理作业列表](./assignments.mdx#marks)
 
 ### 找出一起修过课的同学 {/* #common-courses */}
 

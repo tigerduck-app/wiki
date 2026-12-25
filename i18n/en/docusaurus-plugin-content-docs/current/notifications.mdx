@@ -2,7 +2,7 @@
 title: Notifications
 description: Which notifications TigerDuck sends, who sends them, where to turn them on or off, and what to check when a reminder doesn't arrive.
 platforms: [ios, android, fdroid]
-source: 171b072c4d58
+source: 1146ef3e4c81
 ---
 
 TigerDuck notifies you when an assignment is almost due, when the school posts an announcement you care about, or when new mail arrives.
@@ -197,8 +197,9 @@ By default, you get at most six reminders for one assignment. If you usually sub
 TigerDuck's server schedules and sends the reminders, because iOS doesn't let an app update itself on a timetable in the background. So this device has to meet all of these conditions:
 
 - **Sync course information** is on in **Settings** > **TigerSync**
-- **All courses** and **Assignments** are on in **Synced content**, so that the server knows which courses you take and what assignments you have
-- **Assignment due reminders** is on in **Synced content**
+- **Class table** and **Assignments** are on in **Synced content**, so that the server knows which courses you take and what assignments you have
+
+If one of them is missing, tap **Assignment due reminders** in **Settings** > **Notifications**, and TigerDuck asks whether to turn them on together.
 
 Reminders are marked as Time Sensitive notifications, so they reach you even when you use a Focus or Scheduled Summary. Once the deadline passes, any reminders still in Notification Center are removed automatically.
 
@@ -223,7 +224,7 @@ The reminder switch and times sync to your other devices through [TigerSync](./t
 You get no more reminders for an assignment if any one of these is true:
 
 - You submitted it on Moodle. For a group assignment, a submission by another member of your group counts too
-- You marked it as complete in TigerDuck, or ignored it
+- You ignored it in TigerDuck, or marked it as complete on Android
 - You ignored all assignments in that course
 - Moodle no longer accepts submissions for it
 - Due reminders are off
@@ -337,9 +338,9 @@ When the app isn't open, TigerDuck checks about every 15 minutes. This needs the
 
 The switch is in **Settings** > **Notifications** > **New mail notifications**. It's on by default after you sign in to School Mail. When more than 5 new emails arrive at once, they're combined into one notification that tells you how many there are.
 
-:::info[If you get "School mail sign-in failed"]
+:::info[If you get "School Mail sign-in failed"]
 
-If you've changed your password, the school's mail server refuses the sign-in. TigerDuck notifies you with "School mail sign-in failed", then **stops checking for new mail**. If it kept trying the wrong password, the school might lock your account, and you couldn't even use campus Wi-Fi. To start the checks again, open TigerDuck and sign in to School Mail with your new password.
+If you've changed your password, the school's mail server refuses the sign-in. TigerDuck notifies you with "School Mail sign-in failed", then **stops checking for new mail**. If it kept trying the wrong password, the school might lock your account, and you couldn't even use campus Wi-Fi. To start the checks again, open TigerDuck and sign in to School Mail with your new password.
 
 :::
 
@@ -445,7 +446,7 @@ Android splits TigerDuck's notifications into several channels. You can set the 
 |---|---|
 | Assignment due reminders | Reminders when an assignment is almost due |
 | School bulletins | Announcements that match your rules |
-| School mail | New mail |
+| School Mail | New mail |
 | Live Updates | Countdown cards for classes and assignments |
 | Server notifications (sound), Server notifications (silent) | Extra notifications from the developers |
 | System notifications | Account and sync problems |
@@ -484,7 +485,7 @@ Check these in order:
 
    It's in **Settings** > **TigerSync**. After you sign out and sign in again, it's off, and you have to turn it on yourself.
 
-2. **Make sure All courses, Assignments, and Assignment due reminders are all on in Synced content**
+2. **Make sure Class table and Assignments are both on in Synced content**
 
 3. **Check whether TigerSync status shows an error**
 
@@ -496,7 +497,7 @@ Check these in order:
 
 :::
 
-If all of these are fine, the reminder may have been canceled during the [check before sending](#assignment-check). For example, the assignment was already marked as complete, or Moodle couldn't be reached at that moment.
+If all of these are fine, the reminder may have been canceled during the [check before sending](#assignment-check). For example, you had already ignored the assignment, or Moodle couldn't be reached at that moment.
 
 </Platform>
 
@@ -578,7 +579,7 @@ First check on Moodle whether the assignment's status is "Submitted". An assignm
 
 :::qa[I also get reminders for assignments that don't need a file. What can I do?]
 
-Some assignments are only there for the teacher to record grades, so there was never anything to upload. Mark the assignment as complete or ignore it, and you won't be reminded again.
+Some assignments are only there for the teacher to record grades, so there was never anything to upload. Ignore the assignment, and you won't be reminded again.
 
 :::
 

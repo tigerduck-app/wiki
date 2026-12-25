@@ -2,7 +2,7 @@
 title: School Mail
 description: "Read and send school mail in TigerDuck: how to sign in, search, and organize your mail, and why new mail notifications can come late."
 platforms: [ios, android, fdroid]
-source: 19b970d58e88
+source: b06244f7969b
 ---
 
 You can read, answer, and organize your school mail (Mail2000) right in TigerDuck. After you sign in, your phone notifies you when new mail arrives.
@@ -15,7 +15,7 @@ You can read, answer, and organize your school mail (Mail2000) right in TigerDuc
 
 1. **Open the Mail tab**
 
-   If you haven't signed in yet, you see **Sign in to school mail** here. You can also sign in from **Settings** > **Account** > **School mail**.
+   If you haven't signed in yet, you see **Sign in to School Mail** here. You can also sign in from **Settings** > **Account** > **School Mail**.
 
 2. **Check the student ID and password**
 
@@ -114,7 +114,7 @@ Attachments are listed at the very bottom of the email.
 
 <Platform is="ios">
 
-Tap the eye icon to preview an attachment directly. Tap **Share or Save** to save it to **Files** or send it to another app.
+Tap the eye icon to preview an attachment directly. Tap **Share or save** to save it to **Files** or send it to another app.
 
 </Platform>
 
@@ -197,7 +197,7 @@ When a teacher writes back to your whole group and you choose **Reply**, only th
 
 <Platform is="ios">
 
-With **Attach file**, you can choose files, and you can also choose photos.
+Use **Attach file** to choose files, and **Attach photo** to choose photos.
 
 </Platform>
 
@@ -256,6 +256,8 @@ You can handle mail right in the list, without opening it.
 | Swipe left all the way | Deletes the email directly |
 
 **More actions** has reply, forward, and **Move to…**.
+
+You can mark mail as read without a connection too. TigerDuck remembers it and tells the school's server once you're back online.
 
 </Platform>
 
@@ -380,13 +382,19 @@ You delete only the copies on your phone here. All your mail is still on the sch
 
 ## Sign out of School Mail {/* #sign-out */}
 
-Go to **Settings** > **Account**, and tap **Sign out** next to **School mail**.
+Go to **Settings** > **Account**, and tap **Sign out** next to **School Mail**.
 
-:::warning[You aren't asked to confirm when you sign out]
+:::warning[Signing out clears this data]
 
-One tap signs you out. It also deletes your mail password, downloaded mail and attachments, the name shown to recipients, and the mute rules you set from this device. After you sign in again, you have to set these up once more.
+Signing out deletes your mail password, downloaded mail and attachments, the name shown to recipients, and the mute rules you set from this device. After you sign in again, you have to set these up once more.
 
 Mail on the school's server **isn't deleted**. It appears again after you sign in.
+
+<Platform is="android fdroid">
+
+The app doesn't ask you to confirm when you sign out.
+
+</Platform>
 
 :::
 
@@ -395,7 +403,7 @@ Mail on the school's server **isn't deleted**. It appears again after you sign i
 | What you see | What to do |
 |---|---|
 | Wrong student ID or password | Check your password in the web version of your mailbox, and don't keep trying |
-| School mail sign-in failed. Sign in again. | The school no longer accepts your old password. Sign in again with your current one |
+| School Mail sign-in failed. Sign in again. | The school no longer accepts your old password. Sign in again with your current one |
 | Can't reach the mail server | Check your phone's network. The school's server may also be down for a while |
 | The mail server is busy. Try again later. | Wait a few minutes, then pull down to update |
 | Couldn't verify the mail server's certificate. This network may not be safe. | Change to another network, for example from public Wi-Fi to mobile data |

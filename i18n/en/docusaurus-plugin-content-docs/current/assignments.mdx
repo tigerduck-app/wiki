@@ -1,7 +1,7 @@
 ---
 title: Assignments and Moodle
 description: How TigerDuck gets your assignments from Moodle, how it organizes the list, and how to read a course's announcements, materials, grades, members and forums.
-source: 95a99b6731c0
+source: acc55e364c7b
 ---
 
 After you sign in to the school system, TigerDuck gathers the Moodle assignments of all your courses this semester into one list, sorted by due time. Open an assignment to see its description, attachments, submission status and the teacher's feedback. Open a course to see its announcements, materials and grades on Moodle.
@@ -58,7 +58,7 @@ When you sign in, the app sends your Moodle access token to TigerDuck's server. 
 
 On iPhone and iPad, assignment reminders depend on the server too. iOS doesn't let apps update their data in the background on a schedule. If your phone scheduled the reminders itself, they would only know what was there the last time you opened the app, and you would get no reminder for assignments the teacher added later. So the server checks Moodle instead, and sends you a push notification.
 
-Before it sends a reminder, the server asks Moodle once more. You don't get reminders for assignments that you have submitted, marked as complete or ignored. If the deadline has been extended, the reminder follows the new deadline.
+Before it sends a reminder, the server asks Moodle once more. You don't get reminders for assignments that you have submitted or ignored. If the deadline has been extended, the reminder follows the new deadline.
 
 </Platform>
 
@@ -83,7 +83,7 @@ However, when you sign in, the app still sends your student ID, your Moodle acce
 | Your school system password | Only on your device, encrypted. It is **never sent to TigerDuck's server** |
 | Student ID, name, Moodle token | Your device and TigerDuck's server. The token is encrypted in both places |
 | Assignment list, descriptions, submission status | Your device, and also the server while TigerSync is on |
-| Which assignments you marked as complete or ignored | Your device, and also the server while TigerSync is on |
+| Your marks, such as which assignments you ignored | Your device, and also the server while TigerSync is on |
 
 Once Moodle stops accepting a token, the server marks it as invalid and stops getting your assignments. After you sign out on all your devices, the server deletes the token. When none of your devices syncs assignments any more, the server also deletes the assignment list and your marks. To learn more, read about [turning off TigerSync](./tigersync.mdx#switch). Other details are in the [Privacy Policy](https://tigerduck.app/privacy-policy).
 
@@ -103,7 +103,7 @@ Go to **Settings** > **TigerSync** and turn off **Sync course information**. You
 
 :::info[If you don't want the server to store your assignments]
 
-Go to **Settings** > **TigerSync** and turn off **Sync course information**. Your assignments are then no longer synced to the server. The app still gets them directly from Moodle and the list updates as usual. The only difference is that assignments you mark as complete or ignore no longer sync to your other devices.
+Go to **Settings** > **TigerSync** and turn off **Sync course information**. Your assignments are then no longer synced to the server. The app still gets them directly from Moodle and the list updates as usual. The only difference is that your marks no longer sync to your other devices.
 
 :::
 
@@ -115,7 +115,7 @@ At the top of the list, you can switch which assignments to show:
 
 | Filter | What it lists |
 |---|---|
-| Incomplete | Assignments you haven't submitted, marked as complete or ignored, with the earliest due at the top |
+| Incomplete | Assignments you haven't submitted or ignored, with the earliest due at the top |
 | All | This semester's assignments, including submitted ones. Those not yet due come first, and those past due come after |
 | Ignored | Assignments you ignored. This option appears only after you have ignored at least one |
 
@@ -133,7 +133,7 @@ If you see **Overdue**, you still have a chance to submit, so go to Moodle and h
 
 <Platform is="ios">
 
-On iPhone and iPad, the color of the time on Home shows the status: green is submitted, orange is submitted late, red is overdue, bold red means submissions are closed, and gray is ignored. An asterisk (\*) after the time means that you set this status yourself and Moodle has no submission record yet.
+On iPhone and iPad, the color of the time on Home shows the status: green is submitted, orange is submitted late, red is overdue, bold red means submissions are closed, and gray with an asterisk (\*) is an assignment you ignored.
 
 </Platform>
 
@@ -155,7 +155,7 @@ By default, the list shows only how much time is left before the deadline. To se
 
 <Platform is="ios mac">
 
-Until the grade is out, an item past its due time may show **Overdue**. If you are sure that you don't need to submit it on Moodle, mark it as complete.
+Until the grade is out, an item past its due time may show **Overdue**. If you are sure that you don't need to submit it on Moodle, ignore it.
 
 </Platform>
 
@@ -201,11 +201,17 @@ The Mac app has no assignment page. When you click an assignment, its Moodle pag
 
 </Platform>
 
-## Mark as complete or ignore {/* #marks */}
+## Clear assignments from the list {/* #marks */}
 
-Moodle doesn't know that you have finished some assignments, such as those you hand in on paper, email to the teacher or complete in class. There are also assignments you never plan to submit. Mark them, so that the list stops reminding you about things you have already dealt with.
+Moodle doesn't know that you have finished some assignments, such as those you hand in on paper, email to the teacher or complete in class. There are also assignments you never plan to submit.
 
-<Platform is="ios android fdroid">
+<Platform is="ios">
+
+Swipe left on an assignment in the list on Home to ignore it. Swipe again to undo this. You can also touch and hold an assignment to open a menu. It has **Ignore** as well, and you can also choose **Open in Moodle** or ignore all assignments of the course at once.
+
+</Platform>
+
+<Platform is="android fdroid">
 
 Swipe on an assignment in the list on Home:
 
@@ -217,17 +223,40 @@ Swipe on an assignment in the list on Home:
 
 </Platform>
 
-<Platform is="ios">
-
-You can also touch and hold an assignment to open a menu. It has **Mark as complete** and **Ignore** as well, and you can also choose **Open in Moodle** or ignore all assignments of the course at once.
-
-</Platform>
-
 <Platform is="mac">
 
-Right-click an assignment and choose **Mark complete** or **Ignore**. To undo this, right-click the same assignment and choose **Undo mark as complete** or **Undo ignore**.
+Right-click an assignment and choose **Ignore**. To undo this, right-click the same assignment and choose **Undo ignore**.
 
 </Platform>
+
+<Platform is="ios mac">
+
+An assignment you ignore leaves **Incomplete**:
+
+| | After you ignore it |
+|---|---|
+| Where to find it | **Ignored** or **All** |
+| Book icon on the class table (phone and tablet) | No longer counted |
+| Due reminders and the lock screen countdown | Stop |
+| Due date on the calendar | Stays |
+
+You don't need to ignore assignments that you have already submitted on Moodle.
+
+:::danger[Ignoring is not submitting]
+
+Ignoring an assignment exists only in TigerDuck. It **doesn't change anything on Moodle**, and your teacher can't see it. You get no more reminders even if you haven't actually submitted it, so make sure that you really don't need to submit it any more.
+
+:::
+
+:::info[Assignments you marked as complete before]
+
+iPhone, iPad and Mac no longer have **Mark as complete**, and the assignments you marked before are now ignored. Assignments you mark as complete on Android also appear as ignored here once they sync.
+
+:::
+
+</Platform>
+
+<Platform is="android fdroid">
 
 Both marks take the assignment out of **Incomplete** and stop its due reminders. The difference is where you find it afterward:
 
@@ -246,6 +275,8 @@ An assignment can have only one mark. When you add a new one, the old one is rem
 Both marks exist only in TigerDuck. They **don't change anything on Moodle**, and your teacher can't see them. After you mark an assignment as complete, you get no more reminders even if you haven't actually submitted it, so make sure that you really have before you mark it.
 
 :::
+
+</Platform>
 
 ### Ignore all assignments of a course {/* #ignore-course */}
 
@@ -269,7 +300,7 @@ Right-click the course on the class table and choose **Ignore all course assignm
 
 </Platform>
 
-While a course is ignored, the class table shows a crossed-out book icon for it, and you can't mark its assignments one by one. After you stop ignoring the course, each assignment goes back to how it was. Assignments that you ignored or marked as complete individually keep their marks.
+While a course is ignored, the class table shows a crossed-out book icon for it, and you can't mark its assignments one by one. After you stop ignoring the course, each assignment goes back to how it was. Assignments that you marked individually keep their marks.
 
 <Platform is="ios mac android">
 
@@ -360,7 +391,13 @@ Materials are listed by section, the way the teacher arranged them on Moodle. If
 
 Tap a file to download and open it. Tap it again partway through to stop the download. Downloaded files stay on your device. A file is downloaded again only when the teacher replaces it with a new version. When you open a file in TigerDuck, Moodle also records that you viewed it.
 
-<Platform is="ios android fdroid">
+<Platform is="ios">
+
+Touch and hold a file to share it with another app or choose **Open in Moodle**. A file you have downloaded also has **Delete cached file**, which deletes only this file. Tap the file to download it again.
+
+</Platform>
+
+<Platform is="android fdroid">
 
 Touch and hold a file to share it with another app or choose **Open in Moodle**.
 
@@ -368,7 +405,7 @@ Touch and hold a file to share it with another app or choose **Open in Moodle**.
 
 <Platform is="mac">
 
-Right-click a file to share it with another app or choose **Open in Moodle**. You can also drag a downloaded file from the list straight to Finder or another app.
+Right-click a file to share it with another app or choose **Open in Moodle**. A file you have downloaded also has **Delete cached file**, which deletes only this file, and you can drag it from the list straight to Finder or another app.
 
 </Platform>
 
@@ -614,7 +651,7 @@ No. You have to edit or resubmit it on Moodle. Whether you can change it depends
 
 :::qa[Can my teacher see that I ignored an assignment?]
 
-No. Marking as complete and ignoring exist only in TigerDuck and are never sent to Moodle. However, Moodle does keep a record that you opened announcements and materials, just as it does when you use the website.
+No. Ignoring exists only in TigerDuck and is never sent to Moodle. However, Moodle does keep a record that you opened announcements and materials, just as it does when you use the website.
 
 :::
 
@@ -628,7 +665,7 @@ Yes. The app gets assignments directly from Moodle. But on iPhone and iPad, assi
 
 <Platform is="mac android">
 
-Yes. The app gets assignments directly from Moodle. The only difference is that assignments you mark as complete or ignore no longer sync to your other devices.
+Yes. The app gets assignments directly from Moodle. The only difference is that your marks no longer sync to your other devices.
 
 </Platform>
 
