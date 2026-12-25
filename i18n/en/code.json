@@ -18,10 +18,13 @@
     "message": "TigerDuck simulator"
   },
   "simulator.start": {
-    "message": "Try it"
+    "message": "Preview"
   },
   "simulator.close": {
     "message": "Close"
+  },
+  "theme.TOCCollapsible.toggleButtonLabel": {
+    "message": "On this page"
   },
   "simulator.iphone": {
     "message": "Shown on iPhone"

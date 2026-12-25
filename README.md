@@ -43,7 +43,7 @@ bun run screens                 # check that the simulator has every screen of s
 - Take every statement from the released apps' code, not from their READMEs. Leave out what is only on `dev`, and a reason nobody confirmed. Quote labels as `zh-Hant.json` in [app-translation](https://github.com/tigerduck-app/app-translation) has them.
 - Put steps that differ in `<Platform is="ios mac android fdroid">`, naming the platforms they are for, with its content on lines of its own. Keep headings outside: the table of contents lists them on every platform.
 - When a platform lacks the whole feature, leave it out of the page's `platforms` front matter, and the page says so.
-- The phone beside a page follows the section being read. Its screens are in `src/screens.ts`, by page and heading id. On a narrow window a button beside each of those headings opens it.
+- The phone beside a page opens on the page's screen, and a button beside a heading shows the section's. The screens are in `src/screens.ts`, by page and heading id. On a narrow window the button opens the phone over the page.
 - `<Simulator screen="library" alt="..." />` at the top of a page is a picture from `static/img/screens/` that opens the phone on a narrow window.
 - Put what a reader must not miss in a notice with a title of its own: `:::tip[預設密碼是身分證字號]`, or `info`, `warning` and `danger`. `:::steps` around a numbered list draws the steps on a line, and `:::qa[問題]` makes a question card whose answer starts hidden.
 - A new page gets a card on the overview: `<Card screen="library">` with a picture from `static/img/screens/`, whose part to show is in `DETAILS`, or `<Card icon="bell">` when the simulator cannot show the feature. Do not make a picture up.

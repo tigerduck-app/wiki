@@ -35,6 +35,11 @@
   :global(.row):has(> :global(.col) > .column) > :global(.col):first-child {
     max-width: calc(100% - 372px) !important;
   }
+
+  /* Beside the phone, not on it. The page stops growing at 1620px and is centered from there. */
+  :global(body):has(.column) :global(.theme-back-to-top-button) {
+    right: calc(max(0px, (100vw - 1620px) / 2) + 388px);
+  }
 }
 
 .note {
@@ -122,6 +127,11 @@
   border: 0;
   border-radius: 999px;
   cursor: pointer;
+}
+
+.open[aria-current='true'] {
+  color: var(--ifm-background-surface-color);
+  background: var(--ifm-color-primary);
 }
 
 .open svg {

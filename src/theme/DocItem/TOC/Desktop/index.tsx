@@ -9,7 +9,7 @@ export default function DocItemTOCDesktop(): ReactNode {
   const {metadata} = useDoc();
   return (
     <>
-      {metadata.id in SCREENS && <PhoneColumn key={metadata.id} />}
+      {metadata.id in SCREENS && <PhoneColumn />}
       <Desktop />
     </>
   );

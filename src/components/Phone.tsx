@@ -19,7 +19,7 @@ import TOCItems from '@theme/TOCItems';
 import Platform from '@site/src/components/Platform';
 import DeviceMobile from '@site/src/icons/device-mobile.svg';
 import X from '@site/src/icons/x.svg';
-import {SCREENS, screenOf} from '@site/src/screens';
+import {SCREENS} from '@site/src/screens';
 import {SIMULATOR_URL} from '@site/src/simulator';
 import styles from './Phone.module.css';
 
@@ -31,6 +31,7 @@ declare module 'react' {
         theme: string;
         label: string;
         onescape?: () => void;
+        ontouched?: () => void;
       };
     }
   }
@@ -53,7 +54,19 @@ export function useWide(): boolean | undefined {
 }
 
 /** The simulator, on `screen`. It runs while it is in view, and shows another screen without a new start. */
-function Phone({screen, onEscape}: {screen: string; onEscape?: () => void}): ReactNode {
+function Phone({screen, asked, onEscape}: {screen: string; asked?: Preview; onEscape?: () => void}): ReactNode {
+  const phone = useRef<HTMLElement & {start(): void; stop(): void}>(null);
+  const last = useRef(screen);
+  const touched = useRef(false);
+  useEffect(() => {
+    // Asked for the screen it was already told, the simulator stays wherever the reader went in it.
+    if (asked && last.current === screen && touched.current) {
+      touched.current = false;
+      phone.current?.stop();
+      phone.current?.start();
+    }
+    last.current = screen;
+  }, [asked, screen]);
   const {colorMode} = useColorMode();
   const {i18n} = useDocusaurusContext();
   useEffect(() => {
@@ -62,11 +75,15 @@ function Phone({screen, onEscape}: {screen: string; onEscape?: () => void}): Rea
   }, []);
   return (
     <tigerduck-simulator
+      ref={phone}
       screen={screen}
       lang={i18n.currentLocale === 'en' ? 'en' : 'zh'}
       theme={colorMode}
       label={translate({id: 'simulator.title', message: 'TigerDuck 模擬器'})}
       onescape={onEscape}
+      ontouched={() => {
+        touched.current = true;
+      }}
     />
   );
 }
@@ -81,49 +98,9 @@ function Note(): ReactNode {
   );
 }
 
-/** The id of the section being read: the last heading above the middle of the window. */
-function useSection(): string | undefined {
-  const [section, setSection] = useState<string>();
-  useEffect(() => {
-    let frame = 0;
-    const look = () => {
-      frame = 0;
-      // The last sections never reach the middle.
-      const end = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-      const line = window.innerHeight * (end ? 1 : 0.45);
-      const above = [...document.querySelectorAll<HTMLElement>('.markdown :is(h2, h3)[id]')].filter(
-        (heading) => heading.offsetParent && heading.getBoundingClientRect().top < line,
-      );
-      setSection(window.scrollY > 0 ? above.at(-1)?.id : undefined);
-    };
-    const later = () => {
-      frame ||= requestAnimationFrame(look);
-    };
-    look();
-    addEventListener('scroll', later, {passive: true});
-    addEventListener('resize', later);
-    return () => {
-      cancelAnimationFrame(frame);
-      removeEventListener('scroll', later);
-      removeEventListener('resize', later);
-    };
-  }, []);
-  return section;
-}
-
-/** The value, once it has not changed for `ms`. */
-function useSettled<T>(value: T, ms: number): T {
-  const [settled, setSettled] = useState(value);
-  useEffect(() => {
-    const timer = setTimeout(() => setSettled(value), ms);
-    return () => clearTimeout(timer);
-  }, [value, ms]);
-  return settled;
-}
-
-/** The page's contents, folded to the name of the section being read. */
-function Contents({section}: {section?: string}): ReactNode {
-  const {toc, metadata} = useDoc();
+/** The page's contents, folded so that the phone has the room. */
+function Contents(): ReactNode {
+  const {toc} = useDoc();
   const details = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
     const close = (event: Event) => {
@@ -139,8 +116,9 @@ function Contents({section}: {section?: string}): ReactNode {
   }, []);
   return (
     <details ref={details} className={styles.contents}>
-      {/* The headings' HTML, as the theme's own contents show it. */}
-      <summary dangerouslySetInnerHTML={{__html: toc.find(({id}) => id === section)?.value ?? metadata.title}} />
+      <summary>
+        <Translate id="theme.TOCCollapsible.toggleButtonLabel">本頁導覽</Translate>
+      </summary>
       <div
         className={`${styles.list} thin-scrollbar`}
         onClick={(event) => (event.target as Element).closest('a') && details.current?.removeAttribute('open')}>
@@ -155,42 +133,42 @@ function Contents({section}: {section?: string}): ReactNode {
   );
 }
 
-/** The column beside a page whose sections have screens: one phone, on the screen of the section being read. */
+type Preview = {screen: string; title: string; id?: string};
+const Shown = createContext<{shown?: Preview; show: (preview: Preview) => void}>({show: () => {}});
+
+/** The column beside a page whose sections have screens: one phone, on the page's screen until a section's is asked for. */
 export function PhoneColumn(): ReactNode {
-  const {metadata, toc} = useDoc();
-  const section = useSection();
-  const at = toc.findIndex(({id}) => id === section);
-  const above = toc.slice(0, at + 1).filter(({level}) => level === 2).at(-1)?.id;
-  // Not each section a quick scroll passes.
-  const screen = useSettled(screenOf(metadata.id, [section, above]), 250);
+  const {metadata} = useDoc();
+  const {shown} = useContext(Shown);
   return (
     <div className={styles.column}>
-      <Contents section={section} />
-      <div className={styles.stand}>{useWide() && screen && <Phone screen={screen} />}</div>
+      <Contents />
+      <div className={styles.stand}>{useWide() && <Phone screen={shown?.screen ?? SCREENS[metadata.id].top} asked={shown} />}</div>
       <Note />
     </div>
   );
 }
 
-const Show = createContext<(screen: string, title: string) => void>(() => {});
-
-/** Where there is no room beside the page, the phone comes up over it when asked for, and is gone when closed. */
+/** Holds the screen a reader asked for. Where there is no room beside the page, the phone comes up over it, and is gone when closed. */
 export function PhoneSheet({children}: {children: ReactNode}): ReactNode {
-  const [shown, setShown] = useState<{screen: string; title: string}>();
+  const [shown, show] = useState<Preview>();
+  const wide = useWide();
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
-    if (shown) dialog.current?.showModal();
+    if (shown && !wide) dialog.current?.showModal();
   }, [shown]);
+  // A tablet turned on its side does not open the sheet.
+  useEffect(() => show(undefined), [wide]);
   const close = () => dialog.current?.close();
   return (
-    <Show value={(screen, title) => setShown({screen, title})}>
+    <Shown value={{shown, show}}>
       {children}
-      {shown && (
+      {shown && !wide && (
         <dialog
           ref={dialog}
           className={styles.sheet}
           aria-label={shown.title}
-          onClose={() => setShown(undefined)}
+          onClose={() => show(undefined)}
           onClick={(event) => event.target === event.currentTarget && close()}>
           <div className={styles.bar}>
             <strong>{shown.title}</strong>
@@ -204,31 +182,33 @@ export function PhoneSheet({children}: {children: ReactNode}): ReactNode {
           <Note />
         </dialog>
       )}
-    </Show>
+    </Shown>
   );
 }
 
-/** Opens the phone on `screen`. */
-export function useShowPhone(): (screen: string, title: string) => void {
-  return useContext(Show);
+/** Shows a screen on the phone. */
+export function useShowPhone(): (preview: Preview) => void {
+  return useContext(Shown).show;
 }
 
-/** A heading with a button to its section's screen, where the phone has no column. */
+/** A heading with a button that shows its section's screen on the phone. */
 export function PhoneHeading(props: ComponentProps<typeof MDXHeading>): ReactNode {
   const {metadata, toc} = useDoc();
-  const show = useShowPhone();
+  const {shown, show} = useContext(Shown);
+  const wide = useWide();
   const screen = SCREENS[metadata.id]?.sections?.[props.id ?? ''];
   // Not in the server's HTML, where the search would read it as a part of the heading.
-  if (useWide() !== false || !screen) return <MDXHeading {...props} />;
+  if (wide === undefined || !screen) return <MDXHeading {...props} />;
   return (
     <MDXHeading {...props}>
       {props.children}
       <button
         type="button"
         className={styles.open}
-        onClick={() => show(screen, toc.find(({id}) => id === props.id)?.value.replace(/<[^>]+>/g, '') ?? metadata.title)}>
+        aria-current={shown?.id === props.id}
+        onClick={() => show({screen, id: props.id, title: toc.find(({id}) => id === props.id)?.value.replace(/<[^>]+>/g, '') ?? metadata.title})}>
         <DeviceMobile aria-hidden />
-        <Translate id="simulator.start">試用</Translate>
+        <Translate id="simulator.start">查看預覽</Translate>
       </button>
     </MDXHeading>
   );

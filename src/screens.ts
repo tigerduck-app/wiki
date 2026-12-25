@@ -1,7 +1,6 @@
 /**
  * What the phone beside a page shows (src/components/Phone.tsx): for each page the simulator's screen
- * at its top, then the screens of its sections, by the ids of their headings. A section without one
- * keeps the screen of the section it is in, or else the page's.
+ * it opens on, then the ones the buttons of its sections show, by the ids of their headings.
  *
  * The screens are those of fidelity/screens/ in the simulator's repository. `bun run screens` checks
  * that each one opens.
@@ -256,10 +255,3 @@ export const SCREENS: Record<string, {top: string; sections?: Record<string, str
     },
   },
 };
-
-/** The screen of a page's section, given the headings it is under, innermost first. */
-export function screenOf(page: string, headings: (string | undefined)[]): string | undefined {
-  const screens = SCREENS[page];
-  const id = headings.find((id) => id && screens?.sections?.[id]);
-  return id ? screens?.sections?.[id] : screens?.top;
-}

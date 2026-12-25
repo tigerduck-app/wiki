@@ -15,7 +15,7 @@ export default function Simulator({screen, alt}: {screen: string; alt: string}):
   const show = useShowPhone();
   const images = useBaseUrl(`/img/screens/${i18n.currentLocale === 'en' ? 'en' : 'zh'}/${screen}`);
   return (
-    <button type="button" className={styles.card} onClick={() => show(screen, metadata.title)}>
+    <button type="button" className={styles.card} onClick={() => show({screen, title: metadata.title})}>
       <ThemedImage
         className={styles.image}
         alt={alt}
@@ -23,7 +23,7 @@ export default function Simulator({screen, alt}: {screen: string; alt: string}):
         sources={{light: `${images}-light.webp`, dark: `${images}-dark.webp`}}
       />
       <span className={`button button--primary ${styles.start}`}>
-        <Translate id="simulator.start">試用</Translate>
+        <Translate id="simulator.start">查看預覽</Translate>
       </span>
     </button>
   );
