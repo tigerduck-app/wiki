@@ -1,7 +1,7 @@
 ---
 title: 课表分享
 description: 怎么把课表做成 QR Code 或链接发给别人、怎么导入别人的课表，以及分享码里有哪些数据。
-source: 14b8448a947d
+source: 74046d5a3b47
 ---
 
 你可以把课表做成一张 QR Code 或一条链接发给别人。对方导入之后，你的课表就会出现在他的 TigerDuck 里。
@@ -10,7 +10,7 @@ source: 14b8448a947d
 
 ## 制作分享码 {/* #make */}
 
-<Platform is="ios">
+<Platform is="ios android fdroid">
 
 :::steps
 
@@ -27,6 +27,10 @@ source: 14b8448a947d
    让对方直接扫屏幕上的 QR Code，或点右上角的“复制链接”，粘贴到聊天里。
 
 :::
+
+</Platform>
+
+<Platform is="ios android">
 
 :::warning[课表页的“分享课表”是另一个功能]
 
@@ -56,23 +60,9 @@ source: 14b8448a947d
 
 </Platform>
 
-<Platform is="android fdroid">
+<Platform is="fdroid">
 
-:::steps
-
-1. **打开分享页面**
-
-   在课表页点右上角的“更多操作”，选“分享课表”。
-
-2. **选择学期**
-
-   点“学期”，选一个学期，或选“所有学期”。
-
-3. **发给对方**
-
-   让对方直接扫屏幕上的 QR Code，或点“复制链接”，粘贴到聊天里。
-
-:::
+从课表页的“更多操作”选“分享课表”，打开的也是这一张分享码。
 
 </Platform>
 
@@ -144,7 +134,7 @@ LINE、Instagram 这类 App 有自己的内置浏览器，不一定能打开 Tig
 
 ## 导入别人的课表 {/* #import */}
 
-<Platform is="ios">
+<Platform is="ios android fdroid">
 
 | 收到的东西 | 怎么做 |
 |---|---|
@@ -153,11 +143,19 @@ LINE、Instagram 这类 App 有自己的内置浏览器，不一定能打开 Tig
 | 复制好的链接 | 打开同一个扫描界面，点“输入链接” |
 | 聊天里的链接 | 直接点链接 |
 
+</Platform>
+
+<Platform is="ios">
+
 :::tip[用内置的相机扫也可以]
 
 iPhone 的“相机”扫到分享码时，会直接打开 TigerDuck 的导入界面。用这种方法，TigerDuck 不需要相机权限。
 
 :::
+
+</Platform>
+
+<Platform is="ios android fdroid">
 
 如果把“首页”从导航栏移走了，就没有长按的菜单。这时可以从课表页的“更多操作”选“分享课表”，再点左上角的“扫描”。
 
@@ -171,19 +169,6 @@ iPhone 的“相机”扫到分享码时，会直接打开 TigerDuck 的导入�
 | 聊天里的链接 | 直接点链接 |
 
 Mac 版不会用相机扫描。对方只给你看屏幕上的 QR Code 时，请他改发链接或截图。
-
-</Platform>
-
-<Platform is="android fdroid">
-
-| 收到的东西 | 怎么做 |
-|---|---|
-| 对方屏幕上的 QR Code | 长按下方的“课表”标签页，选“加入课表”，再对准 QR Code |
-| 相册里的截图 | 打开同一个扫描界面，点“从相册选择” |
-| 复制好的链接 | 打开同一个扫描界面，点“输入链接” |
-| 聊天里的链接 | 直接点链接 |
-
-从课表页的“更多操作”选“加入课表”，也会打开同一个扫描界面。
 
 </Platform>
 
@@ -235,7 +220,7 @@ TigerDuck 用学号认出这是同一个人，所以会直接换掉旧的内容�
 | 需要 TigerSync | 不用 | 两个人都要开 |
 | 可以撤回 | 不行 | 随时可以移除 |
 | 有效期限 | 没有期限 | 邀请 10 分钟内有效 |
-| 可以使用的设备 | iPhone、iPad、Mac、Android | iPhone、iPad 配对，Mac 只能查看 |
+| 可以使用的设备 | iPhone、iPad、Mac、Android | iPhone、iPad、Android 可以配对，Mac 只能查看，F-Droid 版不支持 |
 
 ## 管理导入的课表 {/* #manage */}
 
@@ -263,15 +248,9 @@ TigerDuck 用学号认出这是同一个人，所以会直接换掉旧的内容�
 
 </Platform>
 
-<Platform is="ios">
+<Platform is="ios android fdroid">
 
 看着别人的课表时，也可以从“更多操作”选“重命名”或“移除课表”。
-
-</Platform>
-
-<Platform is="android fdroid">
-
-看着别人的课表时，也可以从“更多操作”选“重命名”或“删除用户”。“删除用户”只会删掉你手机上的这张课表，不会影响对方。
 
 </Platform>
 
@@ -295,7 +274,7 @@ TigerDuck 用学号认出这是同一个人，所以会直接换掉旧的内容�
 
 :::warning[图片右上角有你的学号]
 
-要公开贴出去的话，先用照片编辑功能把学号裁掉或遮住。
+要公开贴出去的话，先用照片编辑功能把学号裁掉或遮住。你替自己取过昵称的话，图片上会改成昵称。
 
 :::
 
@@ -348,11 +327,11 @@ TigerDuck 用学号分辨每个人，新的学号会变成另一张课表，不�
 
 :::
 
-<Platform is="android fdroid">
+<Platform is="fdroid">
 
-:::qa[扫了同学的 QR Code，却说需要较新版本？]
+:::qa[扫了同学的 QR Code，却说“F-Droid 不支持”？]
 
-同学的 iPhone 显示的可能是笔友的邀请，不是分享码。Android 版目前还没有笔友功能，请他到“设置”>“页面”>“课表”>“导出课表”，让你扫那一张 QR Code。
+同学显示的是笔友的邀请，不是分享码。笔友要靠 TigerSync 同步，F-Droid 版没有这个功能。请他到“设置”>“页面”>“课表”>“导出课表”，让你扫那一张 QR Code。
 
 :::
 

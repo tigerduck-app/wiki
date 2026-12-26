@@ -1,12 +1,18 @@
 ---
 title: 筆友
 description: 怎麼和同學配對成筆友、對方看得到什麼、怎麼調整或暫停共享，以及它和分享碼的差別。
-platforms: [ios, mac]
+platforms: [ios, mac, android]
 ---
 
 筆友是兩個同學互相共享課表。配對一次之後，對方加退選、換顏色，你這邊的課表都會自動跟上。你也可以讓對方看到你訂閱的社團和還沒交的作業，要開放哪些由你決定。
 
-筆友需要 App Store 版 4.2.0 以上。配對只能在 iPhone 或 iPad 上進行，Mac 可以查看筆友的課表，但不能新增筆友。Android 版目前還沒有這個功能，想和用 Android 的同學分享課表，請用[課表分享](./class-table-sharing.mdx)。
+筆友需要 App Store 或 Google Play 版 4.2.0 以上，iPhone、iPad 和 Android 可以互相配對。Mac 可以查看筆友的課表，但不能新增筆友。F-Droid 版沒有這個功能，想和用 F-Droid 版的同學分享課表，請用[課表分享](./class-table-sharing.mdx)。
+
+<Platform is="fdroid">
+
+筆友的課表是從 TigerSync 上讀來的，F-Droid 版沒有 TigerSync，掃描或點開筆友的邀請時會顯示「F-Droid 不支援」。想互相看課表，兩個人可以各自[製作分享碼](./class-table-sharing.mdx#make)給對方匯入，加退選之後再重新給一次。
+
+</Platform>
 
 :::info[筆友不是社群功能]
 
@@ -27,17 +33,17 @@ platforms: [ios, mac]
 | 需要 TigerSync | 兩個人都要開 | 不用 |
 | 結束 | 任一方移除，兩邊都結束 | 自己刪除，對方不會知道 |
 
-如果只是想把課表給很多人看，或對方用的是 Android，分享碼比較適合。
+如果只是想把課表給很多人看，或對方用的是 F-Droid 版，分享碼比較適合。
 
 ## 開始之前 {/* #before */}
 
-兩個人都要先開啟 [TigerSync](./tigersync.mdx)，並且在「同步內容」裡打開「課表」。筆友看到的課表是從 TigerSync 上讀來的，沒有開啟同步，伺服器上就沒有課表可以給對方。App Store 版的 TigerSync 預設就是開啟的，自己關掉過才需要重新打開。
+兩個人都要先開啟 [TigerSync](./tigersync.mdx)，並且在「同步內容」裡打開「課表」。筆友看到的課表是從 TigerSync 上讀來的，沒有開啟同步，伺服器上就沒有課表可以給對方。App Store 和 Google Play 版的 TigerSync 預設就是開啟的，自己關掉過才需要重新打開。
 
 每個人最多可以有 50 位筆友。任何一方滿了都不能再配對，要先移除一位。
 
 ## 配對 {/* #pair */}
 
-<Platform is="ios">
+<Platform is="ios android">
 
 配對時兩個人最好在一起，或正在線上聊天。假設你要邀請小虎：
 
@@ -77,7 +83,7 @@ platforms: [ios, mac]
 
 <Platform is="mac">
 
-Mac 不能配對，掃描或點開筆友的邀請時會顯示「Mac 版無法新增筆友」。請在 iPhone 或 iPad 上配對，用同一個帳號登入的 Mac 之後就會出現這位筆友。
+Mac 不能配對，掃描或點開筆友的邀請時會顯示「Mac 版無法新增筆友」。請在 iPhone、iPad 或 Android 上配對，用同一個帳號登入的 Mac 之後就會出現這位筆友。
 
 </Platform>
 
@@ -95,7 +101,7 @@ Mac 不能配對，掃描或點開筆友的邀請時會顯示「Mac 版無法新
 
 配對成功後，對方預設只看得到你的課表。想改變的話：
 
-<Platform is="ios">
+<Platform is="ios android">
 
 :::steps
 
@@ -133,7 +139,7 @@ Mac 沒有這些開關，請在 iPhone 或 iPad 上調整。改過之後會套�
 
 <Platform is="mac">
 
-Mac 不顯示社團活動，要看筆友的社團請用 iPhone 或 iPad。
+Mac 不顯示社團活動，要看筆友的社團請用 iPhone、iPad 或 Android。
 
 </Platform>
 
@@ -159,7 +165,7 @@ Mac 不顯示社團活動，要看筆友的社團請用 iPhone 或 iPad。
 
 每次打開 TigerDuck，或從其他 App 切回來，都會讀取筆友的最新資料。想馬上更新，在首頁或課表頁重新整理。筆友換課或多了一份作業，都不會發通知給你。
 
-<Platform is="ios">
+<Platform is="ios android">
 
 「課表清單」裡的筆友可以拖曳換順序，也可以拖到「雙擊切換」「長按顯示」和「其他」三個分區。清單上的圖示代表目前的狀態：
 
@@ -174,9 +180,9 @@ Mac 不顯示社團活動，要看筆友的社團請用 iPhone 或 iPad。
 
 暱稱可以隨時改。**它只有你自己看得到**。暱稱、分區和順序會透過 TigerSync 同步到你的其他裝置。
 
-<Platform is="ios">
+<Platform is="ios android">
 
-在「課表清單」點名字，就能重新命名。最上面自己的那一列也可以點，幫自己取一個暱稱，這個名字同樣只會出現在你的裝置上。
+在「課表清單」點名字，就能重新命名。最上面自己的那一列也可以點，幫自己取一個暱稱，這個名字同樣只會出現在你的裝置上，以及你匯出的課表截圖裡。
 
 </Platform>
 
@@ -205,7 +211,7 @@ Mac 不顯示社團活動，要看筆友的社團請用 iPhone 或 iPad。
 
 ## 移除筆友 {/* #remove */}
 
-<Platform is="ios">
+<Platform is="ios android">
 
 :::steps
 
@@ -279,9 +285,14 @@ Mac 不顯示社團活動，要看筆友的社團請用 iPhone 或 iPad。
 
 :::
 
-:::qa[同學用 Android，掃了我的 QR Code 說需要較新版本？]
+:::qa[同學用 Android，掃了我的 QR Code 卻不能配對？]
 
-Android 版目前還沒有筆友功能，更新 App 也不會出現。請改用「設定」>「頁面」>「課表」>「匯出課表」裡的分享碼。
+看他的畫面上寫什麼：
+
+| 訊息 | 該怎麼做 |
+|---|---|
+| 這個分享碼需要較新版本的 App | 請他更新 TigerDuck，再掃一次 |
+| F-Droid 不支援 | 他裝的是 F-Droid 版，更新也不會有筆友功能。請改用「設定」>「頁面」>「課表」>「匯出課表」裡的分享碼 |
 
 :::
 

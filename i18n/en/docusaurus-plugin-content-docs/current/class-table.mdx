@@ -1,7 +1,7 @@
 ---
 title: Class table
 description: Which systems TigerDuck's class table comes from, why it connects to them, and how to edit, switch, and export class tables.
-source: 190235f3406e
+source: 54a67b80b6a1
 ---
 
 After you sign in to the school system, TigerDuck automatically builds your class table for this semester and every past one. You can rename courses, change their colors, add courses you'd like to sit in on, put club activities on the same table, or export the whole class table to another calendar.
@@ -105,6 +105,8 @@ The class table for the current semester shows the **seven days starting today**
 
 A horizontal line marks the current time, and "W5" at the top left means week 5 of the semester.
 
+On a holiday, the classes and empty cells in that column turn gray and fade. If you still have class that day, you can turn it back into a class day in the [Calendar](./calendar.mdx#still-have-class). In other people's class tables, holidays always turn gray.
+
 </Platform>
 
 ### Course changes {/* #changes */}
@@ -133,6 +135,12 @@ The class table on the Mac marks room changes and assessments. It doesn't show c
 These changes come from the course's announcements on Moodle. TigerDuck's server checks the announcements regularly, and a program finds what affects your classes and marks it on the class table. The server can only read a course's announcements if a student in that course has TigerSync turned on.
 
 Courses with recent announcements are checked about once an hour. Courses that haven't had an announcement for a long time may be checked only once a day, so a new announcement doesn't show up right away.
+
+<Platform is="android fdroid">
+
+Course changes are read only after you sign in to the school system. If you aren't signed in, imported class tables don't show course changes.
+
+</Platform>
 
 :::warning[For important changes, read the announcement too]
 
@@ -177,33 +185,13 @@ The names and colors you change are kept, and later updates to the class table d
 
 You may not need reminders for some courses, such as one you only sit in on. Once you ignore a course's assignments, you no longer get reminders for the ones it has now or for any the instructor adds later. This option only appears in the current semester.
 
-<Platform is="ios mac">
-
 In the menu, choose **Ignore all course assignments**. To undo this, choose **Stop ignoring course assignments** in the same menu.
-
-</Platform>
-
-<Platform is="android fdroid">
-
-In the menu, choose **Ignore assignments**. To undo this, choose **Stop ignoring assignments** in the same menu.
-
-</Platform>
 
 For the assignment list and other ways to mark assignments, see [Assignments and Moodle](./assignments.mdx).
 
 ### Delete a course {/* #delete */}
 
 Deleting a course only removes it from your class table in TigerDuck. It doesn't affect your enrollment at the school. A deleted course doesn't come back when the class table updates.
-
-<Platform is="android fdroid">
-
-:::warning[TigerDuck doesn't ask you to confirm]
-
-Choosing **Delete** deletes the course right away.
-
-:::
-
-</Platform>
 
 If you delete the wrong course, use [Add a course](#add) to put it back.
 
@@ -259,13 +247,13 @@ You can also add a course that conflicts with another. The search result shows w
 
 Besides your own class table, TigerDuck can hold other people's.
 
-<Platform is="ios mac">
+<Platform is="ios mac android">
 
 You can switch to two kinds of class tables: the ones you imported with a share code, and the ones your pen pals share with you.
 
 </Platform>
 
-<Platform is="android fdroid">
+<Platform is="fdroid">
 
 First import a class table with the share code a classmate gives you. After that, you can switch to it.
 
@@ -395,11 +383,7 @@ These options are under **Class table** in **Settings** > **General**.
 | Outline required courses | Off | Puts an outline around required courses |
 | Show all periods | Off | Also lists the periods when you have no class |
 
-<Platform is="ios mac">
-
 **Show withdrawn courses** is off by default. When you turn it on, courses you dropped through late withdrawal (二次退選) stay on the class table in gray, marked **Withdrew**. In periods that another course or a club event takes, the other course or event is shown instead.
-
-</Platform>
 
 <Platform is="ios android fdroid">
 
@@ -433,15 +417,11 @@ Yes. NTU System courses from past semesters come from the grades system and appe
 
 :::
 
-<Platform is="ios mac">
-
 :::qa[Does a course stay on my class table after a late withdrawal (二次退選)?]
 
 Not by default. Once the school's system marks the course as withdrawn, updating the class table removes it. To keep it, turn on [Show withdrawn courses](#settings).
 
 :::
-
-</Platform>
 
 <Platform is="ios android fdroid">
 

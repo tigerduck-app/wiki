@@ -9,7 +9,7 @@ description: 怎麼把課表做成 QR Code 或連結傳給別人、怎麼匯入�
 
 ## 製作分享碼 {/* #make */}
 
-<Platform is="ios">
+<Platform is="ios android fdroid">
 
 :::steps
 
@@ -26,6 +26,10 @@ description: 怎麼把課表做成 QR Code 或連結傳給別人、怎麼匯入�
    讓對方直接掃畫面上的 QR Code，或點右上角的「複製連結」，貼到聊天室。
 
 :::
+
+</Platform>
+
+<Platform is="ios android">
 
 :::warning[課表頁的「分享課表」是另一個功能]
 
@@ -55,23 +59,9 @@ description: 怎麼把課表做成 QR Code 或連結傳給別人、怎麼匯入�
 
 </Platform>
 
-<Platform is="android fdroid">
+<Platform is="fdroid">
 
-:::steps
-
-1. **打開分享頁面**
-
-   在課表頁點右上角的「更多操作」，選「分享課表」。
-
-2. **選擇學期**
-
-   點「學期」，選一個學期，或選「所有學期」。
-
-3. **傳給對方**
-
-   讓對方直接掃畫面上的 QR Code，或點「複製連結」，貼到聊天室。
-
-:::
+從課表頁的「更多操作」選「分享課表」，打開的也是這一張分享碼。
 
 </Platform>
 
@@ -143,7 +133,7 @@ LINE、Instagram 這類 App 有自己的內建瀏覽器，不一定能打開 Tig
 
 ## 匯入別人的課表 {/* #import */}
 
-<Platform is="ios">
+<Platform is="ios android fdroid">
 
 | 收到的東西 | 怎麼做 |
 |---|---|
@@ -152,11 +142,19 @@ LINE、Instagram 這類 App 有自己的內建瀏覽器，不一定能打開 Tig
 | 複製好的連結 | 打開同一個掃描畫面，點「輸入連結」 |
 | 聊天室裡的連結 | 直接點連結 |
 
+</Platform>
+
+<Platform is="ios">
+
 :::tip[用內建的相機掃也可以]
 
 iPhone 的「相機」掃到分享碼時，會直接打開 TigerDuck 的匯入畫面。用這種方法，TigerDuck 不需要相機權限。
 
 :::
+
+</Platform>
+
+<Platform is="ios android fdroid">
 
 如果把「首頁」從分頁列移走了，就沒有長按的選單。這時可以從課表頁的「更多操作」選「分享課表」，再點左上角的「掃描」。
 
@@ -170,19 +168,6 @@ iPhone 的「相機」掃到分享碼時，會直接打開 TigerDuck 的匯入�
 | 聊天室裡的連結 | 直接點連結 |
 
 Mac 版不會用相機掃描。對方只給你看螢幕上的 QR Code 時，請他改傳連結或截圖。
-
-</Platform>
-
-<Platform is="android fdroid">
-
-| 收到的東西 | 怎麼做 |
-|---|---|
-| 對方螢幕上的 QR Code | 長按下方的「課表」分頁，選「加入課表」，再對準 QR Code |
-| 相簿裡的截圖 | 打開同一個掃描畫面，點「從照片選取」 |
-| 複製好的連結 | 打開同一個掃描畫面，點「輸入連結」 |
-| 聊天室裡的連結 | 直接點連結 |
-
-從課表頁的「更多操作」選「加入課表」，也會打開同一個掃描畫面。
 
 </Platform>
 
@@ -234,7 +219,7 @@ TigerDuck 用學號認出這是同一個人，所以會直接換掉舊的內容�
 | 需要 TigerSync | 不用 | 兩個人都要開 |
 | 可以收回 | 不行 | 隨時可以移除 |
 | 有效期限 | 沒有期限 | 邀請 10 分鐘內有效 |
-| 可以使用的裝置 | iPhone、iPad、Mac、Android | iPhone、iPad 配對，Mac 只能查看 |
+| 可以使用的裝置 | iPhone、iPad、Mac、Android | iPhone、iPad、Android 可以配對，Mac 只能查看，F-Droid 版不支援 |
 
 ## 管理匯入的課表 {/* #manage */}
 
@@ -262,15 +247,9 @@ TigerDuck 用學號認出這是同一個人，所以會直接換掉舊的內容�
 
 </Platform>
 
-<Platform is="ios">
+<Platform is="ios android fdroid">
 
 看著別人的課表時，也可以從「更多操作」選「重新命名」或「移除課表」。
-
-</Platform>
-
-<Platform is="android fdroid">
-
-看著別人的課表時，也可以從「更多操作」選「重新命名」或「刪除使用者」。「刪除使用者」只會刪掉你手機上的這張課表，不會影響對方。
 
 </Platform>
 
@@ -294,7 +273,7 @@ TigerDuck 用學號認出這是同一個人，所以會直接換掉舊的內容�
 
 :::warning[圖片右上角有你的學號]
 
-要公開貼出去的話，先用照片編輯功能把學號裁掉或遮住。
+要公開貼出去的話，先用照片編輯功能把學號裁掉或遮住。你替自己取過暱稱的話，圖片上會改成暱稱。
 
 :::
 
@@ -347,11 +326,11 @@ TigerDuck 用學號分辨每個人，新的學號會變成另一張課表，不�
 
 :::
 
-<Platform is="android fdroid">
+<Platform is="fdroid">
 
-:::qa[掃了同學的 QR Code，卻說需要較新版本？]
+:::qa[掃了同學的 QR Code，卻說「F-Droid 不支援」？]
 
-同學的 iPhone 顯示的可能是筆友的邀請，不是分享碼。Android 版目前還沒有筆友功能，請他到「設定」>「頁面」>「課表」>「匯出課表」，讓你掃那一張 QR Code。
+同學顯示的是筆友的邀請，不是分享碼。筆友要靠 TigerSync 同步，F-Droid 版沒有這個功能。請他到「設定」>「頁面」>「課表」>「匯出課表」，讓你掃那一張 QR Code。
 
 :::
 

@@ -1,7 +1,7 @@
 ---
 title: 功能与 repo 对照
 description: 每个用户功能由哪些 repo 和文件夹实现，以及跨 repo 改动的顺序。
-source: 6e98f6afcf1e
+source: b0dcd0586d12
 ---
 
 改一个功能前，先在这里找到它牵涉哪些地方。路径以开发分支为准：Apple 省略开头的 `swift/TigerDuck/`，Android 省略 `app/src/main/java/org/ntust/app/tigerduck/`，后端省略 `server/`。
@@ -13,7 +13,7 @@ source: 6e98f6afcf1e
 | 首页 | `Features/Home` | `ui/screen/home` | `app_home` | |
 | 课表 | `Features/ClassTable`、`School/NTUST` | `ui/screen/classtable` | `course_catalog`、`routes/sync` | name-abbr |
 | 课表分享 | `Features/ClassTable/Sharing` | `data/sharing` | | web-share |
-| 笔友 | `Backend/PenPals`、`Features/ClassTable` | `penpal`（尚在 `dev`，未发布） | `pen_pals` | web-share |
+| 笔友 | `Backend/PenPals`、`Features/ClassTable` | `penpal` | `pen_pals` | web-share |
 | 课程变动与行事历 | `School/Calendar`、`Features/Calendar` | `academic`、`coursechanges`、`ui/screen/calendar` | `academic_calendar`、`course_announcements` | announcement-classifier |
 | 作业与 Moodle | `School/Moodle`、`Features/CourseMoodle` | `data/moodle`、`ui/screen/coursemoodle` | `syncjobs`、`push/reminders.py` | moodle-selfhost |
 | 公告 | `Features/Bulletins` | `ui/screen/announcements` | `bulletins` | |

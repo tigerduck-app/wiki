@@ -5,7 +5,7 @@ The user pages describe released apps. After a release, compare the new tag with
 | Source | Version |
 |---|---|
 | tigerduck-app | v4.2.15 |
-| tigerduck-app-android | v4.1.1 |
+| tigerduck-app-android | v4.2.0 |
 | tigerduck-backend | `dev` at 54f85cb1 (4.20.0) |
 | Privacy policy, tigerduck-web | `main` at a9bf022 |
 
@@ -24,6 +24,5 @@ Remove a line once its change is out and the page is right.
 
 | When this happens | Change |
 |---|---|
-| The backend turns on `feeds_require_session` | `bulletins.mdx`: Android needs a sign-in to read bulletins, and F-Droid has none. `platforms.mdx`, `tigersync.mdx`, `getting-started.mdx` and `notifications.mdx` mention F-Droid bulletins too. |
-| Android releases pen pals or course evaluation | `pen-pals.mdx`, `course-evaluation.mdx`, `class-table.mdx#switch`, `class-table-sharing.mdx`, `platforms.mdx`. |
+| The backend turns on `feeds_require_session` | F-Droid loses the bulletins, the course changes and the grey holidays: `bulletins.mdx`, `class-table.mdx#read` and `#changes`, `calendar.mdx#still-have-class`, `platforms.mdx`, `tigersync.mdx`, `getting-started.mdx` and `notifications.mdx`. |
 | Wear OS shows the changed room in a course's details | `watch.mdx#today`: drop the notice. |

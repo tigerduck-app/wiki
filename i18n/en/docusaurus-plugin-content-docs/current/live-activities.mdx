@@ -2,7 +2,7 @@
 title: Live Activities and Live Updates
 description: The countdown that appears by itself for classes and for assignments that are almost due. Where it shows up, what has to be turned on, and what to check when it doesn't appear.
 platforms: [ios, android, fdroid]
-source: 358c2aee0b88
+source: 9d020d33036b
 ---
 
 When a class is about to start, a countdown appears on your phone by itself, with the classroom and how many minutes are left. Once the class starts, it changes to a countdown to the end of the class. It also appears when an assignment is almost due, to tell you how long you have left to submit it.
@@ -66,7 +66,7 @@ A classroom or time that has changed is shown in a different color. If the class
 
 <Platform is="android fdroid">
 
-If the class has an assessment that day, the course name is underlined.
+If the class has an assessment that day, the course name is underlined. On vivo phones whose countdown updates every second, there is no underline, and **Assessment** is written after the course name instead.
 
 </Platform>
 
@@ -179,6 +179,8 @@ TigerDuck for Mac doesn't create Live Activities itself. The ones in the menu ba
 
 Every Android phone shows the Live Update in the notification shade, with the countdown, classroom, and teacher, plus a progress bar during class. Tap a class countdown to open the class table, or an assignment countdown to open that assignment.
 
+On vivo phones whose countdown updates every second, the system shows its own card: the countdown at the top, and below it a single line of text with the current scenario, the course name, and the classroom. It has no teacher and no progress bar.
+
 Some phones with Android 16 or later also show a chip in the status bar at the very top of the screen, with the countdown on it.
 
 </Platform>
@@ -201,7 +203,7 @@ The chip didn't exist before Android 16, and each brand has changed it in its ow
 | Samsung | One UI 8.5 or later | A chip in the status bar that appears only after you leave TigerDuck |
 | Xiaomi, Redmi, POCO | HyperOS 3 or later | A chip next to the camera, with the countdown in minutes |
 | OPPO, OnePlus, realme | ColorOS 16 or an equivalent version | Turn on [the switch in the system](#oppo) first. The countdown is in minutes |
-| vivo | OriginOS 6 | A chip next to the camera, with the countdown in minutes |
+| vivo | OriginOS 6 | A chip next to the camera, with a countdown that updates every second. On systems for mainland China, the countdown is in minutes |
 | HONOR | MagicOS 10 | A chip next to the camera that shrinks to a small icon from time to time and then expands again |
 | Phones with Android 15 or earlier | | No chip, only the notification |
 
@@ -272,9 +274,17 @@ Go to **Settings** > **Notifications** > **Notification permission settings** to
 | **Notification permission** | Nothing appears at all |
 | **Status bar chip** | You only get the countdown in the notification shade, with no chip |
 | **Exact alarms** | The countdown may appear or change late, by a few minutes to more than ten minutes |
-| **Background activity restriction** | If background activity is restricted, there may be delays |
+| **Background activity restriction** | If background activity is restricted, there may be delays, and on some vivo and OPPO phones nothing appears at all |
 
 Tap any row to open the matching system setting. Older versions of Android don't have some of these, and the row says "Not available on this system version". You can ignore it.
+
+:::warning[On vivo and OPPO with Android 16, allow TigerDuck to run in the background first]
+
+By default, the systems of these two brands restrict apps from running in the background. Soon after you leave TigerDuck, vivo deletes the alarms TigerDuck has set and OPPO delays them, so the countdown stops where it is. That's why, until you allow it, **Enable Live Updates** is off and can't be turned on, and you can't tap **Live Updates** in the Home menu either. On vivo phones with a system for mainland China, this doesn't turn the switch off.
+
+Go to **Settings** > **Notifications** > **Notification switches and settings** > **Live Updates**, tap **Go to settings** below **Enable Live Updates**, then follow the steps TigerDuck lists to allow it. When you return to TigerDuck, the switch goes back to the setting you had. For what to tap at each step, see [Exact alarms and background activity restriction](./notifications.mdx#android-power).
+
+:::
 
 </Platform>
 
@@ -360,7 +370,7 @@ Android lets apps set system alarms, so Live Updates **run entirely on your phon
 
 <Platform is="fdroid">
 
-The F-Droid version can't use Google's push notification service, but Live Updates never needed it, so they behave the same as in the Play version. The only difference is that the settings don't sync to your other devices through TigerSync.
+The F-Droid version can't use Google's push notification service, but Live Updates never needed it, so they behave the same as in the Google Play version. The only difference is that the settings don't sync to your other devices through TigerSync.
 
 </Platform>
 
@@ -404,7 +414,7 @@ Everything is in **Settings** > **Notifications** > **Notification switches and 
 | **Assignments** | On | Counts down before the deadline |
 | **Assignment warning** | 8 hours | How long before the deadline it appears, from 1 to 8 hours |
 | The time for **Class starting soon** | 15 minutes | How long before class it appears, from 5 minutes to 4 hours |
-| **Reset to defaults** | | Changes everything back to the defaults |
+| **Reset to default** | | Changes everything back to the defaults |
 
 For each scenario, you can choose whether it makes a sound when it appears. The switches are in the **Sound** section:
 
@@ -417,6 +427,8 @@ For each scenario, you can choose whether it makes a sound when it appears. The 
 The sound plays once, at the moment the scenario starts. There is no sound when the countdown changes from your class to an assignment.
 
 You can also turn Live Updates on or off quickly from the menu at the top right of Home.
+
+On OPPO, OnePlus, and realme phones that have the chip, **Settings** > **Appearance** > **Gradient usage** also has **Gradient in Live Updates**, which is off by default. It only has an effect when your accent color is a gradient, and it changes the color of the progress bar.
 
 :::tip[To see the classroom on the lock screen]
 
@@ -431,6 +443,12 @@ You can also turn Live Updates on or off quickly from the menu at the top right 
 <Platform is="ios android">
 
 **Display scenarios** and **Timing** sync to your other devices through [TigerSync](./tigersync.mdx), while the main switch is set separately on each device.
+
+</Platform>
+
+<Platform is="android">
+
+The sound options and **Show detailed content on lock screen** are also stored only on this phone. To keep the scenarios and times on this phone too, turn off **Live Updates settings** in **Settings** > **TigerSync** > **Synced content**.
 
 </Platform>
 
@@ -509,7 +527,7 @@ If nothing shows in the menu bar, first check the Lock Screen of your iPhone. If
 
 4. **Allow Exact alarms, and lift the Background activity restriction**
 
-   These two decide whether it can appear on time.
+   These two decide whether it can appear on time. The systems of vivo, OPPO, OnePlus, and realme restrict running in the background by default, and you have to [allow it separately](./notifications.mdx#android-power).
 
 5. **Open TigerDuck once**
 
@@ -517,18 +535,13 @@ If nothing shows in the menu bar, first check the Lock Screen of your iPhone. If
 
 :::
 
-:::warning[On vivo and OPPO, there is one more place to check]
-
-By default, the systems of these two brands restrict apps from running in the background, which delays alarms or even deletes them, and TigerDuck can't always tell. If the countdown is often late, go to TigerDuck's battery usage page in the system settings and allow it to run in the background. The systems on OnePlus and realme are similar to OPPO's, so you can try this there too.
-
-:::
-
 | What you see | Possible cause |
 |---|---|
+| **Enable Live Updates** can't be turned on | On vivo and OPPO phones, [allow TigerDuck to run in the background](#requirements) first |
 | No chip | You can still see the countdown in the notification shade. Either the phone doesn't support the chip or **Status bar chip** isn't allowed. Check [which phones have the chip](#phones) |
 | No chip while you are in TigerDuck | Samsung shows it only after you leave TigerDuck |
 | It appears a few minutes late | **Exact alarms** or **Background activity restriction** |
-| The chip updates only once a minute | The chip on Xiaomi, OPPO, and vivo can only show minutes. This is normal |
+| The chip updates only once a minute | The chip on Xiaomi, OPPO, OnePlus, and realme can only show minutes. This is normal |
 | The chip shrinks to a small icon | HONOR's system is designed this way. It expands again after a few minutes |
 | It shows an assignment during class | Assignments that are almost due come first. See [When several things happen at once](#priority) |
 

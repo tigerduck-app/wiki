@@ -1,13 +1,19 @@
 ---
 title: Pen pals
 description: How to pair with a classmate as pen pals, what they can see, how to change or pause sharing, and how pen pals differ from share codes.
-platforms: [ios, mac]
-source: 5897d883638b
+platforms: [ios, mac, android]
+source: ada6c7191889
 ---
 
 Pen pals are two students who share their class tables with each other. You pair once, and after that the class table you see updates automatically when the other person adds or drops a course or changes a color. You can also let them see the clubs you subscribe to and the assignments you haven't submitted yet. You decide what to share.
 
-Pen pals need App Store version 4.2.0 or later. You can only pair on an iPhone or iPad. On a Mac you can view your pen pals' class tables, but you can't add pen pals. The Android app doesn't have this feature yet. To share class tables with a classmate who uses Android, see [Share a class table](./class-table-sharing.mdx).
+Pen pals need version 4.2.0 or later from the App Store or Google Play. iPhone, iPad, and Android can pair with one another. On a Mac you can view your pen pals' class tables, but you can't add pen pals. The F-Droid version doesn't have this feature. To share class tables with a classmate who uses the F-Droid version, see [Share a class table](./class-table-sharing.mdx).
+
+<Platform is="fdroid">
+
+Pen pals' class tables are read from TigerSync, and the F-Droid version doesn't have TigerSync. If you scan or open a pen pal invitation, you see "Not available on F-Droid". To see each other's class tables, each of you can [make a share code](./class-table-sharing.mdx#make) for the other to import, and send a new one after adding or dropping courses.
+
+</Platform>
 
 :::info[Pen pals isn't a social feature]
 
@@ -28,17 +34,17 @@ Other people's class tables come from two sources. You switch to them and view t
 | Needs TigerSync | Both people have to turn it on | No |
 | How it ends | When either person removes the other, it ends for both | You delete it yourself, and the other person won't know |
 
-If you only want to give your class table to a lot of people, or the other person uses Android, a share code is a better fit.
+If you only want to give your class table to a lot of people, or the other person uses the F-Droid version, a share code is a better fit.
 
 ## Before you start {/* #before */}
 
-Both of you have to turn on [TigerSync](./tigersync.mdx) first, and turn on **Class table** in **Synced content**. The class table your pen pal sees is read from TigerSync. Without sync, the server has no class table to give them. In the App Store version, TigerSync is on by default, so you only have to turn it on again if you turned it off yourself.
+Both of you have to turn on [TigerSync](./tigersync.mdx) first, and turn on **Class table** in **Synced content**. The class table your pen pal sees is read from TigerSync. Without sync, the server has no class table to give them. In the App Store and Google Play versions, TigerSync is on by default, so you only have to turn it on again if you turned it off yourself.
 
 Each person can have up to 50 pen pals. If either of you has reached the limit, you can't pair until that person removes one.
 
 ## Pair {/* #pair */}
 
-<Platform is="ios">
+<Platform is="ios android">
 
 It's best to be together when you pair, or to be chatting online at the time. Suppose you want to invite a classmate named Xiaohu:
 
@@ -78,7 +84,7 @@ It's designed this way so that strangers can't leave a pile of invitations in yo
 
 <Platform is="mac">
 
-You can't pair on a Mac. If you scan or open a pen pal invitation there, you see "The Mac app can't add pen pals". Pair on an iPhone or iPad, and the pen pal then appears on any Mac signed in to the same account.
+You can't pair on a Mac. If you scan or open a pen pal invitation there, you see "The Mac app can't add pen pals". Pair on an iPhone, iPad, or Android phone, and the pen pal then appears on any Mac signed in to the same account.
 
 </Platform>
 
@@ -96,7 +102,7 @@ If you imported the other person's class table with a share code earlier, that c
 
 After you pair, the other person can only see your class table by default. To change this:
 
-<Platform is="ios">
+<Platform is="ios android">
 
 :::steps
 
@@ -134,7 +140,7 @@ When this is on, the activities of the [clubs](./clubs.mdx) you subscribe to app
 
 <Platform is="mac">
 
-The Mac app doesn't show club activities. To see a pen pal's clubs, use an iPhone or iPad.
+The Mac app doesn't show club activities. To see a pen pal's clubs, use an iPhone, iPad, or Android phone.
 
 </Platform>
 
@@ -160,7 +166,7 @@ Pen pals' class tables are in the same place as imported ones. How to switch is 
 
 Each time you open TigerDuck or come back to it from another app, it reads your pen pals' latest data. To update right away, refresh on Home or on the class table page. You don't get a notification when a pen pal changes courses or has a new assignment.
 
-<Platform is="ios">
+<Platform is="ios android">
 
 In **Class tables**, you can drag pen pals to change their order, or drag them to one of the three sections: **Double-tap rotation**, **Long-press menu**, and **Other**. The icons in the list show the current status:
 
@@ -175,9 +181,9 @@ In **Class tables**, you can drag pen pals to change their order, or drag them t
 
 You can change a nickname at any time. **Only you can see it**. Nicknames, sections, and order sync to your other devices through TigerSync.
 
-<Platform is="ios">
+<Platform is="ios android">
 
-In **Class tables**, tap a name to rename it. You can also tap your own row at the top and give yourself a nickname. This name also appears only on your own devices.
+In **Class tables**, tap a name to rename it. You can also tap your own row at the top and give yourself a nickname. This name also appears only on your own devices, and in the class table screenshots you export.
 
 </Platform>
 
@@ -206,7 +212,7 @@ While TigerSync is off on this device, the device hides all your pen pals' class
 
 ## Remove a pen pal {/* #remove */}
 
-<Platform is="ios">
+<Platform is="ios android">
 
 :::steps
 
@@ -280,9 +286,14 @@ Scan a new QR code to try again. Declining only cancels that one request and doe
 
 :::
 
-:::qa[My classmate uses Android, scanned my QR code, and was told to get a newer version?]
+:::qa[My classmate uses Android, scanned my QR code, but can't pair?]
 
-The Android app doesn't have pen pals yet, and updating the app won't add them. Use the share code in **Settings** > **Pages** > **Class table** > **Export class table** instead.
+Check what your classmate's screen says:
+
+| Message | What to do |
+|---|---|
+| This share code needs a newer version of the app | Ask your classmate to update TigerDuck and scan again |
+| Not available on F-Droid | Your classmate has the F-Droid version, and updating it won't add pen pals. Use the share code in **Settings** > **Pages** > **Class table** > **Export class table** instead |
 
 :::
 

@@ -1,14 +1,14 @@
 ---
 title: Announcements
 description: How TigerDuck collects and organizes announcements from the school's bulletin board, and how to filter them, search them, and get notified only about the ones you care about.
-source: fe4f7fcc9adf
+source: 4f96f0649e97
 ---
 
 Every office at the school posts its announcements on the same bulletin board. Scholarships, water outages, course selection, and all kinds of forwarded notices are mixed together, often with long titles that look alike. TigerDuck labels each announcement with a department and categories and writes a short summary. You can also choose to be notified only when certain announcements appear.
 
 <Simulator screen="announcements" alt="The announcements page, listing announcements and summaries from each office" />
 
-<Platform is="ios mac">
+<Platform is="ios mac android">
 
 :::info[Sign in to the school system first]
 
@@ -18,17 +18,11 @@ The school's announcements are meant for its own students, so you can only see t
 
 </Platform>
 
-<Platform is="android fdroid">
+<Platform is="fdroid">
 
 :::info[You can read them without signing in]
 
 You don't need to sign in to read, filter, or search announcements.
-
-<Platform is="android">
-
-You only need to sign in to the school system to set up announcement notifications, because the notification rules are stored on TigerDuck's server.
-
-</Platform>
 
 :::
 
@@ -216,15 +210,9 @@ You can't show only unread announcements on the Mac for now. The ones you haven'
 
 When you open an announcement, it's marked as read.
 
-<Platform is="ios">
+<Platform is="ios android fdroid">
 
-If you don't want to open it, swipe left on the announcement to switch between read and unread. If you've read one but still have to deal with it later, you can mark it as unread again in the same way.
-
-</Platform>
-
-<Platform is="android fdroid">
-
-If you don't want to open it, swipe left or right on the announcement to switch between read and unread. If you've read one but still have to deal with it later, you can mark it as unread again in the same way.
+If you don't want to open it, swipe right on the announcement to switch between read and unread. If you've read one but still have to deal with it later, you can mark it as unread again in the same way.
 
 </Platform>
 
@@ -429,6 +417,12 @@ Check these in order:
 :::qa[What if I get too many notifications?]
 
 Make your rules more specific. For example, choose both a department and a category and set the mode to **Match all**, or disable the rules you don't need for now. To stop them completely, turn off push in the settings for announcement notifications.
+
+<Platform is="android">
+
+If you get a notification for every announcement, check whether a rule has an empty department or category while its mode is **Match any**. Empty means "All", so every announcement matches such a rule. Change the mode to **Match all**. Rules you added earlier with **Apply default rules** may be like this too.
+
+</Platform>
 
 :::
 

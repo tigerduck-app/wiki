@@ -1,7 +1,7 @@
 ---
 title: 教學評量
-description: 在 iPhone 和 iPad 上填寫學校的教學評量。
-platforms: [ios]
+description: 在 iPhone、iPad 和 Android 上填寫學校的教學評量。
+platforms: [ios, android, fdroid]
 ---
 
 學校每學期都會請你為修過的課填寫教學評量。TigerDuck 把每一門課列在同一頁，直接在手機上就能填完，還沒填的時候會用紅點提醒你。
@@ -16,7 +16,7 @@ platforms: [ios]
 
 :::
 
-目前只有 iPhone 和 iPad 可以在 TigerDuck 裡填寫，需要 4.2.3 以上的版本。Mac 和 Android 請從[資訊系統](./information-system.mdx)打開學校的教學評量系統。
+iPhone、iPad（4.2.3 以上的版本）和 Android（包含 F-Droid 版）可以在 TigerDuck 裡填寫。Mac 請從[資訊系統](./information-system.mdx)打開學校的教學評量系統。
 
 ## 填寫 {/* #fill */}
 
@@ -48,13 +48,19 @@ TigerDuck **不會儲存草稿**。填到一半就返回清單，或把 App 關�
 
 ## 你的答案會傳到哪裡 {/* #privacy */}
 
-你的答案由 iPhone 或 iPad **直接傳給學校**，TigerDuck 的伺服器收不到，也看不到你給了老師什麼評價。填寫過程中還會處理哪些資料，寫在[隱私權政策](https://tigerduck.app/privacy-policy)的「課程評鑑」一節。
+你的答案由手機或平板**直接傳給學校**，TigerDuck 的伺服器收不到，也看不到你給了老師什麼評價。填寫過程中還會處理哪些資料，寫在[隱私權政策](https://tigerduck.app/privacy-policy)的「課程評鑑」一節。
 
 ## 沒有順利送出的時候 {/* #trouble */}
 
 清單上出現橘色驚嘆號，代表 TigerDuck 沒辦法確定這門課有沒有送出，最常見的原因是當下網路斷掉。因為每門課只能填一次，TigerDuck 不會自動重送。
 
 先在清單往下拉，重新向學校確認一次，變成綠色勾勾就代表已經收到了。還是驚嘆號的話，點進去重新填寫，已經填過的課不會重複送出。
+
+<Platform is="android fdroid">
+
+看到「裝置儲存空間不足，無法送出」時，答案還沒有傳給學校，填好的內容也還在畫面上。清出儲存空間之後，再點一次「送出」。
+
+</Platform>
 
 問卷打不開時，點右上角的選單，選「在網頁開啟」，改用學校的網頁填寫。
 

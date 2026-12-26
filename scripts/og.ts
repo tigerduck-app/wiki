@@ -44,7 +44,7 @@ function html(locale: string, page: string) {
   const title = readFileSync(source, 'utf8').match(/^title: (.+)$/m)![1];
   const {screen, icon} = {icon: 'brand-github', ...cards[page], ...EXTRA[page]} as {screen?: string; icon: string};
   const visual = screen
-    ? `<img class="phone" src="${dataUrl(`static/img/screens/${locale === 'en' ? 'en' : 'zh'}/${screen}-light.webp`, 'image/webp')}">`
+    ? `<img class="phone" src="${dataUrl(`static/img/screens/${locale === 'en' ? 'en' : 'zh'}/ios/${screen}-light.webp`, 'image/webp')}">`
     : `<div class="tile">${readFileSync(`src/icons/${icon}.svg`, 'utf8')}</div>`;
   return `<!doctype html>
 <html lang="${locale}">
