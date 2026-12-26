@@ -124,6 +124,12 @@
     max-width: calc(100% - 372px) !important;
   }
 
+  /* The phone stays in place over the footer's right side. */
+  :global(body):has(.column) :global(.footer .container) {
+    width: auto;
+    margin-right: calc(340px + 2rem);
+  }
+
   /* Beside the phone, not on it. The page stops growing at 1620px and is centered from there. */
   :global(body):has(.column) :global(.theme-back-to-top-button) {
     right: calc(max(0px, (100vw - 1620px) / 2) + 388px);

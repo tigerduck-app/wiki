@@ -523,14 +523,6 @@ html[data-platform='fdroid'] [data-for]:not([data-for~='fdroid']) {
   padding: 0;
 }
 
-/* The phone stays in place over the footer's right side. */
-@media (min-width: 1200px) {
-  .footer .container {
-    margin-right: calc(340px + 2rem);
-    width: auto;
-  }
-}
-
 .footer__links {
   display: flex;
   flex-wrap: wrap;
