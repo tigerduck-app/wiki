@@ -1,7 +1,7 @@
 ---
 title: Install and sign in
 description: Which version to download, what the app asks the first time you open it, how to sign in, and what happens when sign-in fails, when you sign out and when you delete your account.
-source: 49342b131cc2
+source: f2a792e5c464
 ---
 
 Install TigerDuck, sign in once with your school account, and your class table, assignments and grades appear on their own.
@@ -29,6 +29,7 @@ F-Droid's store policy doesn't allow apps to use services provided by Google, an
 - Push notifications for new announcements
 - TigerSync's course sync, which keeps your class table and assignments the same on different devices
 - Other push notifications that the server sends on its own
+- [Pen pals](./pen-pals.mdx), because both people's class tables have to sync through TigerSync
 
 The class table, assignments, grades, library pass and School Mail are all still there. [Assignment due reminders](./notifications.mdx) and [Live Updates](./live-activities.mdx) are timed by the phone itself, so they aren't affected either. Choose this version if your phone doesn't have Google services, or if you'd rather not use them.
 
@@ -90,7 +91,7 @@ The first time you open TigerDuck, you see these screens in order:
 
 2. **Privacy & terms**
 
-   Open **Privacy policy** and **Delete account** and read them, then check both boxes. You can't go on until you do. **Usage analytics (optional)** on the same page is unchecked by default. If you check it, the app shares anonymous records of the pages you view, which helps the developers improve the app.
+   Open **Privacy policy** and **Delete account** and read them, then check both boxes. You can't go on until you do. **Usage analytics (optional)** on the same page is off by default. If you turn it on, the app shares anonymous data about the pages you view and the widgets you use, which helps the developers improve the app.
 
 3. **TigerSync**
 
@@ -226,7 +227,7 @@ Leave it on if you want to get due reminders for assignments, or see Live Activi
 
 <Platform is="android">
 
-On Android, due reminders and Live Updates are timed by the phone itself, so they work as usual even with TigerSync off. What you lose is syncing between devices.
+On Android, due reminders and Live Updates are timed by the phone itself, so they work as usual even with TigerSync off. What you lose is syncing between devices and [pen pals](./pen-pals.mdx).
 
 </Platform>
 
@@ -274,6 +275,8 @@ For reminders to arrive on time, the notification permission alone isn't enough,
 | Status bar chip | Showing the class countdown as a chip in the status bar | You can still see Live Updates when you pull down the notification shade |
 
 Not every phone has all four. An item that your Android version doesn't have shows "Not available on this system version", and you can ignore it. The app asks for the camera only the first time you scan the QR code of a class table that a classmate shares.
+
+vivo and iQOO systems stop reminders and Live Updates soon after you leave the app, and OPPO, OnePlus and realme systems delay them while you use other apps. To avoid this, you have to allow TigerDuck to run in the background. These systems don't let an app change that setting itself, so when you tap **Background activity restriction**, TigerDuck first explains which options to tap next, then takes you to the system settings.
 
 </Platform>
 
@@ -352,6 +355,12 @@ Go to **Settings** > **Account** and choose **Sign out** on your school system a
 
 If the device has anything you can't get back after signing out, TigerDuck asks you first and tells you what you would lose, such as changes that weren't synced with TigerSync, or class tables you imported with a share code. If there is nothing like that, it signs you out right away without asking.
 
+<Platform is="android fdroid">
+
+You sign out of the library system and School Mail separately, and the app asks you first every time.
+
+</Platform>
+
 | Deleted from the device | Kept |
 |---|---|
 | Your school system password | Your library sign-in |
@@ -409,6 +418,12 @@ If the app crashes, if some data is wrong, or if there is a feature you want, te
 | [Feedback form](https://tigerduck.app/support-form) | Sending a report without signing up for anything |
 | **Feedback / Report issue** in **Settings** > **About** | Following the progress, if you have a GitHub account |
 
+<Platform is="android">
+
+When the app crashes or stops responding, it automatically sends a report to TigerDuck's server. The report includes the type of problem, where in the code it happened, the app and system versions, your device model and the time. If you're signed in, it also includes your account ID. It doesn't include what was on the screen or your data in the app.
+
+</Platform>
+
 Include your phone model, system version and TigerDuck version in your report. The version is in **Settings** > **About**. Copy the number in parentheses too, because that is what tells one update from another.
 
 :::danger[Don't post your password]
@@ -425,6 +440,12 @@ The development team doesn't need your password and will never ask you for it. B
 - To get a reminder before an assignment is due, see [Notifications](./notifications.mdx).
 - For more tips, see [Things you may not know](./tips.mdx).
 
+<Platform is="android fdroid">
+
+To open this guide from the app, go to **Settings** > **About** and tap **Guide**.
+
+</Platform>
+
 ## Questions and answers {/* #faq */}
 
 :::qa[Is TigerDuck the school's official app?]
@@ -439,11 +460,43 @@ Reset it on the school's website. TigerDuck can't reset your password and can't 
 
 :::
 
-<Platform is="ios mac">
-
 :::qa[Why do I only see "Update required"?]
 
+<Platform is="ios mac">
+
 This version is too old, and TigerDuck's server no longer supports it. Tap **Update** to get the latest version from the App Store, and you can use the app again.
+
+</Platform>
+
+<Platform is="android">
+
+This version is too old, and TigerDuck's server no longer supports it. Tap **Update** to get the latest version from Google Play, and you can use the app again.
+
+</Platform>
+
+<Platform is="fdroid">
+
+This version is too old, and TigerDuck's server no longer supports it. Tap **Update** to get the latest version from F-Droid, and you can use the app again.
+
+</Platform>
+
+:::
+
+<Platform is="android">
+
+:::qa[Why does "Privacy & terms" appear again after an update?]
+
+When what the privacy policy covers changes, the app asks you to read it again, and the screen says what changed this time. Check both **Privacy policy** and **Delete account**, then tap **Continue** to get back to the app. Your sign-in and settings don't change.
+
+:::
+
+</Platform>
+
+<Platform is="android fdroid">
+
+:::qa[Why did the school email me about a sign-in from a new device?]
+
+When the school's sign-in system sees a device it doesn't know, it emails you about it. The first time you sign in to TigerDuck on this phone counts too. TigerDuck keeps the data the school uses to recognize this phone, so the school still knows it when you sign out and sign in again.
 
 :::
 

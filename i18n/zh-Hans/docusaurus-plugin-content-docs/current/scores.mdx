@@ -1,7 +1,7 @@
 ---
 title: 历年成绩
 description: 查看每学期的成绩、GPA、排名和学分，以及排名还没公布时 TigerDuck 怎么估算 GPA。
-source: 2c3ae9136143
+source: f5963c78df30
 ---
 
 “历年成绩”把你入学以来每一门课的成绩、每学期的 GPA 和排名放在同一页。学期刚结束、排名还没出来的那段时间，它会先用已经提交的成绩帮你估算 GPA。
@@ -48,11 +48,7 @@ TigerDuck 只在你打开这一页时才会去抓成绩，老师提交成绩的�
 
 学校的系统连不上时，画面会保留上一次的内容。
 
-<Platform is="ios mac">
-
 因为没有网络而更新失败的话，恢复连接之后会自动再试一次。
-
-</Platform>
 
 ## 看懂这一页 {/* #read */}
 
@@ -265,13 +261,13 @@ Mac 目前不能打开单一课程的详细数据，请在手机上查看。
 
 需要核对学校的原始数据时，可以直接打开学校的成绩查询系统。
 
-<Platform is="ios">
+<Platform is="ios android fdroid">
 
 点右上角的菜单，选“在网页中打开”。TigerDuck 会用内置浏览器打开学校的页面，并自动登录。
 
 </Platform>
 
-<Platform is="mac android fdroid">
+<Platform is="mac">
 
 从[信息系统](./information-system.mdx)搜索“成绩”，可以找到学校的成绩查询服务。
 
@@ -295,9 +291,15 @@ TigerDuck 目前没有 App 锁，也没有隐藏成绩的开关，这一页也�
 
 ## 放到底部导航栏 {/* #tab */}
 
-<Platform is="ios android fdroid">
+<Platform is="ios">
 
 到“设置”>“外观”>“自定义底部导航栏”，把“历年成绩”加进去。底部最多放四个功能，满了要先移除一个。
+
+</Platform>
+
+<Platform is="android fdroid">
+
+到“设置”>“外观”>“自定义底部导航栏”，把“历年成绩”拖到导航栏上。底部最多放四个功能，满了就拖到想换掉的功能上。
 
 </Platform>
 

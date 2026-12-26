@@ -2,7 +2,7 @@
 title: Notifications
 description: Which notifications TigerDuck sends, who sends them, where to turn them on or off, and what to check when a reminder doesn't arrive.
 platforms: [ios, android, fdroid]
-source: 1146ef3e4c81
+source: 848d206171ad
 ---
 
 TigerDuck notifies you when an assignment is almost due, when the school posts an announcement you care about, or when new mail arrives.
@@ -106,7 +106,7 @@ iOS shows the permission prompt only once. After you decline, the app can't ask 
 
 2. **Tap a row with a red dot**
 
-   This takes you straight to the matching page in the system settings.
+   This takes you straight to the matching page in the system settings. For **Background activity restriction** on vivo, OPPO, OnePlus, and realme, TigerDuck first lists what to tap next. The reason is in [Exact alarms and background activity restriction](#android-power).
 
 3. **Turn it on, then go back to TigerDuck**
 
@@ -149,11 +149,22 @@ On Android, due reminders are alarms that your phone sets itself, so the system'
 
 **Background activity restriction** decides whether the app can work when it isn't open. Tap this row to open the system's battery optimization list, find TigerDuck, and set it to unrestricted.
 
-:::warning[Some phone brands are especially strict]
+:::warning[On vivo, OPPO, OnePlus, and realme, allow TigerDuck to run in the background first]
 
-Phones from brands such as Xiaomi, OPPO, and Huawei stop background apps more aggressively than standard Android does. If you use one of these phones, take extra care to make sure background activity isn't restricted. Each brand names the option a little differently, so try searching for "battery" in the system settings.
+By default, the systems of these phones restrict apps from running in the background. Soon after you leave TigerDuck, vivo deletes the alarms TigerDuck has set and OPPO delays them, so reminders and [Live Updates](./live-activities.mdx) aren't on time. That's why **Background activity restriction** has a red dot until you allow it. OnePlus and realme use the same system as OPPO, and TigerDuck treats them the same way.
 
-Also, this row only checks whether the app is **forbidden** to run in the background. If the dot is green but reminders still often come late, go to the system settings and change TigerDuck to unrestricted.
+These systems don't let an app change this setting itself. When you tap this row, TigerDuck first lists the items to tap next, then opens TigerDuck's page in the system settings, where the first item to tap flashes once. The names of the items depend on the phone. For example:
+
+- vivo: **Battery usage** > **Background power control** > **Allow background power usage**
+- OPPO: **Battery usage** > **Allow background activity**
+
+:::
+
+:::warning[Other brands may also stop background apps]
+
+The systems of brands such as Xiaomi and Huawei stop background apps more aggressively than standard Android does. Each brand names the option a little differently, so try searching for "battery" in the system settings.
+
+On these phones, **Background activity restriction** only checks whether the app is **forbidden** to run in the background. If the dot is green but reminders still often come late, go to the system settings and change TigerDuck to unrestricted.
 
 :::
 
@@ -219,12 +230,18 @@ The reminder switch and times sync to your other devices through [TigerSync](./t
 
 </Platform>
 
+<Platform is="android">
+
+To let this phone use its own reminder times, turn off **Assignment due reminder settings** in **Settings** > **TigerSync** > **Synced content**.
+
+</Platform>
+
 ### When you don't get a reminder {/* #assignment-cancel */}
 
 You get no more reminders for an assignment if any one of these is true:
 
 - You submitted it on Moodle. For a group assignment, a submission by another member of your group counts too
-- You ignored it in TigerDuck, or marked it as complete on Android
+- You ignored it in TigerDuck
 - You ignored all assignments in that course
 - Moodle no longer accepts submissions for it
 - Due reminders are off
@@ -525,7 +542,7 @@ Check these in order:
 
 :::
 
-If all of these are fine, the reminder may have been canceled during the [check before sending](#assignment-check). For example, the assignment was already marked as complete, or your phone had no network at that moment.
+If all of these are fine, the reminder may have been canceled during the [check before sending](#assignment-check). For example, you had already ignored the assignment, or your phone had no network at that moment.
 
 </Platform>
 

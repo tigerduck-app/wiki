@@ -2,7 +2,7 @@
 title: School Mail
 description: "Read and send school mail in TigerDuck: how to sign in, search, and organize your mail, and why new mail notifications can come late."
 platforms: [ios, android, fdroid]
-source: b06244f7969b
+source: 10116c719d90
 ---
 
 You can read, answer, and organize your school mail (Mail2000) right in TigerDuck. After you sign in, your phone notifies you when new mail arrives.
@@ -266,7 +266,7 @@ You can mark mail as read without a connection too. TigerDuck remembers it and t
 | Gesture | Result |
 |---|---|
 | Swipe right | Marks the email as read or unread |
-| Swipe left | Deletes the email, after asking you first |
+| Swipe left | Deletes the email |
 | Touch and hold | Opens a menu where you can mark the email as read or unread, flag it, move it, or delete it |
 
 You can mark mail as read or flag it even without a network. TigerDuck remembers this and tells the school's server once you're online again.
@@ -286,6 +286,12 @@ Mail you delete goes to **Trash** first. If you delete something by mistake, fin
 <Platform is="ios">
 
 When you delete from the list, you aren't asked to confirm. You're asked only when you delete an email after opening it.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+You aren't asked to confirm, whether you delete an email from the list or after opening it.
 
 </Platform>
 
@@ -389,12 +395,6 @@ Go to **Settings** > **Account**, and tap **Sign out** next to **School Mail**.
 Signing out deletes your mail password, downloaded mail and attachments, the name shown to recipients, and the mute rules you set from this device. After you sign in again, you have to set these up once more.
 
 Mail on the school's server **isn't deleted**. It appears again after you sign in.
-
-<Platform is="android fdroid">
-
-The app doesn't ask you to confirm when you sign out.
-
-</Platform>
 
 :::
 

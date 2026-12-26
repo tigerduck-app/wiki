@@ -1,7 +1,7 @@
 ---
 title: Scores
 description: See your grades, GPA, rank and credits for every semester, and how TigerDuck estimates your GPA before ranks are published.
-source: 2c3ae9136143
+source: f5963c78df30
 ---
 
 **Scores** puts the grade of every course you have taken since you enrolled, and your GPA and rank for each semester, on one page. Right after a semester ends, before ranks are out, it estimates your GPA from the grades that have been submitted so far.
@@ -48,11 +48,7 @@ TigerDuck gets your grades only when you open this page, so you don't get a noti
 
 When the school's system can't be reached, the page keeps showing the previous content.
 
-<Platform is="ios mac">
-
 If an update fails because you have no network connection, the app tries again automatically once you are back online.
-
-</Platform>
 
 ## Understand this page {/* #read */}
 
@@ -265,13 +261,13 @@ You can't open the details of a single course on Mac yet. Check them on your pho
 
 When you need to check the school's original data, you can open the school's grades system directly.
 
-<Platform is="ios">
+<Platform is="ios android fdroid">
 
 Tap the menu in the upper-right corner and choose **Open in browser**. TigerDuck opens the school's page in the built-in browser and signs you in automatically.
 
 </Platform>
 
-<Platform is="mac android fdroid">
+<Platform is="mac">
 
 In [Information System](./information-system.mdx), search for "成績" (grades) to find the school's grades service.
 
@@ -295,9 +291,15 @@ In an online meeting, a live stream or a presentation, others can see the grades
 
 ## Add it to the bottom bar {/* #tab */}
 
-<Platform is="ios android fdroid">
+<Platform is="ios">
 
 Go to **Settings** > **Appearance** > **Customize bottom bar** and add **Scores**. The bottom bar holds up to four features, so if it is full, remove one first.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+Go to **Settings** > **Appearance** > **Customize bottom bar** and drag **Scores** onto the bar. The bottom bar holds up to four features, so if it is full, drag it onto the one you want to replace.
 
 </Platform>
 

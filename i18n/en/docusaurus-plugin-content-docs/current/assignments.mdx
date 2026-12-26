@@ -1,7 +1,7 @@
 ---
 title: Assignments and Moodle
 description: How TigerDuck gets your assignments from Moodle, how it organizes the list, and how to read a course's announcements, materials, grades, members and forums.
-source: acc55e364c7b
+source: a81107a8ac85
 ---
 
 After you sign in to the school system, TigerDuck gathers the Moodle assignments of all your courses this semester into one list, sorted by due time. Open an assignment to see its description, attachments, submission status and the teacher's feedback. Open a course to see its announcements, materials and grades on Moodle.
@@ -26,15 +26,17 @@ On the class table, a course with assignments you haven't submitted has an extra
 
 When you open the app or switch back to it from another app, TigerDuck gets your assignments from Moodle again, as long as the last update was more than a minute ago.
 
-If you have just submitted an assignment and want to check its status right away, pull down on Home. A normal update skips assignments that are already confirmed as submitted. Pulling down checks the submission status of every assignment again.
-
 </Platform>
 
 <Platform is="android fdroid">
 
 When you open the app or return to Home or the calendar, TigerDuck gets your assignments from Moodle again, at most once a minute. When the app isn't open, your phone also updates them in the background about every 15 minutes, as long as it has a network connection.
 
-If you have just submitted an assignment and want to check its status right away, pull down on Home. This checks the submission status of every assignment again.
+</Platform>
+
+<Platform is="ios android fdroid">
+
+If you have just submitted an assignment and want to check its status right away, pull down on Home. A normal update skips assignments that are already confirmed as submitted. Pulling down checks the submission status of every assignment again.
 
 </Platform>
 
@@ -64,13 +66,13 @@ Before it sends a reminder, the server asks Moodle once more. You don't get remi
 
 <Platform is="android">
 
-Android lets apps update in the background and wake up at a set time, so your phone schedules the reminders itself, without going through the server. Before a reminder appears, your phone asks Moodle once more. You don't get reminders for assignments that you have submitted, marked as complete or ignored. If the deadline has been extended, the reminder follows the new deadline.
+Android lets apps update in the background and wake up at a set time, so your phone schedules the reminders itself, without going through the server. Before a reminder appears, your phone asks Moodle once more. You don't get reminders for assignments that you have submitted or ignored. If the deadline has been extended, the reminder follows the new deadline.
 
 </Platform>
 
 <Platform is="fdroid">
 
-The F-Droid version has no TigerSync. Your assignment list and the marks you make are never uploaded, and your phone schedules all reminders itself. Before a reminder appears, your phone asks Moodle once more, and you don't get reminders for assignments that you have already submitted.
+The F-Droid version has no TigerSync. Your assignment list and the marks you make are never uploaded, and your phone schedules all reminders itself. Before a reminder appears, your phone asks Moodle once more. You don't get reminders for assignments that you have submitted or ignored. If the deadline has been extended, the reminder follows the new deadline.
 
 However, when you sign in, the app still sends your student ID, your Moodle access token and device information to TigerDuck's server, to create your TigerDuck account.
 
@@ -131,15 +133,9 @@ At the top of the list, you can switch which assignments to show:
 
 If you see **Overdue**, you still have a chance to submit, so go to Moodle and hand it in as soon as you can. The teacher decides whether late work loses points. Moodle accepting it doesn't guarantee that you get a grade for it.
 
-<Platform is="ios">
+<Platform is="ios android fdroid">
 
-On iPhone and iPad, the color of the time on Home shows the status: green is submitted, orange is submitted late, red is overdue, bold red means submissions are closed, and gray with an asterisk (\*) is an assignment you ignored.
-
-</Platform>
-
-<Platform is="android fdroid">
-
-By default, the list shows only how much time is left before the deadline. To see the date and time instead, go to **Settings** > **Pages** > **Home** and turn on **Show full due date**.
+The color of the time on Home shows the status: green is submitted, orange is submitted late, red is overdue, bold red means submissions are closed, and gray with an asterisk (\*) is an assignment you ignored.
 
 </Platform>
 
@@ -159,17 +155,7 @@ Until the grade is out, an item past its due time may show **Overdue**. If you a
 
 </Platform>
 
-<Platform is="ios mac">
-
 **Assignments without a due time are at the top.** They show "—" in place of the time, which means that the teacher hasn't set a deadline.
-
-</Platform>
-
-<Platform is="android fdroid">
-
-**Assignments without a due time are at the bottom.** They show "—" in place of the time, which means that the teacher hasn't set a deadline.
-
-</Platform>
 
 ## The assignment page {/* #assignment-page */}
 
@@ -205,21 +191,9 @@ The Mac app has no assignment page. When you click an assignment, its Moodle pag
 
 Moodle doesn't know that you have finished some assignments, such as those you hand in on paper, email to the teacher or complete in class. There are also assignments you never plan to submit.
 
-<Platform is="ios">
+<Platform is="ios android fdroid">
 
 Swipe left on an assignment in the list on Home to ignore it. Swipe again to undo this. You can also touch and hold an assignment to open a menu. It has **Ignore** as well, and you can also choose **Open in Moodle** or ignore all assignments of the course at once.
-
-</Platform>
-
-<Platform is="android fdroid">
-
-Swipe on an assignment in the list on Home:
-
-| Gesture | Result |
-|---|---|
-| Swipe right | Marks it as complete |
-| Swipe left | Ignores it |
-| Swipe again in the same direction | Removes the mark you just made |
 
 </Platform>
 
@@ -228,8 +202,6 @@ Swipe on an assignment in the list on Home:
 Right-click an assignment and choose **Ignore**. To undo this, right-click the same assignment and choose **Undo ignore**.
 
 </Platform>
-
-<Platform is="ios mac">
 
 An assignment you ignore leaves **Incomplete**:
 
@@ -250,47 +222,17 @@ Ignoring an assignment exists only in TigerDuck. It **doesn't change anything on
 
 :::info[Assignments you marked as complete before]
 
-iPhone, iPad and Mac no longer have **Mark as complete**, and the assignments you marked before are now ignored. Assignments you mark as complete on Android also appear as ignored here once they sync.
+TigerDuck no longer has **Mark as complete**, and the assignments you marked before are now ignored.
 
 :::
-
-</Platform>
-
-<Platform is="android fdroid">
-
-Both marks take the assignment out of **Incomplete** and stop its due reminders. The difference is where you find it afterward:
-
-| | Mark as complete | Ignore |
-|---|---|---|
-| When to use it | You handed it in some other way | You don't plan to submit it, or it doesn't concern you |
-| Where to find it afterward | **All** | **Ignored** |
-| Book icon on the class table (phone and tablet) | No longer counted | No longer counted |
-| Due reminders and the lock screen countdown | Stop | Stop |
-| Due date on the calendar | Stays | Stays |
-
-An assignment can have only one mark. When you add a new one, the old one is removed. You don't need to mark assignments that you have already submitted on Moodle.
-
-:::danger[Marking as complete is not submitting]
-
-Both marks exist only in TigerDuck. They **don't change anything on Moodle**, and your teacher can't see them. After you mark an assignment as complete, you get no more reminders even if you haven't actually submitted it, so make sure that you really have before you mark it.
-
-:::
-
-</Platform>
 
 ### Ignore all assignments of a course {/* #ignore-course */}
 
 If you are only auditing a course, or its assignments are all handed in somewhere else, you can ignore the whole course at once. The course's assignments that you haven't submitted, and any the teacher adds later, go straight to **Ignored**.
 
-<Platform is="ios">
+<Platform is="ios android fdroid">
 
 Touch and hold the course on the class table, or touch and hold any of its assignments on Home, and choose **Ignore all course assignments**. To undo this, choose **Stop ignoring course assignments** in the same place.
-
-</Platform>
-
-<Platform is="android fdroid">
-
-Touch and hold the course on the class table and choose **Ignore assignments**. To undo this, choose **Stop ignoring assignments** in the same place.
 
 </Platform>
 
@@ -391,15 +333,9 @@ Materials are listed by section, the way the teacher arranged them on Moodle. If
 
 Tap a file to download and open it. Tap it again partway through to stop the download. Downloaded files stay on your device. A file is downloaded again only when the teacher replaces it with a new version. When you open a file in TigerDuck, Moodle also records that you viewed it.
 
-<Platform is="ios">
+<Platform is="ios android fdroid">
 
 Touch and hold a file to share it with another app or choose **Open in Moodle**. A file you have downloaded also has **Delete cached file**, which deletes only this file. Tap the file to download it again.
-
-</Platform>
-
-<Platform is="android fdroid">
-
-Touch and hold a file to share it with another app or choose **Open in Moodle**.
 
 </Platform>
 
@@ -409,15 +345,11 @@ Right-click a file to share it with another app or choose **Open in Moodle**. A 
 
 </Platform>
 
-<Platform is="ios mac">
-
 The text the teacher wrote in each section appears too, and you can use search to find a file.
-
-</Platform>
 
 <Platform is="android fdroid">
 
-Only files, folders and links are listed here. Text the teacher wrote in a section doesn't appear, so open the page in Moodle when you need it.
+Pull down at the very top of the list to show the search field. Only the first two lines of the teacher's text are shown. If there is more, or if the text contains images, tables or links, tap it to open all of it.
 
 </Platform>
 
@@ -446,8 +378,8 @@ PDFs, images and Office documents open in the system preview. Code and text file
 | File | How it opens |
 |---|---|
 | PDFs, images, videos, audio | View or play them right in the app |
-| Word (docx), PowerPoint (pptx) | View them right in the app |
-| Code, text files, Markdown | View them right in the app |
+| Word (docx), PowerPoint (pptx), Markdown | View them right in the app |
+| Code and text files | With syntax highlighting. You can change the text size, and switch line wrapping, line numbers and the dark theme on or off |
 | Archives | You can see what is inside without extracting it, and tap a file to open it |
 | Excel and other files | Another app on your phone opens them |
 

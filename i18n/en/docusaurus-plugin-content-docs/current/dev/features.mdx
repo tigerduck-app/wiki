@@ -1,7 +1,7 @@
 ---
 title: Features and repositories
 description: Which repositories and folders implement each user feature, and the order for changes that span repositories.
-source: 6e98f6afcf1e
+source: b0dcd0586d12
 ---
 
 Before you change a feature, find every place it touches here. Paths refer to the development branch. The leading `swift/TigerDuck/` is left out for Apple, `app/src/main/java/org/ntust/app/tigerduck/` for Android, and `server/` for the backend.
@@ -13,7 +13,7 @@ Before you change a feature, find every place it touches here. Paths refer to th
 | Home | `Features/Home` | `ui/screen/home` | `app_home` | |
 | Class table | `Features/ClassTable`, `School/NTUST` | `ui/screen/classtable` | `course_catalog`, `routes/sync` | name-abbr |
 | Class table sharing | `Features/ClassTable/Sharing` | `data/sharing` | | web-share |
-| Pen pals | `Backend/PenPals`, `Features/ClassTable` | `penpal` (still on `dev`, not released) | `pen_pals` | web-share |
+| Pen pals | `Backend/PenPals`, `Features/ClassTable` | `penpal` | `pen_pals` | web-share |
 | Course changes and calendar | `School/Calendar`, `Features/Calendar` | `academic`, `coursechanges`, `ui/screen/calendar` | `academic_calendar`, `course_announcements` | announcement-classifier |
 | Assignments and Moodle | `School/Moodle`, `Features/CourseMoodle` | `data/moodle`, `ui/screen/coursemoodle` | `syncjobs`, `push/reminders.py` | moodle-selfhost |
 | Announcements | `Features/Bulletins` | `ui/screen/announcements` | `bulletins` | |

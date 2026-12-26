@@ -1,7 +1,7 @@
 ---
 title: Home
 description: How to use the time machine, assignment list and quick widgets on Home, and how to arrange Home the way you like it.
-source: 7f7531f2a950
+source: a60e0254ffa5
 ---
 
 Home shows where your next class is and which assignments you still have to submit. Right after you install the app, Home has two sections, **Time machine** and **Assignments**. You can add shortcuts to the features you use often, or change the order of the sections.
@@ -56,15 +56,7 @@ Home on Mac has no time machine. It shows course cards side by side instead, as 
 
 :::
 
-</Platform>
-
-<Platform is="ios">
-
 You can also double-tap the timeline to go straight back to the current time.
-
-</Platform>
-
-<Platform is="ios android fdroid">
 
 The colored blocks on the timeline are courses, in the same colors as in the class table. Gaps without classes are shortened. You can see about four weeks before and after the time where you stopped, and the timeline extends further when you drag to its edge. Your phone vibrates lightly as you drag, so you can feel how far you've moved.
 
@@ -124,12 +116,6 @@ The **Assignments** section lists your assignments from Moodle. Those that aren'
 | Ignored | Assignments you've ignored. This option doesn't appear if you haven't ignored any |
 
 Tap an assignment to open its details. To learn how to ignore an assignment, and what the colors of the due time mean, see [Assignments and Moodle](./assignments.mdx).
-
-<Platform is="android fdroid">
-
-Due times normally appear in a form like "3 days left". To see the exact date and time, turn on **Show full due date** in the menu in the upper-right corner.
-
-</Platform>
 
 ## Quick widgets {/* #shortcuts */}
 
@@ -273,7 +259,7 @@ You can't edit Home on Mac yet.
 
 ## Touch and hold a bottom tab {/* #long-press */}
 
-<Platform is="ios">
+<Platform is="ios android fdroid">
 
 You can touch and hold three of the bottom tabs:
 
@@ -289,7 +275,7 @@ To learn what happens after you scan, see [Share a class table](./class-table-sh
 
 <Platform is="android fdroid">
 
-On Android, you can touch and hold only the **Class table** tab. It lists all your class tables so you can switch between them. For details, see [Switch class tables](./class-table.mdx#switch).
+For details about touching and holding **Class table**, see [Switch class tables](./class-table.mdx#switch).
 
 </Platform>
 
@@ -339,7 +325,6 @@ These options are in the menu in the upper-right corner of Home, and also in **S
 
 | Setting | Default | What it does |
 |---|---|---|
-| Show full due date | Off | Shows the exact date and time for assignments |
 | Invert slider direction | Off | Dragging the time machine right shows later classes |
 | Assignment due reminders | On | Notifies you before an assignment is due. See [Notifications](./notifications.mdx) |
 | Live Updates | On | Shows countdowns for classes and assignments in the notification shade and on the lock screen. See [Live Updates](./live-activities.mdx) |
@@ -423,6 +408,16 @@ Usually, you changed your school password and your device still has the old one.
 :::qa[Why is it snowing on Home?]
 
 It's a decoration that TigerDuck turns on from time to time. The app has no switch for it. If it bothers you, go to the system's **Settings** > **Accessibility** > **Motion** and turn on **Reduce Motion**, and the snow stops.
+
+:::
+
+</Platform>
+
+<Platform is="android fdroid">
+
+:::qa[Why is it snowing on Home?]
+
+It's a decoration that TigerDuck turns on from time to time. The app has no switch for it. If it bothers you, turn on **Remove animations** in the accessibility options of the system settings. The snow then stops falling, but the snow piled up at the bottom of Home stays.
 
 :::
 

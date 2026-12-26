@@ -1,7 +1,7 @@
 ---
 title: Calendar
 description: The calendar puts assignment due times, the school calendar, holidays and semester dates in one month view, and you can set the holidays when you still have class.
-source: 1489cff5aebb
+source: 05d36349d0e6
 ---
 
 TigerDuck puts the due times of your Moodle assignments, the activities on the school calendar, holidays and semester dates in one month view. Tap a day to see what's on.
@@ -165,13 +165,12 @@ This switch affects the following places:
 
 | Place | When off (default) | When on |
 |---|---|---|
+| Class table | The whole column for that day turns gray | Looks the same as usual |
 | **Pin today's courses** at the top of the class table | Doesn't list that day's classes | Lists that day's classes |
 | Timeline on Home | Skips that day's classes | Shows that day's classes |
 | [Live Updates](./live-activities.mdx) for classes | Don't appear | Appear as usual |
 | [Widgets](./widgets.mdx) and [Wear OS watches](./watch.mdx) | Treat the day as having no classes | Show that day's classes |
 | [Export ICS](./class-table.mdx#export) | Leaves out that day's classes | Keeps that day's classes |
-
-The class table grid doesn't change for holidays. Classes on that day are still drawn on it as usual.
 
 </Platform>
 
@@ -179,13 +178,12 @@ The class table grid doesn't change for holidays. Classes on that day are still 
 
 | Place | When off (default) | When on |
 |---|---|---|
+| Class table | The whole column for that day turns gray | Looks the same as usual |
 | **Pin today's courses** at the top of the class table | Doesn't list that day's classes | Lists that day's classes |
 | Timeline on Home | Skips that day's classes | Shows that day's classes |
 | [Live Updates](./live-activities.mdx) for classes | Don't appear | Appear as usual |
 | [Widgets](./widgets.mdx) | Treat the day as having no classes | Show that day's classes |
 | [Export ICS](./class-table.mdx#export) | Leaves out that day's classes | Keeps that day's classes |
-
-The class table grid doesn't change for holidays. Classes on that day are still drawn on it as usual.
 
 </Platform>
 
@@ -218,7 +216,7 @@ Holidays and semester dates are checked every time you return to the app.
 
 <Platform is="android fdroid">
 
-TigerDuck gets your assignments and the school calendar again the first time you open the calendar after launching the app, and when you come back after being away for a while. To update right away, pull down on the Calendar page.
+TigerDuck gets your assignments and the school calendar again the first time you open the calendar after launching the app, and when you come back after being away for a while. To update right away, pull down on the Calendar page. If an update fails because there is no internet connection, the app tries again automatically once you're back online.
 
 Holidays and semester dates are checked every time you return to the app, and pulling down updates them too.
 

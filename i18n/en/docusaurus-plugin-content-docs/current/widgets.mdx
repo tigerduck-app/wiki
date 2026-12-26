@@ -1,7 +1,7 @@
 ---
 title: Widgets
 description: What each TigerDuck widget shows, how to add one to your Home Screen or desktop, how to choose a class table, and how often the content updates.
-source: ae1fa3b0ee20
+source: fefe343a40b2
 ---
 
 TigerDuck has three class table widgets and one library shortcut. They differ in size and in how much they show, and you can use several at once.
@@ -324,13 +324,25 @@ Control-click the widget, choose the item that starts with **Edit**, then click 
 
 <Platform is="android fdroid">
 
-On Android 12 or later, touch and hold the widget, then tap the pencil or settings icon to open **Choose class table**. Android 11 and earlier don't have this button. There you choose when you add the widget, and to change it later you have to remove the widget and add it again. If you haven't imported anyone's class table yet, you aren't asked.
+On Android 12 or later, touch and hold the widget, then tap the pencil or settings icon to open **Choose class table**. Android 11 and earlier don't have this button. There you choose when you add the widget, and to change it later you have to remove the widget and add it again. If you don't have anyone else's class table yet, you aren't asked.
+
+</Platform>
+
+<Platform is="android">
+
+Besides the class tables you imported, your [pen pals](./pen-pals.mdx)' class tables are listed in **Choose class table** too. Pen pals' class tables are updated through TigerSync, so if you turn off **Sync course information**, no pen pals are listed.
 
 </Platform>
 
 :::info[If the other person's class table is gone]
 
 If you delete an imported class table, the widget changes back to your own class table automatically.
+
+<Platform is="android">
+
+The same happens when you remove a pen pal. While **Sync course information** is off, a widget set to a pen pal shows your own class table, and it changes back to the pen pal's when you turn sync on again.
+
+</Platform>
 
 :::
 
@@ -434,6 +446,16 @@ On Android, the widgets are redrawn at these times:
 | When data in the app changes | You changed your class table, there is a new course change, or you imported someone else's class table |
 | After the phone restarts | Schedules the next updates again |
 
+</Platform>
+
+<Platform is="android">
+
+TigerDuck reads pen pals' class tables only while it is open, so a widget set to a pen pal also catches up only when you open the app.
+
+</Platform>
+
+<Platform is="android fdroid">
+
 :::info[If the widget changes to the next class a few minutes late]
 
 To change on time when a class starts or ends, the widget needs the system's **Exact alarms** permission. Without it, the widget still updates, but may be a few minutes late. You can check this in **Settings** > **Notifications** > **Notification permission settings**.
@@ -472,7 +494,7 @@ If the classes in the widget are different from those in the app, try these in o
 
 <Platform is="android fdroid">
 
-If the widget often updates only after you open the app, the system may be restricting TigerDuck from running in the background. Go to **Settings** > **Notifications** > **Notification permission settings** and change **Background activity restriction** to unrestricted.
+If the widget often updates only after you open the app, the system may be restricting TigerDuck from running in the background. Go to **Settings** > **Notifications** > **Notification permission settings** and change **Background activity restriction** to unrestricted. vivo and OPPO systems restrict it by default, and after you leave TigerDuck, the updates scheduled for the widgets are deleted or delayed. [Exact alarms and background activity restriction](./notifications.mdx#android-power) explains what to do.
 
 </Platform>
 
@@ -511,5 +533,11 @@ You have to open the app at least once after you install it. If you still can't 
 :::qa[Are the widgets different in the F-Droid version?]
 
 No. All four widgets and the Quick Settings tile are the same.
+
+<Platform is="android fdroid">
+
+Only the class tables you can choose are different: the F-Droid version has no pen pals, so in **Schedule (today)** and **Schedule (week)** you can choose only class tables you imported.
+
+</Platform>
 
 :::

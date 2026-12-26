@@ -1,7 +1,7 @@
 ---
 title: Share a class table
 description: How to send your class table to others as a QR code or a link, how to import someone else's, and what data a share code contains.
-source: 14b8448a947d
+source: 74046d5a3b47
 ---
 
 You can turn your class table into a QR code or a link and send it to someone. Once they import it, your class table appears in their TigerDuck.
@@ -10,7 +10,7 @@ A share code never expires, and you don't need TigerSync to make or import one. 
 
 ## Make a share code {/* #make */}
 
-<Platform is="ios">
+<Platform is="ios android fdroid">
 
 :::steps
 
@@ -27,6 +27,10 @@ A share code never expires, and you don't need TigerSync to make or import one. 
    Let the other person scan the QR code on your screen, or tap **Copy link** at the top right and paste the link into a chat.
 
 :::
+
+</Platform>
+
+<Platform is="ios android">
 
 :::warning["Share class table" on the class table page is a different feature]
 
@@ -56,23 +60,9 @@ A share code never expires, and you don't need TigerSync to make or import one. 
 
 </Platform>
 
-<Platform is="android fdroid">
+<Platform is="fdroid">
 
-:::steps
-
-1. **Open the share page**
-
-   On the class table page, tap **More actions** at the top right and choose **Share class table**.
-
-2. **Choose a semester**
-
-   Tap **Semester** and choose one semester, or choose **All semesters**.
-
-3. **Send it**
-
-   Let the other person scan the QR code on your screen, or tap **Copy link** and paste the link into a chat.
-
-:::
+**Share class table** in **More actions** on the class table page also opens this share code.
 
 </Platform>
 
@@ -144,7 +134,7 @@ The share page doesn't send its content to a server. The student ID and courses 
 
 ## Import someone else's class table {/* #import */}
 
-<Platform is="ios">
+<Platform is="ios android fdroid">
 
 | What you have | What to do |
 |---|---|
@@ -153,11 +143,19 @@ The share page doesn't send its content to a server. The student ID and courses 
 | A link you copied | Open the same scan screen and tap **Enter link** |
 | A link in a chat | Tap the link |
 
+</Platform>
+
+<Platform is="ios">
+
 :::tip[You can also scan with the built-in camera]
 
 When the iPhone's **Camera** app scans a share code, it opens TigerDuck's import screen directly. This way, TigerDuck doesn't need camera permission.
 
 :::
+
+</Platform>
+
+<Platform is="ios android fdroid">
 
 If you've removed **Home** from the tab bar, you don't have this menu. Instead, choose **Share class table** from **More actions** on the class table page, then tap **Scan** at the top left.
 
@@ -171,19 +169,6 @@ If you've removed **Home** from the tab bar, you don't have this menu. Instead, 
 | A link in a chat | Click the link |
 
 The Mac app doesn't scan with the camera. If someone only shows you the QR code on their screen, ask them to send you a link or a screenshot instead.
-
-</Platform>
-
-<Platform is="android fdroid">
-
-| What you have | What to do |
-|---|---|
-| A QR code on someone's screen | Touch and hold the **Class table** tab at the bottom, choose **Add class table**, then point the camera at the QR code |
-| A screenshot in your photos | Open the same scan screen and tap **Choose from photos** |
-| A link you copied | Open the same scan screen and tap **Enter link** |
-| A link in a chat | Tap the link |
-
-You can also open the same scan screen by choosing **Add class table** from **More actions** on the class table page.
 
 </Platform>
 
@@ -235,7 +220,7 @@ You can only view someone else's class table. You can't add or delete courses, a
 | Needs TigerSync | No | Both people have to turn it on |
 | Can be taken back | No | You can remove a pen pal at any time |
 | How long it's valid | No time limit | The invitation is valid for 10 minutes |
-| Devices | iPhone, iPad, Mac, Android | Pair on iPhone and iPad, view only on Mac |
+| Devices | iPhone, iPad, Mac, Android | Pair on iPhone, iPad, and Android, view only on Mac, not supported in the F-Droid version |
 
 ## Manage imported class tables {/* #manage */}
 
@@ -263,15 +248,9 @@ Switch to the class table first, then click **More actions** in the toolbar and 
 
 </Platform>
 
-<Platform is="ios">
+<Platform is="ios android fdroid">
 
 While you're viewing someone else's class table, you can also choose **Rename** or **Remove class table** from **More actions**.
-
-</Platform>
-
-<Platform is="android fdroid">
-
-While you're viewing someone else's class table, you can also choose **Rename** or **Delete user** from **More actions**. **Delete user** only deletes this class table from your phone and doesn't affect the other person.
 
 </Platform>
 
@@ -295,7 +274,7 @@ The image shows the course names and times, and also the classrooms if you show 
 
 :::warning[Your student ID is at the top right of the image]
 
-Before you post the image in public, crop out your student ID or cover it with a photo editor.
+Before you post the image in public, crop out your student ID or cover it with a photo editor. If you gave yourself a nickname, the image shows the nickname instead.
 
 :::
 
@@ -348,11 +327,11 @@ TigerDuck tells people apart by their student ID, so a new student ID becomes a 
 
 :::
 
-<Platform is="android fdroid">
+<Platform is="fdroid">
 
-:::qa[I scanned a classmate's QR code, and it says I need a newer version?]
+:::qa[I scanned a classmate's QR code, and it says "Not available on F-Droid"?]
 
-Your classmate's iPhone may be showing a pen pal invitation, not a share code. The Android app doesn't have pen pals yet. Ask your classmate to go to **Settings** > **Pages** > **Class table** > **Export class table** and let you scan that QR code.
+Your classmate is showing a pen pal invitation, not a share code. Pen pals sync through TigerSync, so the F-Droid version doesn't have this feature. Ask your classmate to go to **Settings** > **Pages** > **Class table** > **Export class table** and let you scan that QR code.
 
 :::
 
