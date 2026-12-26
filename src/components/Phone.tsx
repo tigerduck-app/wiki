@@ -19,13 +19,14 @@ import TOCItems from '@theme/TOCItems';
 import DeviceMobile from '@site/src/icons/device-mobile.svg';
 import X from '@site/src/icons/x.svg';
 import {SCREENS} from '@site/src/screens';
-import {SIMULATOR_URL} from '@site/src/simulator';
+import {SIMULATOR_URL, type Phone as PhoneName} from '@site/src/simulator';
 import styles from './Phone.module.css';
 
 declare module 'react' {
   namespace JSX {
     interface IntrinsicElements {
       'tigerduck-simulator': DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement> & {
+        platform: PhoneName;
         screen: string;
         theme: string;
         label: string;
@@ -54,6 +55,19 @@ export function useWide(): boolean | undefined {
   );
 }
 
+/** The phone the reader's platform has. */
+export function usePhone(): PhoneName {
+  return useSyncExternalStore(
+    (changed) => {
+      const observer = new MutationObserver(changed);
+      observer.observe(document.documentElement, {attributeFilter: ['data-platform']});
+      return () => observer.disconnect();
+    },
+    () => (/android|fdroid/.test(document.documentElement.dataset.platform ?? '') ? 'android' : 'ios'),
+    () => 'ios',
+  );
+}
+
 /** As long as Phone.module.css takes to cover the screen. */
 const COVER_MS = 200;
 
@@ -63,7 +77,7 @@ const COVER_MS = 200;
  * It cuts from one screen to the next, with an empty one in between. So the screen fades out before it is
  * told of another one, and comes back once the simulator says `ready`.
  */
-function Phone({screen, asked, onEscape}: {screen: string; asked?: Preview; onEscape?: () => void}): ReactNode {
+function Phone({phone: platform, screen, asked, onEscape}: {phone: PhoneName; screen: string; asked?: Preview; onEscape?: () => void}): ReactNode {
   const {colorMode} = useColorMode();
   const {i18n} = useDocusaurusContext();
   const phone = useRef<HTMLElement & {start(): void; stop(): void}>(null);
@@ -109,6 +123,7 @@ function Phone({screen, asked, onEscape}: {screen: string; asked?: Preview; onEs
     <div className={styles.phone}>
       <tigerduck-simulator
         ref={phone}
+        platform={platform}
         screen={first}
         lang={i18n.currentLocale === 'en' ? 'en' : 'zh'}
         theme={colorMode}
@@ -175,10 +190,13 @@ const Shown = createContext<{shown?: Preview; show: (preview: Preview) => void}>
 export function PhoneColumn(): ReactNode {
   const {metadata} = useDoc();
   const {shown} = useContext(Shown);
+  const phone = usePhone();
+  const {top, sections} = SCREENS[metadata.id][phone];
   return (
     <div className={styles.column}>
       <Contents />
-      <div className={styles.stand}>{useWide() && <Phone screen={shown?.screen ?? SCREENS[metadata.id].top} asked={shown} />}</div>
+      {/* The other platform's is another phone, on the same section if it has a screen for it. */}
+      <div className={styles.stand}>{useWide() && <Phone key={phone} phone={phone} screen={sections?.[shown?.id ?? ''] ?? top} asked={shown} />}</div>
     </div>
   );
 }
@@ -187,6 +205,7 @@ export function PhoneColumn(): ReactNode {
 export function PhoneSheet({children}: {children: ReactNode}): ReactNode {
   const [shown, show] = useState<Preview>();
   const wide = useWide();
+  const phone = usePhone();
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     if (shown && !wide) dialog.current?.showModal();
@@ -211,7 +230,7 @@ export function PhoneSheet({children}: {children: ReactNode}): ReactNode {
             </button>
           </div>
           <div className={styles.stand}>
-            <Phone screen={shown.screen} onEscape={close} />
+            <Phone phone={phone} screen={shown.screen} onEscape={close} />
           </div>
         </dialog>
       )}
@@ -229,7 +248,7 @@ export function PhoneHeading(props: ComponentProps<typeof MDXHeading>): ReactNod
   const {metadata, toc} = useDoc();
   const {shown, show} = useContext(Shown);
   const wide = useWide();
-  const screen = SCREENS[metadata.id]?.sections?.[props.id ?? ''];
+  const screen = SCREENS[metadata.id]?.[usePhone()].sections?.[props.id ?? ''];
   // Not in the server's HTML, where the search would read it as a part of the heading.
   if (wide === undefined || !screen) return <MDXHeading {...props} />;
   return (

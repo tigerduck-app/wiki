@@ -10,23 +10,48 @@
   margin-bottom: -9rem;
 }
 
+/* The simulator's frame, and the screen in it. */
 .stand {
-  /* As wide as it can be with the phone's 434 x 900 in the height left. */
-  width: min(100%, 340px, (100dvh - var(--taken)) * 434 / 900);
+  --w: 434;
+  --h: 900;
+  --x: 16;
+  --y: 13;
+  --screen-w: 402;
+  --screen-h: 874;
+  --radius: 57;
+  --page: #f2f2f7;
+  --camera: block;
+  /* As wide as it can be with the whole phone in the height left. */
+  width: min(100%, 340px, (100dvh - var(--taken)) * var(--w) / var(--h));
   margin: 0 auto;
-  aspect-ratio: 434 / 900;
+  aspect-ratio: var(--w) / var(--h);
+}
+
+:global(html:is([data-platform='android'], [data-platform='fdroid'])) .stand {
+  --w: 440;
+  --h: 937;
+  --x: 13;
+  --y: 11;
+  --screen-w: 412;
+  --screen-h: 915;
+  --radius: 30;
+  --page: #fff;
+  --camera: none;
 }
 
 .phone {
   position: relative;
 }
 
-/* Lies on the simulator's screen, which is 402 x 874 at 16, 13 in its frame of 434 x 900, and has the color of the app's pages. */
+/* Lies on the simulator's screen, and has the color of the app's pages. */
 .cover {
   position: absolute;
-  inset: calc(100% * 13 / 900) calc(100% * 16 / 434);
-  background: #f2f2f7;
-  border-radius: calc(100% * 57 / 402) / calc(100% * 57 / 874);
+  top: calc(100% * var(--y) / var(--h));
+  left: calc(100% * var(--x) / var(--w));
+  width: calc(100% * var(--screen-w) / var(--w));
+  height: calc(100% * var(--screen-h) / var(--h));
+  background: var(--page);
+  border-radius: calc(100% * var(--radius) / var(--screen-w)) / calc(100% * var(--radius) / var(--screen-h));
   opacity: 0;
   transition: opacity 0.4s ease;
   pointer-events: none;
@@ -42,9 +67,10 @@
   background: #000;
 }
 
-/* The camera, which is a part of the frame. */
+/* The iPhone's camera, which is a part of the frame. */
 .cover::before {
   position: absolute;
+  display: var(--camera);
   top: calc(100% * 11 / 874);
   left: calc(100% * 138 / 402);
   width: calc(100% * 126 / 402);

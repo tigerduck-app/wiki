@@ -45,6 +45,11 @@
   border-color: #3a3a3c;
 }
 
+/* Android's screen has smaller corners. */
+:global(html:is([data-platform='android'], [data-platform='fdroid'])) .phone {
+  border-radius: 18px;
+}
+
 .phone img {
   width: 100%;
   height: auto;
@@ -138,7 +143,6 @@
   width: max(100%, 14rem);
   max-width: none;
   height: auto;
-  translate: 0 var(--top);
   transition: scale 0.25s var(--ease);
 }
 

@@ -35,6 +35,11 @@
   border-radius: 34px;
 }
 
+/* Android's screen has smaller corners. */
+.image[data-for~='android'] {
+  border-radius: 22px;
+}
+
 .start {
   position: absolute;
   bottom: 1rem;
