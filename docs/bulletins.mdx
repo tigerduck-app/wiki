@@ -7,7 +7,7 @@ description: TigerDuck 怎麼收集和整理學校公佈欄的公告，以及怎
 
 <Simulator screen="announcements" alt="公告頁，列出各處室的公告和摘要" />
 
-<Platform is="ios mac">
+<Platform is="ios mac android">
 
 :::info[要先登入校務系統]
 
@@ -17,17 +17,11 @@ description: TigerDuck 怎麼收集和整理學校公佈欄的公告，以及怎
 
 </Platform>
 
-<Platform is="android fdroid">
+<Platform is="fdroid">
 
 :::info[沒有登入也能看]
 
 閱讀、篩選和搜尋公告都不需要登入。
-
-<Platform is="android">
-
-設定公告通知時才需要登入校務系統，因為通知規則會存在 TigerDuck 的伺服器上。
-
-</Platform>
 
 :::
 
@@ -215,15 +209,9 @@ Mac 目前不能只看未讀，還沒讀過的公告會有圓點。
 
 打開一則公告，就會標示為已讀。
 
-<Platform is="ios">
+<Platform is="ios android fdroid">
 
-不想點進去的話，在公告上往左滑就能切換已讀和未讀。看過但之後還要處理的公告，可以用同樣的方法改回未讀。
-
-</Platform>
-
-<Platform is="android fdroid">
-
-不想點進去的話，在公告上往左或往右滑就能切換已讀和未讀。看過但之後還要處理的公告，可以用同樣的方法改回未讀。
+不想點進去的話，在公告上往右滑就能切換已讀和未讀。看過但之後還要處理的公告，可以用同樣的方法改回未讀。
 
 </Platform>
 
@@ -428,6 +416,12 @@ Mac 例外，每次打開公告的內容都需要網路。
 :::qa[通知太多怎麼辦？]
 
 把規則設得更具體，例如處室和類別都選，模式用「全部符合」，或先停用不需要的規則。想完全停止的話，在公告通知的設定裡關掉推播。
+
+<Platform is="android">
+
+如果每一則公告都通知，檢查有沒有規則的處室或類別留空，模式卻是「任一符合」。留空代表「全部」，所以每一則公告都符合這樣的規則，請把模式改成「全部符合」。以前用「套用預設規則」加的規則也可能是這樣。
+
+</Platform>
 
 :::
 

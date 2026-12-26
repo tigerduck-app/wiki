@@ -47,11 +47,7 @@ TigerDuck 只在你打開這一頁時才會去抓成績，老師送出成績的�
 
 學校的系統連不上時，畫面會保留上一次的內容。
 
-<Platform is="ios mac">
-
 因為沒有網路而更新失敗的話，恢復連線之後會自動再試一次。
-
-</Platform>
 
 ## 看懂這一頁 {/* #read */}
 
@@ -264,13 +260,13 @@ Mac 目前不能打開單一課程的詳細資料，請在手機上查看。
 
 需要核對學校的原始資料時，可以直接打開學校的成績查詢系統。
 
-<Platform is="ios">
+<Platform is="ios android fdroid">
 
 點右上角的選單，選「在網頁開啟」。TigerDuck 會用內建瀏覽器打開學校的頁面，並自動登入。
 
 </Platform>
 
-<Platform is="mac android fdroid">
+<Platform is="mac">
 
 從[資訊系統](./information-system.mdx)搜尋「成績」，可以找到學校的成績查詢服務。
 
@@ -294,9 +290,15 @@ TigerDuck 目前沒有 App 鎖，也沒有隱藏成績的開關，這一頁也�
 
 ## 放到底部功能列 {/* #tab */}
 
-<Platform is="ios android fdroid">
+<Platform is="ios">
 
 到「設定」>「外觀」>「自訂底部功能列」，把「歷年成績」加進去。底部最多放四個功能，滿了要先移除一個。
+
+</Platform>
+
+<Platform is="android fdroid">
+
+到「設定」>「外觀」>「自訂底部功能列」，把「歷年成績」拖到功能列上。底部最多放四個功能，滿了就拖到想換掉的功能上。
 
 </Platform>
 

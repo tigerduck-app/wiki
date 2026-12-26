@@ -21,7 +21,7 @@ export const watchOnFDroid = "傳資料到手錶需要 Google Play 服務，F-Dr
 | [課程教材](./assignments.mdx#course-pages) | <Yes /> | <Yes /> | <Yes /> | <Yes /> |
 | [行事曆](./calendar.mdx) | <Yes /> | <Partly>事件不能點開，「還要上課？」要在手機上設定</Partly> | <Yes /> | <Yes /> |
 | [歷年成績](./scores.mdx) | <Yes /> | <Partly>沒有學分統計和單一課程的詳細資料</Partly> | <Yes /> | <Yes /> |
-| [教學評量](./course-evaluation.mdx) | <Yes /> | <No>尚未支援，請從資訊系統打開學校的網頁填寫</No> | <No>尚未支援，請從資訊系統打開學校的網頁填寫</No> | <No>尚未支援，請從資訊系統打開學校的網頁填寫</No> |
+| [教學評量](./course-evaluation.mdx) | <Yes /> | <No>尚未支援，請從資訊系統打開學校的網頁填寫</No> | <Yes /> | <Yes /> |
 | **校園和朋友** | | | | |
 | [公告](./bulletins.mdx) | <Yes /> | <Partly>不能用處室和類別篩選，也不會顯示「重要」</Partly> | <Yes /> | <Yes /> |
 | [信箱](./mail.mdx) | <Yes /> | <No>尚未支援，可以使用學校信箱的網頁版</No> | <Yes /> | <Yes /> |
@@ -30,7 +30,7 @@ export const watchOnFDroid = "傳資料到手錶需要 Google Play 服務，F-Dr
 | [資訊系統](./information-system.mdx) | <Yes /> | <Partly>用你的瀏覽器打開，不會自動登入</Partly> | <Yes /> | <Yes /> |
 | [社團](./clubs.mdx) | <Yes /> | <No>尚未支援</No> | <Yes /> | <Yes /> |
 | [課表分享](./class-table-sharing.mdx) | <Yes /> | <Partly>不能用相機掃描，請用圖片或連結匯入</Partly> | <Yes /> | <Yes /> |
-| [筆友](./pen-pals.mdx) | <Yes /> | <Partly>可以查看，配對要在 iPhone 或 iPad 上進行</Partly> | <No>尚未支援，可以改用課表分享</No> | <No>尚未支援，可以改用課表分享</No> |
+| [筆友](./pen-pals.mdx) | <Yes /> | <Partly>可以查看，配對要在 iPhone、iPad 或 Android 上進行</Partly> | <Yes /> | <No>筆友要靠 TigerSync 同步，可以改用課表分享</No> |
 | **工具和同步** | | | | |
 | [小工具](./widgets.mdx) | <Yes /> | <Yes /> | <Yes /> | <Yes /> |
 | [即時動態、即時更新](./live-activities.mdx) | <Yes /> | <No>Mac 版不會產生即時動態。macOS 26 以上可以在選單列顯示 iPhone 的即時動態</No> | <Yes /> | <Yes /> |
@@ -44,7 +44,7 @@ export const watchOnFDroid = "傳資料到手錶需要 Google Play 服務，F-Dr
 | 虛擬入館證 | <Yes /> | <No>{watchOnMac}</No> | <Yes /> | <No>{watchOnFDroid}</No> |
 | 錶面上的「下一堂課」 | <Yes /> | <No>{watchOnMac}</No> | <Yes /> | <No>{watchOnFDroid}</No> |
 | 智慧型堆疊或資訊方塊 | <Yes /> | <No>{watchOnMac}</No> | <Yes /> | <No>{watchOnFDroid}</No> |
-| 在手錶上要求同步 | <Yes /> | <No>{watchOnMac}</No> | <No>手錶上沒有同步的按鈕，請打開手機上的 TigerDuck</No> | <No>{watchOnFDroid}</No> |
+| 在手錶上要求同步 | <Yes /> | <No>{watchOnMac}</No> | <Partly>沒有同步的按鈕，重新打開手錶上的 TigerDuck 就會向手機要一次</Partly> | <No>{watchOnFDroid}</No> |
 | 作業、成績、公告 | <No>尚未支援</No> | <No>{watchOnMac}</No> | <No>尚未支援</No> | <No>{watchOnFDroid}</No> |
 
 </div>
@@ -55,4 +55,4 @@ export const watchOnFDroid = "傳資料到手錶需要 Google Play 服務，F-Dr
 
 **iPad** 和 iPhone 是同一個 App。iPad 沒有[翻面打開入館證](./library.mdx#flip)和動態島，但有特大尺寸的小工具。
 
-**F-Droid** 的規範不允許使用 Google 的服務，所以少了推播、同步和手錶。要選哪一個版本，請看[安裝與登入](./getting-started.mdx#fdroid)。
+**F-Droid** 的規範不允許使用 Google 的服務，所以少了推播、同步、筆友和手錶。要選哪一個版本，請看[安裝與登入](./getting-started.mdx#fdroid)。
