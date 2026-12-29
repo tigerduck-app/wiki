@@ -53,7 +53,7 @@ export function Hero({children}: {children: ReactNode}): ReactNode {
     <div className={styles.hero}>
       <div className={styles.words}>{children}</div>
       <div className={styles.devices}>
-        {['home', 'class-table', 'library'].map((name) => (
+        {['home', 'class-table', 'scores'].map((name) => (
           <div key={name} className={styles.phone}>
             <Screen name={name} alt="" />
           </div>
