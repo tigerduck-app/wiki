@@ -2,7 +2,7 @@
 title: School Mail
 description: "Read and send school mail in TigerDuck: how to sign in, search, and organize your mail, and why new mail notifications can come late."
 platforms: [ios, android, fdroid]
-source: 10116c719d90
+source: 68235935dd97
 ---
 
 You can read, answer, and organize your school mail (Mail2000) right in TigerDuck. After you sign in, your phone notifies you when new mail arrives.
@@ -49,6 +49,12 @@ School Mail and the school system are two separate accounts. If you sign out of 
 
 Tap an email to open it. This also marks it as read, and its notification disappears. If you want to deal with it later, you can mark it as unread again from **More actions**.
 
+<Platform is="ios">
+
+Touch and hold an email in the list to preview it. It stays unread. Tap the preview to open the email.
+
+</Platform>
+
 While the School Mail page is open, it checks for new mail every 60 seconds. If you don't want to wait, pull down to update right away.
 
 ### Folders {/* #folders */}
@@ -78,7 +84,7 @@ To mark many emails as read at once, **touch and hold** the same button and choo
 
 ### Search mail {/* #search */}
 
-Pull down at the top of the list, and **Search mail** appears. Type some text, then tap the search key on the keyboard. You can find sender names and addresses, subjects, and the text of emails. The search covers the folder you're in, so to search everything at once, switch to **All mail** first.
+Pull down at the top of the list, and the search field appears. Type some text, then tap the search key on the keyboard. You can find sender names and addresses, subjects, and the text of emails. The search covers the folder you're in, so to search everything at once, switch to **All mail** first.
 
 The school's mail server doesn't accept searches in Chinese, and each search has to wait for its response. So TigerDuck downloads the text of your mail to your phone and searches it right there. This way you can search in Chinese, and the school's server doesn't know what you searched for.
 
@@ -165,13 +171,29 @@ When you tap a link in an email, TigerDuck first asks "Open this link?" and show
 
 Tap the button at the bottom right to write a new email. Type a few letters in **To**, and TigerDuck lists up to five suggestions, all of them people you've exchanged mail with. The people you contact more often and more recently come first. The list comes from the mail on your phone, and TigerDuck doesn't read your contacts.
 
-The body is plain text, with no formatting such as bold or colors. When you need to copy someone in, tap **Add Cc/Bcc**.
+<Platform is="ios">
+
+To write to someone in your contacts, tap the field, then the plus button on its right, and choose the person from the system's contact list. TigerDuck gets only the name and address you choose, so it doesn't need permission to read your contacts.
+
+Tap a recipient you've entered to edit or remove it. A recipient whose address isn't valid turns red, and until you correct it, you can't send the email or save it as a draft.
+
+**Cc/Bcc** is normally a single row. Tap it to open separate Cc and Bcc rows.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+When you need to copy someone in, tap **Add Cc/Bcc**.
+
+</Platform>
+
+The body is plain text, with no formatting such as bold or colors.
 
 ### Reply and forward {/* #reply */}
 
 <Platform is="ios">
 
-In an email, tap **Reply options**, then choose the kind you want. You can also do this without opening the email: swipe left on it in the list, then tap **More actions**.
+In an email, tap **Reply options**, then choose the kind you want. You can also do this without opening the email: touch and hold it in the list, and the top row of the menu has **Reply**, **Reply all** and **Forward**.
 
 </Platform>
 
@@ -197,7 +219,23 @@ When a teacher writes back to your whole group and you choose **Reply**, only th
 
 <Platform is="ios">
 
-Use **Attach file** to choose files, and **Attach photo** to choose photos.
+Tap the paperclip in the bottom right corner and choose what to add:
+
+| Option | What it adds |
+|---|---|
+| Attach file | Files from the Files app |
+| Scan text | Text on paper, read by the camera and put into the body. Older iPads don't have this option |
+| Scan document | Pages scanned with the camera, as one PDF |
+| Photo library | Pictures from the Photos app |
+| Take photo | A photo taken with the camera |
+
+Attachments are listed below the body. Tap one to preview it (except HTML and SVG files), or tap the cross on its right to remove it.
+
+:::info[Can't find the paperclip?]
+
+The paperclip is hidden while you're entering recipients. Tap **Subject** or the body, and it appears.
+
+:::
 
 </Platform>
 
@@ -213,7 +251,7 @@ The limit for a whole email is 50 MB. Attachments are converted before they're s
 
 <Platform is="ios">
 
-After you tap **Send**, you aren't asked to confirm. The email waits for five seconds first, and "Sending…" appears at the bottom of the screen.
+Tap the up arrow in the top right corner. The email waits for five seconds first, and "Sending…" appears at the bottom of the screen. If there's no subject, TigerDuck first asks "Send without a subject?"
 
 </Platform>
 
@@ -235,7 +273,24 @@ If you switch to another app or go to the home screen before the five seconds ar
 
 If you leave while you're still writing, TigerDuck asks whether you want to save the email as a draft. Drafts are stored on the school's server, so you can start an email on your phone and finish it in the web version on a computer. To continue on your phone, go to the **Drafts** folder and tap the email.
 
+<Platform is="ios">
+
+If you changed anything and tap the cross in the top left corner, you can choose:
+
+| Option | Result |
+|---|---|
+| Delete draft | The email isn't kept, and a copy already in **Drafts** moves to **Trash** |
+| Discard changes | Only the changes you just made are dropped, and the copy in **Drafts** stays as it was. Appears only for an email you opened from **Drafts** |
+| Save draft | Saves the email in **Drafts** |
+| Keep editing | Takes you back to the email |
+
+</Platform>
+
+<Platform is="android fdroid">
+
 Bcc recipients aren't saved in the draft. After you open the draft again, remember to fill them in again.
+
+</Platform>
 
 ### Name shown to recipients {/* #display-name */}
 
@@ -254,8 +309,9 @@ You can handle mail right in the list, without opening it.
 | Swipe right | Marks the email as read or unread |
 | Swipe left | Shows **Delete**, **Flag**, and **More actions** |
 | Swipe left all the way | Deletes the email directly |
+| Touch and hold | Previews the email and opens a menu |
 
-**More actions** has reply, forward, and **Move to…**.
+**More actions** and the touch-and-hold menu have the same options: reply, forward, flag, mark as read or unread, **Move to…**, and delete.
 
 You can mark mail as read without a connection too. TigerDuck remembers it and tells the school's server once you're back online.
 
@@ -444,7 +500,7 @@ The school's server doesn't keep flags in some folders, and TigerDuck doesn't sh
 
 <Platform is="ios">
 
-Also, on iPhone you can add a flag only from the list. The option isn't there after you open the email. Go back to the list and swipe left on that email to find it.
+Also, on iPhone you can add a flag only from the list. The option isn't there after you open the email. Go back to the list and swipe left on that email, or touch and hold it, to find it.
 
 </Platform>
 

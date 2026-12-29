@@ -1,9 +1,11 @@
 ---
 title: name-abbr
-description: 臺科大課程名稱與教室名稱的縮寫對照表。
+description: 臺科大課程名稱與教室名稱的縮寫對照表，以及社團的搜尋關鍵字。
 ---
 
 課表格子很小，英文課名常常放不下。這個 repo 提供兩份 JSON 對照表，兩個 App 用它縮短名稱。資料來自學校的課程查詢系統，包含臺大、臺師大的三校課程。
+
+另外一份是社團的搜尋關鍵字，由人工編輯，目前只有 iPhone 版使用。想讓社團用別的名字也搜得到，在它的 `keywords` 加上去。
 
 教室表另外收錄拼音與英譯欄位，不少項目目前還是空的，歡迎補齊；發現不好讀的課名縮寫也可以直接改。
 
@@ -42,6 +44,14 @@ git submodule add https://github.com/tigerduck-app/name-abbr
 ```
 
 查不到的名稱請保留原文。
+
+`club-search-keywords.json` 一行一個社團，`id` 是社團系統的編號，`name` 只供辨識：
+
+```json
+{"id": 139, "name": "開源技術開發研究社", "keywords": ["Google Developer Groups on Campus"]}
+```
+
+依序包含輸入的每個字就算符合，不分大小寫，所以輸入 `gdgoc` 也找得到這個社團。中英文名稱本來就能搜尋，不用填。
 
 ## 改之前要知道 {/* #before */}
 
