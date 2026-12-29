@@ -33,6 +33,21 @@
   --ifm-font-color-base: #fff;
 }
 
+/* The name where it stands as a name, not inside a text, as on the website. The file holds the letters of
+   the name only. Jua has one weight, and smaller capitals than Inter. */
+@font-face {
+  font-family: Jua;
+  src: url('/fonts/jua-tigerduck.woff2') format('woff2');
+  font-display: swap;
+}
+
+.wordmark {
+  font-family: Jua, var(--ifm-font-family-base);
+  font-size: 1.15em;
+  font-weight: 400;
+  line-height: 1;
+}
+
 .navbar {
   border-bottom: 2px solid var(--brand-yellow);
 }
