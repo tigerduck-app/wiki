@@ -37,7 +37,7 @@ const DETAILS: Record<string, Record<Phone, number> & {centered?: boolean}> = {
   library: {ios: 166, android: 166, centered: true},
   'empty-classrooms': {ios: 118, android: 108},
   'information-system': {ios: 178, android: 222},
-  clubs: {ios: 124, android: 640},
+  clubs: {ios: 120, android: 640},
 };
 
 /** The top of the overview: its content beside the app on phones and a watch. */

@@ -60,6 +60,7 @@ export const SCREENS: Record<string, Record<Phone, Screens>> = {
         'common-courses': 'course-member',
         archives: 'course-archive',
         mail: 'mail',
+        'mail-preview': 'mail-peek',
         'undo-send': 'mail-compose',
         'read-all': 'mail-unread-menu',
         personal: 'settings',
@@ -263,6 +264,7 @@ export const SCREENS: Record<string, Record<Phone, Screens>> = {
     ios: {
       top: 'mail',
       sections: {
+        read: 'mail-peek',
         folders: 'mail-all',
         unread: 'mail-unread',
         search: 'mail-search-results',
@@ -272,8 +274,8 @@ export const SCREENS: Record<string, Record<Phone, Screens>> = {
         warnings: 'mail-warning',
         compose: 'mail-compose',
         reply: 'mail-message-reply-menu',
-        attach: 'mail-compose-end',
-        drafts: 'mail-drafts',
+        attach: 'mail-forward-attachment',
+        drafts: 'mail-compose-draft-leave',
         'display-name': 'settings-mail',
         organize: 'mail-swipe-actions',
         delete: 'mail-trash',
@@ -376,6 +378,7 @@ export const SCREENS: Record<string, Record<Phone, Screens>> = {
     ios: {
       top: 'clubs',
       sections: {
+        subscribe: 'clubs-search-keyword',
         read: 'class-table',
         overlap: 'clubs-activity',
         colors: 'clubs-list-color',
