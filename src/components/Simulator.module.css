@@ -44,6 +44,18 @@
   position: absolute;
   bottom: 1rem;
   left: 50%;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  color: var(--ifm-background-surface-color);
+  background: var(--ifm-color-primary);
+  border-radius: 50%;
   transform: translateX(-50%);
   box-shadow: var(--ifm-global-shadow-md);
+}
+
+.start svg {
+  width: 1.6rem;
+  height: 1.6rem;
 }

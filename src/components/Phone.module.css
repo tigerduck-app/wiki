@@ -193,22 +193,26 @@
 }
 
 .open {
-  display: inline-flex;
-  gap: 0.2rem;
-  align-items: center;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
   margin-left: 0.6rem;
-  padding: 0.2rem 0.65rem 0.2rem 0.45rem;
+  padding: 0;
   color: var(--ifm-color-primary);
-  font-weight: 600;
-  font-size: 0.8125rem;
-  font-family: inherit;
-  line-height: 1.25rem;
-  white-space: nowrap;
   vertical-align: middle;
   background: color-mix(in srgb, var(--ifm-color-primary) 12%, transparent);
   border: 0;
-  border-radius: 999px;
+  border-radius: 50%;
   cursor: pointer;
+}
+
+/* Room for a finger. */
+.open::after {
+  position: absolute;
+  inset: -0.5rem -0.25rem;
+  content: '';
 }
 
 .open[aria-current='true'] {

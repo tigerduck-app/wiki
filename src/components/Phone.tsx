@@ -257,10 +257,10 @@ export function PhoneHeading(props: ComponentProps<typeof MDXHeading>): ReactNod
       <button
         type="button"
         className={styles.open}
+        title={translate({id: 'simulator.start', message: '查看預覽'})}
         aria-current={shown?.id === props.id}
         onClick={() => show({screen, id: props.id, title: toc.find(({id}) => id === props.id)?.value.replace(/<[^>]+>/g, '') ?? metadata.title})}>
         <DeviceMobile aria-hidden />
-        <Translate id="simulator.start">查看預覽</Translate>
       </button>
     </MDXHeading>
   );
