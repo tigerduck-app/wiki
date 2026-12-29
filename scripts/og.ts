@@ -31,6 +31,8 @@ const read = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
 const dataUrl = (path: string, type: string) => `data:${type};base64,${readFileSync(path).toString('base64')}`;
 const escape = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
 const logo = dataUrl('static/img/logo.png', 'image/png');
+const jua = dataUrl('static/fonts/jua-tigerduck.woff2', 'font/woff2');
+const wordmark = '<span class="wordmark">TigerDuck</span>';
 
 function section(locale: string, page: string) {
   const label = page.startsWith('dev/') ? '開發者' : '使用說明';
@@ -56,6 +58,8 @@ function html(locale: string, page: string) {
     font-family: -apple-system, 'PingFang TC'; -webkit-font-smoothing: antialiased;
     background: radial-gradient(circle at 78% 42%, #ffe48a, #fff3c9 38%, #fffdf6 72%);
   }
+  @font-face { font-family: Jua; src: url(${jua}); }
+  .wordmark { font-family: Jua; font-size: 1.15em; font-weight: 400; line-height: 1; }
   :lang(zh-Hans) body { font-family: -apple-system, 'PingFang SC'; }
   .words { position: absolute; inset: 72px auto 72px 80px; display: flex; flex-direction: column; width: 640px; }
   .brand { display: flex; align-items: center; gap: 18px; font-size: 30px; font-weight: 600; }
@@ -74,9 +78,9 @@ function html(locale: string, page: string) {
   .tile svg { width: 184px; height: 184px; stroke-width: 1.6; }
 </style>
 <div class="words">
-  <div class="brand"><img src="${logo}">TigerDuck Wiki</div>
+  <div class="brand"><img src="${logo}"><span>${wordmark} Wiki</span></div>
   <div class="section">${page === 'index' ? '' : escape(section(locale, page))}</div>
-  <h1>${escape(title).replaceAll('-', '-<wbr>')}</h1>
+  <h1>${escape(title).replaceAll('-', '-<wbr>').replace(/^TigerDuck/, wordmark)}</h1>
   <div class="url">wiki.tigerduck.app</div>
 </div>
 ${visual}`;
@@ -94,7 +98,8 @@ async function draw(locale: string) {
   for (const page of named.length ? named : all) {
     await tab.setContent(html(locale, page), {waitUntil: 'load'});
     // One line if the title fits at 84px or more, else two, as large as fits.
-    await tab.evaluate(() => {
+    await tab.evaluate(async () => {
+      await document.fonts.ready;
       const title = document.querySelector('h1')!;
       const fits = (size: number, lines: number) => {
         title.style.fontSize = `${size}px`;
