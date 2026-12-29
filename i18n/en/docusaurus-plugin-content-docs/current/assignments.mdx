@@ -1,7 +1,7 @@
 ---
 title: Assignments and Moodle
 description: How TigerDuck gets your assignments from Moodle, how it organizes the list, and how to read a course's announcements, materials, grades, members and forums.
-source: a81107a8ac85
+source: 14b092844908
 ---
 
 After you sign in to the school system, TigerDuck gathers the Moodle assignments of all your courses this semester into one list, sorted by due time. Open an assignment to see its description, attachments, submission status and the teacher's feedback. Open a course to see its announcements, materials and grades on Moodle.
@@ -172,6 +172,16 @@ Tap an assignment on Home, in the calendar or in a course's details to open its 
 | Grade | Your grade and the maximum grade, when it was graded, and the teacher's feedback |
 
 To check that you submitted the right file, tap the file under **Submission** to open it.
+
+</Platform>
+
+<Platform is="ios">
+
+Tap the course name at the top to open the course's details.
+
+</Platform>
+
+<Platform is="ios android fdroid">
 
 :::warning[You can't submit assignments in TigerDuck]
 
@@ -431,15 +441,59 @@ These are the grades the teacher entered on Moodle, and they may not include eve
 
 ### Members {/* #members */}
 
-Members are grouped into teachers, teaching assistants, auditors and students. Students are listed in order of student ID, and you can search by name, student ID or department.
+Members are grouped into teachers, teaching assistants, auditors and students. Students are listed in order of student ID, and you can search by name or student ID.
 
-Tap a person to open their member page. It shows their profile picture, student ID, department, email address and the groups the teacher put them in. **Courses in common** at the bottom lists, by semester, the courses you have both taken.
+Tap a person to open their member page. It shows their profile picture, student ID, email address and the groups the teacher put them in. **Courses in common** at the bottom lists, by semester, the courses you have both taken.
+
+<Platform is="ios mac">
+
+Choose a course under **Courses in common** to open its details.
+
+</Platform>
 
 Tap the email address to write to them. If you have signed in to [School Mail](./mail.mdx) in TigerDuck, the message is sent from your school mail. Otherwise, the mail app on your device opens.
 
+<Platform is="ios">
+
+By default, only your own department is shown, and it comes from the school's systems. To see other people's departments, go to **Settings** > **Other settings** > **Moodle** and turn on **Show guessed departments**. You can then search for them by department too.
+
+</Platform>
+
+<Platform is="mac">
+
+The Mac shows only your own department, which comes from the school's systems.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+The list and the member pages show each person's department, and you can search by department too.
+
+</Platform>
+
 <Platform is="ios android fdroid">
 
+:::info[A guessed department is the one the student was admitted to]
+
+TigerDuck guesses the department from the student ID. The code in it is for the department the student was admitted to and doesn't change after a transfer, so students who have transferred are shown with their original department.
+
+:::
+
+</Platform>
+
+<Platform is="ios">
+
+By default, you are at the top of your own category. If you don't want this, go to **Settings** > **Other settings** > **Moodle** and turn off **Pin myself in category**.
+
+</Platform>
+
+<Platform is="android fdroid">
+
 By default, you are at the top of the list. If you don't want this, go to **Settings** > **Other settings** > **Moodle** and turn off **Pin myself**.
+
+</Platform>
+
+<Platform is="ios android fdroid">
 
 On your own member page, you can choose **Change profile picture**, or tap the pencil to edit your profile on Moodle.
 

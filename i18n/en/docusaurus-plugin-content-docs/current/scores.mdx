@@ -1,7 +1,7 @@
 ---
 title: Scores
 description: See your grades, GPA, rank and credits for every semester, and how TigerDuck estimates your GPA before ranks are published.
-source: f5963c78df30
+source: 01ee338e9500
 ---
 
 **Scores** puts the grade of every course you have taken since you enrolled, and your GPA and rank for each semester, on one page. Right after a semester ends, before ranks are out, it estimates your GPA from the grades that have been submitted so far.
@@ -10,7 +10,7 @@ source: f5963c78df30
 
 ## Where your grades come from {/* #sources */}
 
-TigerDuck uses your school system account to get data directly from the school's grades system (`stuinfosys.ntust.edu.tw`). The grades, credits, GPA and ranks are all the school's records. Only a GPA marked **Provisional** is calculated by TigerDuck, and [Provisional GPA](#provisional) below explains how.
+TigerDuck uses your school system account to get data directly from the school's grades system (`stuinfosys.ntust.edu.tw`). The grades, credits, GPA and ranks are all the school's records. Only a provisional GPA is calculated by TigerDuck, and [Provisional GPA](#provisional) below explains how.
 
 If you have signed in to the school system, you can see your grades as soon as you open this page.
 
@@ -52,7 +52,13 @@ If an update fails because you have no network connection, the app tries again a
 
 ## Understand this page {/* #read */}
 
-<Platform is="ios android fdroid">
+<Platform is="ios">
+
+From top to bottom, you see your credits and the GPA trend chart, and then the grades of each semester, with the most recent semester first.
+
+</Platform>
+
+<Platform is="android fdroid">
 
 From top to bottom, you see the current semester, your credits and the GPA trend chart, and then the grades of each semester, with the most recent semester first.
 
@@ -68,7 +74,7 @@ On Mac, the page is titled **Academic record**. The GPA trend chart is at the to
 
 <Platform is="ios">
 
-**Earned** is the credits you already have. **Enrolled** is the credits you are taking this semester.
+**Earned** is the credits you already have. **Enrolled** is the credits of courses that have no grade yet. Once a course gets its grade, its credits move from **Enrolled** to **Earned** without waiting for the whole semester to be settled. Courses you failed and courses that are not counted aren't added to **Earned**.
 
 </Platform>
 
@@ -155,13 +161,27 @@ When there is no GPA to draw yet, for example at the very start of your first se
 
 ## Provisional GPA {/* #provisional */}
 
-After a semester ends, grades are submitted one course at a time, and it takes a while longer until ranks and the official GPA are published. In the meantime, TigerDuck calculates a GPA from the grades that have been submitted and marks it **Provisional**.
+After a semester ends, grades are submitted one course at a time, and it takes a while longer until ranks and the official GPA are published. In the meantime, TigerDuck calculates a GPA from the grades that have been submitted.
 
 ### How to tell that a GPA is provisional {/* #provisional-look */}
+
+<Platform is="ios mac">
+
+- While some courses still have no grade, the GPA is followed by an asterisk, for example 3.72\*.
+- On the trend chart, a semester with an asterisk is a hollow point, and the lines to the semesters before and after it are dashed.
+- Until ranks are published, the class rank and department rank show "—" or don't appear.
+
+The asterisk disappears once every course in the calculation has a grade from the school. If there is no rank yet at that point, the GPA is still calculated by TigerDuck.
+
+</Platform>
+
+<Platform is="android fdroid">
 
 - **Provisional** appears next to the GPA.
 - On the trend chart, the point for that semester is hollow, and the line that leads to it is dashed.
 - Next to the trend chart, the class rank and department rank show "—", and the semester's heading has no rank either.
+
+</Platform>
 
 :::info[Why can't TigerDuck estimate the rank too?]
 
@@ -191,6 +211,12 @@ Only courses with a letter grade count. These are skipped:
 - Exempted courses
 - Courses you dropped through late withdrawal (二次退選)
 
+<Platform is="ios mac">
+
+If you [picked a grade yourself](#pick) for a course whose grade hasn't been submitted, the letter grade you picked is included.
+
+</Platform>
+
 The cumulative provisional GPA is calculated the same way, from all courses with a letter grade from when you enrolled up to that semester.
 
 :::warning[Use the provisional GPA only as a reference]
@@ -199,7 +225,39 @@ The more grades are submitted, the closer this number gets to the final result. 
 
 :::
 
-Once the school publishes the results, the next update replaces the provisional number with the official GPA and rank. If no grades have been submitted for a semester yet, TigerDuck doesn't draw that semester, because showing it as zero would look as if you had really done very badly.
+Once the school publishes the results, the next update replaces the provisional number with the official GPA and rank. If no course in a semester has a letter grade yet, TigerDuck doesn't draw that semester, because showing it as zero would look as if you had really done very badly.
+
+### Pick grades yourself {/* #pick */}
+
+<Platform is="ios">
+
+To see what your GPA would be with certain grades in the remaining courses, pick a grade for a course that is still **Pending**. Tap **Pending** on the right of the course, and choose a letter grade from A+ to X, or **Withdrew**.
+
+</Platform>
+
+<Platform is="mac">
+
+To see what your GPA would be with certain grades in the remaining courses, pick a grade for a course that has none yet. Click the course's grade in the table, and choose a letter grade from A+ to X, or **Withdrew**.
+
+</Platform>
+
+<Platform is="ios mac">
+
+The semester's GPA, and the cumulative GPA from that semester on, are then recalculated and marked with an asterisk. Courses set to **Withdrew** aren't included. To undo it, open the menu again and choose **Pending**.
+
+:::info[Grades you pick stay on this device]
+
+They aren't sent to the school or to TigerDuck's server, aren't synced to your other devices, and are deleted when you sign out of the school system. Once the school's grade is out, it replaces yours.
+
+:::
+
+</Platform>
+
+<Platform is="android fdroid">
+
+Not supported on Android yet.
+
+</Platform>
 
 ## Grades of each course {/* #courses */}
 
@@ -241,11 +299,17 @@ The table on Mac shows the grade text exactly as the school gives it. Courses gr
 
 Tap a course to open its details. Besides the grade, course code and credits, you see who taught it, the classroom, the enrollment and the class times.
 
+</Platform>
+
+<Platform is="android fdroid">
+
 The teacher, classroom and class times come from [the class table for that semester](./class-table.mdx#sources) on your device. If you see "No enrollment data available for this course", the class table for that semester usually hasn't been downloaded yet. Go to the class table page, switch to that semester, wait until the courses appear, and then come back.
 
 </Platform>
 
 <Platform is="ios">
+
+The teacher, classroom and class times come from [the class table for that semester](./class-table.mdx#sources) on your device. A course that isn't on it is looked up in the school's course search system. If it isn't there either, you see "No enrollment data available for this course".
 
 Tap the teacher, course code or classroom to copy the text.
 

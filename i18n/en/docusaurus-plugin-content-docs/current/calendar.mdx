@@ -1,7 +1,7 @@
 ---
 title: Calendar
 description: The calendar puts assignment due times, the school calendar, holidays and semester dates in one month view, and you can set the holidays when you still have class.
-source: 05d36349d0e6
+source: 2ea679ca0d04
 ---
 
 TigerDuck puts the due times of your Moodle assignments, the activities on the school calendar, holidays and semester dates in one month view. Tap a day to see what's on.
@@ -27,9 +27,19 @@ The app asks Moodle directly for your assignments this semester and puts every o
 
 ### The school calendar {/* #why-school */}
 
+<Platform is="ios mac">
+
+Every academic year the school publishes a calendar file (ICS) on its website. TigerDuck's server downloads the current academic year's file, and the app gets each activity in it from the server and puts it on its date. An activity that lasts several days appears on every one of them.
+
+</Platform>
+
+<Platform is="android fdroid">
+
 Every academic year the school publishes a calendar file (ICS) on its website. The app first asks TigerDuck's server where that web page is, then downloads this academic year's file from the school's website and puts each activity in it on its date. An activity that lasts several days appears on every one of them.
 
-The app gets only the current academic year's file and switches to the new academic year every August, so if you go to earlier or later months, you won't see school activities there.
+</Platform>
+
+The calendar has only the current academic year's activities and switches to the new academic year every August, so if you go to earlier or later months, you won't see school activities there.
 
 ### Holidays and semester dates {/* #why-holidays */}
 
@@ -230,7 +240,7 @@ Holidays and semester dates are checked every time you return to the app.
 
 </Platform>
 
-When the school's website or Moodle can't be reached, the calendar keeps what it got last time and updates once the connection is back.
+When a source can't be reached, the calendar keeps what it got last time and updates once the connection is back.
 
 ## Put it in another calendar {/* #export */}
 
@@ -251,7 +261,7 @@ The calendar records due times. An assignment stays on its day whether or not yo
 
 :::qa[Why does the same holiday appear twice?]
 
-The orange **School** entry comes from the school's calendar file, and the green **Holiday** entry comes from TigerDuck's server. When the school's file lists the same day, both appear together. The green one is what actually decides whether you get class reminders that day.
+The orange **School** entry comes from the school's calendar file, and the green **Holiday** entry comes from data TigerDuck keeps separately. When the school's file lists the same day, both appear together. The green one is what actually decides whether you get class reminders that day.
 
 :::
 
