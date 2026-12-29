@@ -1,6 +1,6 @@
 import type {ComponentType, ReactNode, SVGProps} from 'react';
 import Screen, {usePictures} from '@site/src/components/Screen';
-import type {Phone} from '@site/src/simulator';
+import {READERS, type Phone} from '@site/src/simulator';
 import Bell from '@site/src/icons/bell.svg';
 import ClipboardCheck from '@site/src/icons/clipboard-check.svg';
 import DeviceWatch from '@site/src/icons/device-watch.svg';
@@ -40,6 +40,12 @@ const DETAILS: Record<string, Record<Phone, number> & {centered?: boolean}> = {
   clubs: {ios: 120, android: 640},
 };
 
+/** An Apple Watch for the iPhone's readers, a Wear OS watch for Android's. The F-Droid edition has no watch app. */
+const WATCHES = {
+  ios: {for: READERS.ios, width: 317, height: 360},
+  android: {for: 'android', width: 320, height: 320},
+};
+
 /** The top of the overview: its content beside the app on phones and a watch. */
 export function Hero({children}: {children: ReactNode}): ReactNode {
   const pictures = usePictures();
@@ -52,7 +58,9 @@ export function Hero({children}: {children: ReactNode}): ReactNode {
             <Screen name={name} alt="" />
           </div>
         ))}
-        <img className={styles.watch} src={`${pictures}/watch.webp`} alt="" width={320} height={320} />
+        {Object.entries(WATCHES).map(([phone, {for: readers, width, height}]) => (
+          <img key={phone} data-for={readers} className={styles.watch} src={`${pictures}/${phone}/watch.webp`} alt="" loading="lazy" {...{width, height}} />
+        ))}
       </div>
     </div>
   );
