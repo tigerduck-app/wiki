@@ -1,7 +1,7 @@
 ---
 title: Scores
 description: See your grades, GPA, rank and credits for every semester, and how TigerDuck estimates your GPA before ranks are published.
-source: 5aac1674582f
+source: 01ee338e9500
 ---
 
 **Scores** puts the grade of every course you have taken since you enrolled, and your GPA and rank for each semester, on one page. Right after a semester ends, before ranks are out, it estimates your GPA from the grades that have been submitted so far.
@@ -10,7 +10,7 @@ source: 5aac1674582f
 
 ## Where your grades come from {/* #sources */}
 
-TigerDuck uses your school system account to get data directly from the school's grades system (`stuinfosys.ntust.edu.tw`). The grades, credits, GPA and ranks are all the school's records. Only a GPA the school hasn't published yet is calculated by TigerDuck, and [Provisional GPA](#provisional) below explains how.
+TigerDuck uses your school system account to get data directly from the school's grades system (`stuinfosys.ntust.edu.tw`). The grades, credits, GPA and ranks are all the school's records. Only a provisional GPA is calculated by TigerDuck, and [Provisional GPA](#provisional) below explains how.
 
 If you have signed in to the school system, you can see your grades as soon as you open this page.
 
@@ -171,7 +171,7 @@ After a semester ends, grades are submitted one course at a time, and it takes a
 - On the trend chart, a semester with an asterisk is a hollow point, and the lines to the semesters before and after it are dashed.
 - Until ranks are published, the class rank and department rank show "—" or don't appear.
 
-The asterisk disappears once every course has its grade. The GPA is still calculated by TigerDuck at that point. It is the school's number once the ranks appear.
+The asterisk disappears once every course in the calculation has a grade from the school. If there is no rank yet at that point, the GPA is still calculated by TigerDuck.
 
 </Platform>
 
@@ -210,6 +210,12 @@ Only courses with a letter grade count. These are skipped:
 - Courses that are graded only as pass or fail
 - Exempted courses
 - Courses you dropped through late withdrawal (二次退選)
+
+<Platform is="ios mac">
+
+If you [picked a grade yourself](#pick) for a course whose grade hasn't been submitted, the letter grade you picked is included.
+
+</Platform>
 
 The cumulative provisional GPA is calculated the same way, from all courses with a letter grade from when you enrolled up to that semester.
 
