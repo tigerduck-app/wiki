@@ -1,7 +1,7 @@
 ---
 title: Class table
 description: Which systems TigerDuck's class table comes from, why it connects to them, and how to edit, switch, and export class tables.
-source: 54a67b80b6a1
+source: 195430cb60da
 ---
 
 After you sign in to the school system, TigerDuck automatically builds your class table for this semester and every past one. You can rename courses, change their colors, add courses you'd like to sit in on, put club activities on the same table, or export the whole class table to another calendar.
@@ -38,6 +38,12 @@ Everything current about a course is on Moodle, such as announcements, materials
 ### Why it also checks the course search system {/* #why-course-query */}
 
 The systems above tell TigerDuck which courses you take. To find the weekday, periods, and classroom of each one, it looks them up one by one in the school's public course search system. This step doesn't need your account.
+
+<Platform is="ios mac">
+
+For classrooms, it looks at the class table in the course selection system first, because next semester's classrooms appear there earlier. The course search system fills in the periods for which the course selection system gives no classroom.
+
+</Platform>
 
 :::info[Where your password goes]
 
@@ -157,6 +163,12 @@ Tap or click a course to open its details:
 - Announcements, materials, assignments, grades, members, and forums from Moodle
 - The syllabus (it only appears when the school provides one)
 
+<Platform is="ios mac">
+
+Once the school publishes your semester grade for the course, the details also show **Grade**, the same one as in [Scores](./scores.mdx). When the classroom or time is too long for one line, tap it to show all of it.
+
+</Platform>
+
 :::tip[One tap to copy]
 
 In the details, tap the classroom, the instructor, or the course code to copy it to the clipboard.
@@ -235,6 +247,12 @@ Courses you add here only appear in TigerDuck. **TigerDuck doesn't enroll you in
 | Intensive courses | Finds only courses taught in an intensive format |
 | Exclude NTU System courses | Leaves out courses at NTU and NTNU |
 
+<Platform is="ios mac">
+
+Once you set any filter, all matching courses are listed, and you don't need to type anything first. The **Department** list puts your own department first.
+
+</Platform>
+
 :::tip[Want to fill a free period with a GE course?]
 
 Turn on **Hide conflicts** and **General education**, then choose the GE type you still need. What's left are the GE courses that fit your class table.
@@ -282,6 +300,12 @@ Double-tapping only works when you're already on the class table page. From anot
 <Platform is="mac">
 
 Once you have someone else's class table, a name appears to the right of the title. Click it to choose which class table to view.
+
+</Platform>
+
+<Platform is="ios mac">
+
+The semester you chose stays the same after you switch. If the other class table doesn't have that semester, the nearest one opens.
 
 </Platform>
 
