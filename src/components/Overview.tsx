@@ -31,7 +31,7 @@ const DETAILS: Record<string, Record<Phone, number> & {centered?: boolean}> = {
   'class-table': {ios: 262, android: 205},
   'course-home-assignment': {ios: 138, android: 108},
   calendar: {ios: 228, android: 256},
-  scores: {ios: 318, android: 350},
+  scores: {ios: 234, android: 350},
   announcements: {ios: 110, android: 104},
   mail: {ios: 164, android: 160},
   library: {ios: 166, android: 166, centered: true},

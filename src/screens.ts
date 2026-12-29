@@ -415,11 +415,11 @@ export const SCREENS: Record<string, Record<Phone, Screens>> = {
       sections: {
         before: 'settings-sync',
         pair: 'class-table-share',
-        allow: 'class-table-list-pen-pal',
+        allow: 'settings-pen-pals',
         view: 'class-table-pen-pal',
         nickname: 'class-table-list-rename',
         pause: 'settings-sync',
-        remove: 'class-table-pen-pal-end',
+        remove: 'pen-pal-list-swipe',
       },
     },
     android: {
