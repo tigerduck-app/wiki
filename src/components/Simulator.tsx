@@ -1,8 +1,9 @@
 import type {ReactNode} from 'react';
 import {useDoc} from '@docusaurus/plugin-content-docs/client';
-import Translate from '@docusaurus/Translate';
+import {translate} from '@docusaurus/Translate';
 import {usePhone, useShowPhone} from '@site/src/components/Phone';
 import Screen from '@site/src/components/Screen';
+import DeviceMobile from '@site/src/icons/device-mobile.svg';
 import {PICTURES} from '@site/src/simulator';
 import styles from './Simulator.module.css';
 
@@ -14,8 +15,8 @@ export default function Simulator({screen, alt}: {screen: string; alt: string}):
   return (
     <button type="button" className={styles.card} onClick={() => show({screen: phone === 'android' ? PICTURES[screen] : screen, title: metadata.title})}>
       <Screen name={screen} alt={alt} className={styles.image} />
-      <span className={`button button--primary ${styles.start}`}>
-        <Translate id="simulator.start">查看預覽</Translate>
+      <span className={styles.start} role="img" aria-label={translate({id: 'simulator.start', message: '查看預覽'})}>
+        <DeviceMobile aria-hidden />
       </span>
     </button>
   );
