@@ -1,7 +1,7 @@
 ---
 title: Scores
 description: See your grades, GPA, rank and credits for every semester, and how TigerDuck estimates your GPA before ranks are published.
-source: 01ee338e9500
+source: fab940a5c6e0
 ---
 
 **Scores** puts the grade of every course you have taken since you enrolled, and your GPA and rank for each semester, on one page. Right after a semester ends, before ranks are out, it estimates your GPA from the grades that have been submitted so far.
@@ -40,11 +40,25 @@ Click the refresh button in the toolbar, or press <kbd>⌘</kbd> <kbd>R</kbd>. *
 
 </Platform>
 
+<Platform is="ios">
+
+:::tip[You're notified of new grades, but not right away]
+
+When TigerDuck finds that the school has published a new final grade, it sends a [course notification](./notifications.mdx#inbox). It checks automatically at most once a day, so for the latest results, open this page and update it.
+
+:::
+
+</Platform>
+
+<Platform is="mac android fdroid">
+
 :::tip[You aren't notified about new grades]
 
 TigerDuck gets your grades only when you open this page, so you don't get a notification when a teacher submits a grade. To see the latest results, open this page and update it once.
 
 :::
+
+</Platform>
 
 When the school's system can't be reached, the page keeps showing the previous content.
 
@@ -289,7 +303,7 @@ General education courses show their dimension, and distance learning courses ar
 
 <Platform is="mac">
 
-The table on Mac shows the grade text exactly as the school gives it. Courses graded as a fail turn red, and the course code and the school's notes appear below the course name. For now, only the phone version has the tags for credit types.
+The table on Mac shows the grade of each course. Courses graded as a fail turn red, and the course code and the school's notes appear below the course name. For now, only the phone version has the tags for credit types.
 
 </Platform>
 
