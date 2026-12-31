@@ -1,7 +1,7 @@
 ---
 title: tigerduck-backend
 description: 两个 TigerDuck App 背后的服务：账号、同步、公告与推送。
-source: ae299d5a7821
+source: 9dd2bb17792b
 ---
 
 TigerDuck 官方 App 使用的后端，负责账号、TigerSync、代抓 Moodle 作业、公告抓取与分类、课程变动，以及 APNs / FCM 推送。它只为 TigerDuck 自己的 App 服务，不是对外公开的 API。同一个 repo 里的 `portal/` 是运营者的管理工具。
@@ -12,7 +12,7 @@ App 在设备上自己登录学校，只把 Moodle token 交给后端；校务�
 |---|---|
 | 语言 | Python 3.13（FastAPI、SQLAlchemy、APScheduler） |
 | 许可证 | AGPL-3.0 |
-| 版本 | 4.20.0 |
+| 版本 | 4.28.0 |
 | 部署 | TigerDuck 维护者运营的正式服务 |
 | Repo | [tigerduck-app/tigerduck-backend](https://github.com/tigerduck-app/tigerduck-backend) |
 
