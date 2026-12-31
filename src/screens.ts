@@ -422,7 +422,7 @@ export const SCREENS: Record<string, Record<Phone, Screens>> = {
       sections: {
         before: 'settings-sync',
         page: 'pen-pals',
-        pair: 'pen-pals-code',
+        pair: 'pen-pals-add',
         'student-id': 'pen-pals-id',
         code: 'pen-pals-reset',
         requests: 'pen-pals-requests',
@@ -458,7 +458,7 @@ export const SCREENS: Record<string, Record<Phone, Screens>> = {
         inbox: 'inbox',
         mail: 'settings-mail-notifications',
         'mail-mute': 'settings-mail-rule',
-        'pen-pals': 'settings-notifications-off',
+        'pen-pals': 'settings-pages',
         'live-activities': 'settings-live-activity',
         moodle: 'settings-moodle-notifications',
         server: 'settings-sync-end',
