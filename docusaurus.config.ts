@@ -3,6 +3,7 @@ import {readFileSync} from 'node:fs';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import {themes as prismThemes} from 'prism-react-renderer';
+import {APP_ICONS_API} from './src/appIcons';
 import {headScript} from './src/platforms';
 
 const REPO_URL = 'https://github.com/tigerduck-app/wiki';
@@ -20,7 +21,6 @@ function described(repo: string): string {
 const config: Config = {
   title: 'TigerDuck Wiki',
   tagline: 'TigerDuck 的功能與使用說明',
-  favicon: 'favicon.ico',
   url: 'https://wiki.tigerduck.app',
   baseUrl: '/',
   // Pages are served without a trailing slash, as Workers static assets serves `page.html`.
@@ -50,6 +50,9 @@ const config: Config = {
     // The site has its own dark theme: Dark Reader leaves it as it is.
     {tagName: 'meta', attributes: {name: 'darkreader-lock'}},
     {tagName: 'script', attributes: {}, innerHTML: headScript},
+    // Not `favicon`, which would undo on every page change what src/theme/Navbar/Logo sets.
+    {tagName: 'link', attributes: {rel: 'icon', href: '/favicon.ico'}},
+    {tagName: 'link', attributes: {rel: 'apple-touch-icon', href: `${APP_ICONS_API}/default/rounded.png`}},
   ],
 
   presets: [

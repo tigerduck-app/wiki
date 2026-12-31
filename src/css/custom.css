@@ -41,6 +41,11 @@
   font-display: swap;
 }
 
+/* Kept while the icon is not known yet (src/theme/Navbar/Logo). */
+.navbar__logo {
+  width: 2rem;
+}
+
 .wordmark {
   font-family: Jua, var(--ifm-font-family-base);
   font-size: 1.15em;

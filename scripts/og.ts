@@ -30,7 +30,7 @@ const cards = Object.fromEntries(
 const read = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
 const dataUrl = (path: string, type: string) => `data:${type};base64,${readFileSync(path).toString('base64')}`;
 const escape = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
-const logo = dataUrl('static/img/logo.png', 'image/png');
+const logo = dataUrl('static/img/app-icons/TigerDuck.webp', 'image/webp');
 const jua = dataUrl('static/fonts/jua-tigerduck.woff2', 'font/woff2');
 const wordmark = '<span class="wordmark">TigerDuck</span>';
 
