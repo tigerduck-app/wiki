@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
 import {afterEach, test} from 'node:test';
+import {setImmediate} from 'node:timers/promises';
 import {APP_ICONS_API, askForAppIcon} from '../src/appIcons.ts';
 
 const {fetch: realFetch} = globalThis;
@@ -14,6 +15,7 @@ function shown(answer, there = []) {
   globalThis.fetch = async () => answer();
   globalThis.Image = class {
     decode = async () => {
+      if (there === 'stalled') await new Promise(() => {});
       if (!there.includes(this.src)) throw new Error('no picture');
     };
   };
@@ -37,4 +39,17 @@ test('the usual icon is shown when the API or its pictures fail', async () => {
   assert.equal(await shown(() => Response.json({default: 'Naihu'}, {status: 500}), ['/icons/Naihu.webp']), usual);
   assert.equal(await shown(() => Promise.reject(new Error('offline'))), usual);
   assert.ok(existsSync('static/img/app-icons/TigerDuck.webp'));
+});
+
+test('pictures that never arrive do not hold the usual icon back', async (t) => {
+  t.mock.timers.enable({apis: ['setTimeout']});
+  let icon;
+  void shown(names('Naihu'), 'stalled').then((found) => (icon = found));
+  for (let waits = 0; waits < 2; waits++) {
+    await setImmediate();
+    assert.equal(icon, undefined);
+    t.mock.timers.tick(3000);
+  }
+  await setImmediate();
+  assert.equal(icon, '/icons/TigerDuck.webp');
 });
