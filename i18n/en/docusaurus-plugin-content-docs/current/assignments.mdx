@@ -1,7 +1,7 @@
 ---
 title: Assignments and Moodle
 description: How TigerDuck gets your assignments from Moodle, how it organizes the list, and how to read a course's announcements, materials, grades, members and forums.
-source: 4c72b370e669
+source: bc4f5d940929
 ---
 
 After you sign in to the school system, TigerDuck gathers the Moodle assignments of all your courses this semester into one list, sorted by due time. Open an assignment to see its description, attachments, submission status and the teacher's feedback. Open a course to see its announcements, materials and grades on Moodle.
@@ -370,16 +370,26 @@ Pull down at the very top of the list to show the search field. Only the first t
 | File | How it opens |
 |---|---|
 | PDFs, images, videos, Office documents | In the system preview. Swipe left or right to see other downloaded files in the same section |
-| Code and text files | With syntax highlighting. You can switch line numbers and line wrapping on or off |
+| Code and text files | With syntax highlighting. You can select and copy across lines, and change the font size |
 | Archives | You can see what is inside without extracting it, and tap a file to open it |
 
 Supported archives are zip, 7z, rar, tar, gz, bz2 and xz. Archives with a password can't be opened.
+
+When you view a code or text file, the menu in the top right corner has these settings. TigerDuck remembers what you choose:
+
+| Setting | Effect |
+|---|---|
+| Font size | From 8px to 24px, 12px by default. If you make the system text larger, the default grows with it |
+| Wrap lines | Continues a long line on the next one, so you don't have to scroll sideways |
+| Line numbers | Numbers the lines on the left. They aren't included when you copy |
+| Show whitespace | Draws spaces as dots and tabs as arrows, for checking code that depends on indentation, such as Python. They aren't included when you copy |
+| Dark theme | Changes only the colors of the file's text and background |
 
 </Platform>
 
 <Platform is="mac">
 
-PDFs, images and Office documents open in the system preview. Code and text files have syntax highlighting, and you can switch line numbers and line wrapping on or off. On Mac, you can't look inside an archive in the app yet. Drag it to Finder and extract it there.
+PDFs, images and Office documents open in the system preview. Code and text files have syntax highlighting. You can select and copy across lines, change the font size, and switch line wrapping, line numbers, the dark theme and whitespace marks on or off. On Mac, you can't look inside an archive in the app yet. Drag it to Finder and extract it there.
 
 </Platform>
 

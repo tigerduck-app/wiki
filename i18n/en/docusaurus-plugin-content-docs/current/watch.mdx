@@ -2,7 +2,7 @@
 title: Watch
 description: The pages TigerDuck has on Apple Watch and Wear OS, how to put it on your watch face, how data gets there from your phone, and what to do when it's empty.
 platforms: [ios, android]
-source: 8fe5d379a120
+source: 3d36e32b923f
 ---
 
 TigerDuck on your watch shows which classroom your current and next classes are in. It can also show your virtual pass for the library, and you can put your next class on the watch face.
@@ -55,7 +55,7 @@ TigerDuck on the watch is an extension of the phone app and can't be used on its
 
 4. **Check that your class table has synced**
 
-   When you see a class under **NOW** or **NEXT**, you're done.
+   When you see the class you're in or your next class, you're done.
 
 :::
 
@@ -104,7 +104,22 @@ When you open TigerDuck on your watch, you first see **Now & next**. Swipe left 
 
 ### Now & Next {/* #now */}
 
+<Platform is="ios">
+
+This page has up to two cards. The title follows the top card and reads **In class**, **Next**, **Tomorrow** or a day of the week:
+
+| Card | What it shows |
+|---|---|
+| The class you're in | The course name at the top, then the classroom, your progress, and how long until it ends |
+| Your next class | The classroom in the largest text, then the course name and time. After today's last class, it shows the next day you have class |
+
+</Platform>
+
+<Platform is="android mac fdroid">
+
 This page has two cards. **NOW** is the class in progress, with its name, classroom, time, progress, and how long until it ends. **NEXT** is the class after that. When today's classes are over, it changes to the next day that has classes, marked **Tomorrow** or with the day of the week.
+
+</Platform>
 
 Cancelled classes are skipped, and temporary changes of classroom and time are updated too, as long as the watch has synced with your phone.
 
@@ -120,7 +135,7 @@ This page lists today's classes in order of time. Tap a class to see its classro
 
 <Platform is="ios">
 
-The details page also shows the class time and periods. Cancelled classes aren't listed.
+In each row, the classroom is in the largest text, with the start time beside it and the course name below. The details also show the instructor and periods. Cancelled classes aren't listed.
 
 </Platform>
 
@@ -168,12 +183,22 @@ The watch face and the position decide which kind you can use:
 
 | Shape | What it shows |
 |---|---|
-| Circular | Classroom, with your progress around the edge during class |
-| Rectangular | Course name, classroom and time, with progress and a countdown during class |
-| One line of text | Classroom and time |
+| Circular | The classroom, with the building and number on two lines. During class, the ring around it shows the progress |
+| Rectangular | Before class, the classroom in the largest text, with the time and course name below. During class, the course name at the top, with the classroom, progress and a countdown below |
+| One line of text | Classroom and time. During class, only the classroom |
 | Corner | Classroom, with progress or the time in an arc beside it |
 
 To see the most information, choose a watch face with a rectangular position.
+
+When there's no class to show, the watch face says why:
+
+| On the watch face | Why |
+|---|---|
+| No classes | You have no class coming up |
+| Not synced | Your watch hasn't received a class table yet. Open TigerDuck on your iPhone |
+| Not signed in | You haven't signed in to TigerDuck on your iPhone |
+
+The circular one is small, so it shows only an icon: a calendar means no classes, and a phone means there's something to do on your iPhone.
 
 </Platform>
 
@@ -235,7 +260,7 @@ In the 30 minutes before a class, TigerDuck tells the system that this widget is
 
 :::tip[Live Activities from your iPhone appear here too]
 
-When a class is about to start or an assignment is almost due, the countdown on your iPhone appears in the Smart Stack on your watch automatically. You have to enable this on your iPhone first. See [Live Activities and Live Updates](./live-activities.mdx) for how.
+When a class is about to start or an assignment is almost due, the countdown on your iPhone appears in the watch's Smart Stack by itself. Before class, the classroom is in the largest text, and during class there's a progress bar. You have to turn this on on your iPhone first. To find out how, see [Live Activities and Live Updates](./live-activities.mdx).
 
 :::
 

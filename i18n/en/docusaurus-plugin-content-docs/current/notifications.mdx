@@ -2,7 +2,7 @@
 title: Notifications
 description: Which notifications TigerDuck sends, who sends them, where to turn them on or off, and what to check when a reminder doesn't arrive.
 platforms: [ios, android, fdroid]
-source: 848d206171ad
+source: 89bdb903de87
 ---
 
 TigerDuck notifies you when an assignment is almost due, when the school posts an announcement you care about, or when new mail arrives.
@@ -23,7 +23,9 @@ Notifications come from two places. Some are pushed to your device by **TigerDuc
 |---|---|---|---|
 | [Due reminders](#assignments) | Server | On | Sign in to the school system and turn on TigerSync |
 | [Announcement notifications](#bulletins) | Server | You choose rules first | Sign in to the school system |
+| [Course notifications](#inbox) | Your device | On | Sign in to the school system |
 | [New mail notifications](#mail) | Your device | On | Sign in to School Mail |
+| [Pen pal notifications](#pen-pals) | Server | On | Sign in to the school system and turn on TigerSync |
 | [Live Activities](#live-activities) | Server | On | Sign in to the school system and turn on TigerSync |
 | [Extra notifications from the developers](#server) | Server | On | Nothing |
 | [Account and sync problems](#server) | Server | Can't be turned off | Turn on TigerSync |
@@ -333,6 +335,76 @@ The Mac doesn't get push notifications for announcements. Set them up on your ph
 
 </Platform>
 
+## Course notifications and the notifications page {/* #inbox */}
+
+<Platform is="ios">
+
+TigerDuck notifies you when an instructor posts an announcement, adds an assignment or grades one, and when the school publishes a final grade. It also keeps these on the **Notifications** page. To open it, tap the bell in the top right corner of Home. The bell has a red dot when there's something you haven't read.
+
+| Kind | When it appears | What a tap opens |
+|---|---|---|
+| Announcement | An instructor posted a new course announcement on Moodle | The announcement |
+| Assignment | Moodle has a new assignment | The assignment |
+| Graded | An instructor graded your assignment, and Moodle notified you | The assignment's grade |
+| Final grade | The school published a course's grade, or corrected one | [Scores](./scores.mdx) |
+| Pen pal | Someone wants to be your [pen pal](./pen-pals.mdx), or became one | The requests, or their page |
+
+When several new things arrive at once, they're combined into one notification, which opens the notifications page. A notification about a grade gives only the course name, never the grade.
+
+On the notifications page you can:
+
+| To do this | Do this |
+|---|---|
+| Mark an item as read or unread | Swipe right |
+| Show only unread items | Tap the filter icon in the top right corner |
+| Mark everything as read | Touch and hold the filter icon and choose **Mark all as read** |
+| Check for course items right away | Pull down |
+
+Read and unread here are TigerDuck's own marks and don't change anything on Moodle. The first time you open the page, earlier course items already count as read. For a course whose assignments you ignore, new assignments are still listed, but you aren't notified.
+
+If you don't want notifications about your courses, turn off **Course notifications** in **Settings** > **Notifications**. The bell still lists new items after that, but TigerDuck checks for them only while it's open. Pen pals have [their own switch](#pen-pals).
+
+</Platform>
+
+<Platform is="android fdroid">
+
+Not supported on Android yet. To see whether an instructor posted an announcement or an assignment, open the course as described in [Assignments and Moodle](./assignments.mdx).
+
+</Platform>
+
+<Platform is="mac">
+
+Not supported on Mac yet. Use an iPhone or iPad.
+
+</Platform>
+
+### How often it checks {/* #inbox-check */}
+
+<Platform is="ios">
+
+Your device asks Moodle and the school for course items directly, without going through TigerDuck's server. Pen pal items come from the server, so the limits below don't apply to them.
+
+When you open TigerDuck, it checks right away, and a notification drops down from the top of the screen if there's something new. When the app isn't open, iOS decides when to check, as it does for [new mail notifications](#mail), and it's **usually only once every few hours**. In these cases there's no check in the background at all:
+
+- The system's **Background App Refresh** is off, or Low Power Mode is on
+- You swiped TigerDuck away in the App Switcher. Checks start again the next time you open it
+
+Final grades are checked automatically at most once a day, and only while your sign-in to the school system hasn't expired. TigerDuck doesn't send your password in the background to check grades.
+
+:::info[Notified twice about the same announcement?]
+
+When an instructor posts an announcement, Moodle also sends you an email, so you may get both a course notification and a new mail notification. To keep only one, turn off **Course notifications**, or turn off email for announcements in [Moodle notifications](#moodle).
+
+:::
+
+</Platform>
+
+<Platform is="android fdroid mac">
+
+This version has no notifications page.
+
+</Platform>
+
 ## New mail notifications {/* #mail */}
 
 After you sign in to [School Mail](./mail.mdx), TigerDuck checks whether your school mailbox has new mail. Your device connects directly to the school's mail server to do this, and neither your mail password nor the content of your mail goes through TigerDuck's server.
@@ -391,6 +463,34 @@ These settings are stored only on this device, and they go back to the defaults 
 <Platform is="mac">
 
 The Mac has no new mail notifications, so there's nothing to set.
+
+</Platform>
+
+## Pen pal notifications {/* #pen-pals */}
+
+<Platform is="ios">
+
+The server notifies you when someone sends you a request with your link or QR code, and when someone accepts your request. You aren't notified of a request sent by student ID. [Add by student ID](./pen-pals.mdx#student-id) explains why.
+
+The switch is **Pen pal notifications** in **Settings** > **Notifications**. It affects only this device.
+
+</Platform>
+
+<Platform is="android">
+
+Not supported on Android yet. When you pair with an Android QR code, both people have to stay on the screen, as described in [Pair](./pen-pals.mdx#pair).
+
+</Platform>
+
+<Platform is="fdroid">
+
+The F-Droid version doesn't have [pen pals](./pen-pals.mdx).
+
+</Platform>
+
+<Platform is="mac">
+
+The Mac app doesn't send notifications, and you can't add pen pals in it.
 
 </Platform>
 
