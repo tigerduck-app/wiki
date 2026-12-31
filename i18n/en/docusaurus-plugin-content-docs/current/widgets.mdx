@@ -1,7 +1,7 @@
 ---
 title: Widgets
-description: What each TigerDuck widget shows, how to add one to your Home Screen or desktop, how to choose a class table, and how often the content updates.
-source: fefe343a40b2
+description: What each TigerDuck widget shows, how to add it to your Home Screen or desktop, how to choose a class table, how to ask Siri, and how often it updates.
+source: adfdcb6b1f8f
 ---
 
 TigerDuck has three class table widgets and one library shortcut. They differ in size and in how much they show, and you can use several at once.
@@ -287,6 +287,46 @@ Quick Settings has a **Virtual pass** tile, which you can reach by swiping down 
 :::
 
 If you tap this tile while the phone is locked, you have to unlock it before your virtual pass opens, because the QR code is equivalent to your ID card.
+
+</Platform>
+
+## Siri and Shortcuts {/* #siri */}
+
+<Platform is="ios">
+
+You can ask where your next class is without opening TigerDuck. The four shortcuts below work as soon as the app is installed, with nothing to set up. Besides asking Siri, you can search for them in Spotlight, or use them in your own shortcuts in the Shortcuts app.
+
+| Shortcut | Say to Siri | What happens |
+|---|---|---|
+| Next class | "Next class in TigerDuck" or "Where's my next class in TigerDuck" | Tells you the time, course name and classroom. If you're in a class, it tells you that class's classroom and when it ends |
+| Today's classes | "Today's classes in TigerDuck" | Tells you how many classes you have and when the first one starts, and lists today's classes. If there's only one, it tells you the time, course name and classroom |
+| Tomorrow's classes | "Tomorrow's classes in TigerDuck" | The same as **Today's classes**, for tomorrow |
+| Virtual pass | "Virtual pass in TigerDuck" or "Open my TigerDuck virtual pass" | Opens your [virtual pass](./library.mdx) |
+
+Cancelled classes aren't included in the number. The answers come from the same class table as the widgets, so you can ask without a connection or while the phone is locked, and they're [updated at the same times](#refresh) as the widgets.
+
+Siri understands these phrases only in Traditional Chinese and English. If Siri is set to another language, choose the shortcut in Spotlight or the Shortcuts app.
+
+If you don't get an answer about your classes, look at the message:
+
+| Message | Why |
+|---|---|
+| No classes | You have no class that day, or none coming up |
+| Not signed in | You haven't signed in to the school system |
+| Open TigerDuck first | This device has no class table yet. Open TigerDuck and wait until it appears |
+| Unlock your device first | The device hasn't been unlocked since it restarted |
+
+</Platform>
+
+<Platform is="mac">
+
+Not supported yet.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+Only Apple devices have Siri.
 
 </Platform>
 
