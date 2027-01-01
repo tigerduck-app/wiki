@@ -2,7 +2,7 @@
 title: Empty classrooms
 description: How to find out which classrooms are free in a period, how TigerDuck picks a room for you between two classes, and why a room shown as free may be in use.
 platforms: [ios, android, fdroid]
-source: a4122458796a
+source: 428a046642db
 ---
 
 Use **Empty classroom** to see which rooms in which buildings have no class right now. If you have classes that day, TigerDuck also looks at where your last class was and where your next one is, and picks a room that is on your way.
@@ -39,7 +39,19 @@ This feature isn't available on Mac yet. Use your phone instead.
 
 :::
 
-When you open the page, the current period is already selected. During a break, the next period is selected. If today's periods are all over, or there are no classes today, the page jumps to the first period of the next school day.
+When you open the page, the current period is already selected. During a break, the next period is selected.
+
+<Platform is="ios">
+
+If today's periods are all over, or today is a weekend, the page jumps to the first period of the next weekday.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+If today's periods are all over, or there are no classes today, the page jumps to the first period of the next school day.
+
+</Platform>
 
 Periods that are over are dimmed, but you can still tap them to look back. The page also remembers the building you chose last time.
 
@@ -63,6 +75,12 @@ For example, if you looked the night before, someone may have booked the room si
 | | | TR | AAEON Building |
 
 The page lists only buildings that have classrooms in the school's system, so you may not see every one of these. Only classrooms on the main campus are included.
+
+<Platform is="ios">
+
+The AAEON Building and the International Building come first. To move a building you use often to the front, touch and hold it, then drag it left or right. The order is kept only on this device.
+
+</Platform>
 
 ## Understand the results {/* #read */}
 
@@ -136,9 +154,29 @@ The app reads the data directly from the school's system, not through TigerDuck'
 
 To check right away whether someone has just booked a room, pull down on the page to read the data again. TigerDuck can read only one day at a time from the school, so if you switch between several dates in a row, the results may take a moment to appear.
 
+<Platform is="ios">
+
+The school's system is slow, so the classrooms appear in batches, and a building that hasn't been read yet has no number next to it. What the app has read stays on your device for a week. When you open the same day again, it shows first and is read again only when it needs an update. While the page is open, the app also reads the next three weekdays once today is complete.
+
+</Platform>
+
 If the school's system can't be reached and the app still has data less than 12 hours old, it shows the old data first, and the dot next to the title turns red. If there is no data to show at all, you see "Couldn't load". Tap **Retry** to try again.
 
 ### No data {/* #no-data */}
+
+<Platform is="ios mac">
+
+Weekends show "No data", because the school's system has nothing for them. Tap the button below to jump straight to the next weekday.
+
+:::info[Results on holidays and during breaks]
+
+On holidays and during the winter and summer breaks, the school's system still follows the usual weekly timetable. On those days, a classroom shown with a class may be free.
+
+:::
+
+</Platform>
+
+<Platform is="android fdroid">
 
 Weekends, holidays and days outside the semester show "No data". On a holiday, the page also says which holiday it is. Tap the button below to jump straight to the next school day.
 
@@ -147,6 +185,8 @@ Weekends, holidays and days outside the semester show "No data". On a holiday, t
 On holidays and during the winter and summer breaks, the school's system still shows classes according to the usual weekly timetable, and on weekends it has no data at all. Showing that would give you wrong results, so TigerDuck doesn't show it.
 
 :::
+
+</Platform>
 
 ## Questions and answers {/* #faq */}
 

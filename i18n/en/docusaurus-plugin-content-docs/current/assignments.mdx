@@ -1,7 +1,7 @@
 ---
 title: Assignments and Moodle
 description: How TigerDuck gets your assignments from Moodle, how it organizes the list, and how to read a course's announcements, materials, grades, members and forums.
-source: caa72509a9d2
+source: 8bd0bb46ae92
 ---
 
 After you sign in to the school system, TigerDuck gathers the Moodle assignments of all your courses this semester into one list, sorted by due time. Open an assignment to see its description, attachments, submission status and the teacher's feedback. Open a course to see its announcements, materials and grades on Moodle.
@@ -117,7 +117,7 @@ At the top of the list, you can switch which assignments to show:
 
 | Filter | What it lists |
 |---|---|
-| Incomplete | Assignments you haven't submitted or ignored, with the earliest due at the top |
+| Incomplete | Assignments you haven't submitted or ignored, with the earliest due time at the top |
 | All | This semester's assignments, including submitted ones. Those not yet due come first, and those past due come after |
 | Ignored | Assignments you ignored. This option appears only after you have ignored at least one |
 
@@ -133,7 +133,23 @@ At the top of the list, you can switch which assignments to show:
 
 If you see **Overdue**, you still have a chance to submit, so go to Moodle and hand it in as soon as you can. The teacher decides whether late work loses points. Moodle accepting it doesn't guarantee that you get a grade for it.
 
-<Platform is="ios android fdroid">
+<Platform is="ios">
+
+On Home, a small triangle in the top right corner of each assignment shows its status. An assignment that isn't submitted and isn't due yet has no mark:
+
+| Top right corner | Status |
+|---|---|
+| Green | Submitted, or graded before it is due |
+| Orange | Submitted late |
+| Red | Overdue, including assignments whose submissions are closed |
+| Green stripes | An assignment you ignored |
+| With a white star | Graded |
+
+To see the grades in the list itself, turn on **Show assignment scores** in **Settings** > **Pages** > **Home**.
+
+</Platform>
+
+<Platform is="android fdroid">
 
 The color of the time on Home shows the status: green is submitted, orange is submitted late, red is overdue, bold red means submissions are closed, and gray with an asterisk (\*) is an assignment you ignored.
 
@@ -155,7 +171,19 @@ Until the grade is out, an item past its due time may show **Overdue**. If you a
 
 </Platform>
 
-**Assignments without a due time are at the top.** They show "—" in place of the time, which means that the teacher hasn't set a deadline.
+**Assignments without a due time show "—".** This means that the teacher hasn't set a deadline.
+
+<Platform is="ios mac">
+
+They are listed among the other assignments by the day submissions open, or by the day you submitted them.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+Until you submit them, they are at the top of the list.
+
+</Platform>
 
 ## The assignment page {/* #assignment-page */}
 
@@ -299,6 +327,12 @@ Open a course from the class table or Home, and its details include a **Moodle**
 | Members | Find teachers, teaching assistants and classmates |
 | Forums | Read discussions and replies |
 
+<Platform is="ios">
+
+You can open a course from an earlier semester in [Scores](./scores.mdx#course-detail).
+
+</Platform>
+
 While one of these pages is open, announcements, materials, grades and forums update automatically about every 5 minutes, and members about every 30 minutes. What you have viewed stays on your device, so you can still look at it without a network connection.
 
 ### Announcements {/* #announcements */}
@@ -369,13 +403,13 @@ Pull down at the very top of the list to show the search field. Only the first t
 
 | File | How it opens |
 |---|---|
-| PDFs, images, videos, Office documents, `.txt` and `.csv` | In the system preview. Swipe left or right to see other downloaded files in the same section |
-| Code, Markdown and JSON | With syntax highlighting. You can select and copy across lines, and change the font size |
+| PDFs, images, videos, Office documents and `.csv` | In the system preview. Swipe left or right to see other downloaded files in the same section |
+| Code, Markdown, JSON and `.txt` | You can select and copy across lines, and change the font size. All but `.txt` have syntax highlighting |
 | Archives | You can see what is inside without extracting it, and tap a file to open it |
 
 Supported archives are zip, 7z, rar, tar, gz, bz2 and xz. Archives with a password can't be opened.
 
-When you view a file such as code, the menu in the top right corner has these settings. TigerDuck remembers what you choose:
+When you view a code or text file, the menu in the top right corner has these settings. TigerDuck remembers what you choose:
 
 | Setting | Effect |
 |---|---|
@@ -389,7 +423,7 @@ When you view a file such as code, the menu in the top right corner has these se
 
 <Platform is="mac">
 
-PDFs, images, Office documents, `.txt` and `.csv` open in the system preview. Code, Markdown and JSON have syntax highlighting. You can select and copy across lines, change the font size, and switch line wrapping, line numbers, the dark theme and whitespace marks on or off. On Mac, you can't look inside an archive in the app yet. Drag it to Finder and extract it there.
+PDFs, images, Office documents and `.csv` open in the system preview. In code, Markdown, JSON and `.txt`, you can select and copy across lines, change the font size, and switch line wrapping, line numbers, the dark theme and whitespace marks on or off. All but `.txt` have syntax highlighting. On Mac, you can't look inside an archive in the app yet. Drag it to Finder and extract it there.
 
 </Platform>
 
@@ -440,6 +474,12 @@ Items without a grade yet show "—".
 <Platform is="android fdroid">
 
 Only items that already have a grade are listed here.
+
+</Platform>
+
+<Platform is="ios">
+
+Both pages have a button for the [grade scale](./scores.mdx#scale) in the top right corner.
 
 </Platform>
 
