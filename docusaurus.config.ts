@@ -42,6 +42,8 @@ const config: Config = {
     v4: true,
     // @swc/html unpacks itself into a cache folder, and refuses every one on Cloudflare's build machines.
     faster: {swcHtmlMinimizer: false},
+    // The default one looks for the sitemap's pages by absolute paths, is given relative ones, and finds no date.
+    experimental_vcs: 'git-ad-hoc',
   },
 
   onBrokenLinks: 'throw',
