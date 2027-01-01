@@ -18,6 +18,19 @@ function described(repo: string): string {
   return version;
 }
 
+const VERSIONS = [`iOS ${described('tigerduck-app')}`, `Android ${described('tigerduck-app-android')}`];
+
+/** Whether git has every commit, which the sitemap's dates need; a build machine may have cloned the last one only. */
+function hasHistory(): boolean {
+  const shallow = () => execSync('git rev-parse --is-shallow-repository', {encoding: 'utf8'}).trim() === 'true';
+  try {
+    if (shallow()) execSync('git fetch --unshallow --quiet', {stdio: 'ignore', timeout: 60_000});
+  } catch {
+    // No network, or no access: a sitemap without dates.
+  }
+  return !shallow();
+}
+
 const config: Config = {
   title: 'TigerDuck Wiki',
   tagline: 'TigerDuck 的功能與使用說明',
@@ -69,9 +82,12 @@ const config: Config = {
         blog: false,
         pages: false,
         theme: {customCss: './src/css/custom.css'},
+        sitemap: {lastmod: hasHistory() ? 'date' : null, ignorePatterns: ['/search', '/*/search']},
       } satisfies Preset.Options,
     ],
   ],
+
+  plugins: [['./src/agents.ts', {versions: VERSIONS}]],
 
   markdown: {mermaid: true},
 
@@ -103,8 +119,7 @@ const config: Config = {
       ],
       copyright: [
         `<a href="${REPO_URL}/commit/${COMMIT}" target="_blank" rel="noopener noreferrer">Wiki ${COMMIT.slice(0, 7)}</a>`,
-        `iOS ${described('tigerduck-app')}`,
-        `Android ${described('tigerduck-app-android')}`,
+        ...VERSIONS,
       ].join(' · '),
     },
     prism: {theme: prismThemes.github, darkTheme: prismThemes.dracula},

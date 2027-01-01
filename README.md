@@ -34,7 +34,9 @@ bun run screens                 # check that the simulator has every screen of s
 | `src/components/Overview.tsx` | The overview's top and its cards. Icons are from Tabler Icons (MIT). |
 | `scripts/translations.mjs` | Which translations are missing or outdated. |
 | `scripts/og.ts` | Draws the picture each page's link shows when shared. |
-| `src/theme/DocItem/Metadata/` | The share tags, and the card with buttons on Discord. |
+| `src/theme/DocItem/Metadata/` | The share tags, the card with buttons on Discord, and where an AI agent finds the page as Markdown. |
+| `src/agents.ts` | Writes each page as Markdown (`/scores.md`), `llms.txt` and `llms-full.txt` when the site is built. |
+| `static/_headers`, `static/robots.txt` | What Cloudflare sends with the Markdown, and what crawlers may use. |
 
 ## Writing a page
 
@@ -48,6 +50,7 @@ bun run screens                 # check that the simulator has every screen of s
 - A new page gets a card on the overview: `<Card screen="library">` with a picture from `static/img/screens/`, whose part to show is in `DETAILS`, or `<Card icon="bell">` when the simulator cannot show the feature. Do not make a picture up.
 - After adding a page or changing a title, run `bun run og <page>` on a Mac to draw its share picture.
 - In a table of what has what, write `<Yes />`, `<Partly />` and `<No />` instead of words. `<No>原因</No>` shows the reason when a reader points at the symbol or taps it. When the reason is unknown, write 「尚未支援」.
+- The Markdown for AI agents is made from the page itself. A new component needs its words there, in `toMarkdown` of `src/agents.ts`: the build stops at one it does not know.
 - Give facts and reasons. Leave out reassurance, scenes, and a clause that repeats the obvious result of the one before it.
 - Give each heading an English id, `## 匯出 {/* #export */}`. The apps link to pages and headings, so keep both addresses once published.
 

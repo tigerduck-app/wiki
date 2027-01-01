@@ -1,0 +1,27 @@
+# The Markdown of a page (src/agents.ts) names the page itself as the address to index.
+# Cloudflare applies the rules in the byte order of their paths, whatever their order here.
+
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://wiki.tigerduck.app/:splat>; rel="canonical"
+
+/index.md
+  ! Link
+  Link: <https://wiki.tigerduck.app/>; rel="canonical"
+
+/en/index.md
+  ! Link
+  Link: <https://wiki.tigerduck.app/en/>; rel="canonical"
+
+/zh-Hans/index.md
+  ! Link
+  Link: <https://wiki.tigerduck.app/zh-Hans/>; rel="canonical"
+
+/
+  Link: </llms.txt>; rel="describedby"
+
+/en/
+  Link: </en/llms.txt>; rel="describedby"
+
+/zh-Hans/
+  Link: </zh-Hans/llms.txt>; rel="describedby"
