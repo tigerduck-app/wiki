@@ -1,7 +1,7 @@
 ---
 title: Install and sign in
 description: Which version to download, what the app asks the first time you open it, how to sign in, and what happens when sign-in fails, when you sign out and when you delete your account.
-source: cb94b049f6d7
+source: 54b4945f7bf0
 ---
 
 Install TigerDuck, sign in once with your school account, and your class table, assignments and grades appear on their own.
@@ -19,7 +19,7 @@ Install TigerDuck, sign in once with your school account, and your class table, 
 
 For most people, the App Store or Google Play is the right choice. [Features by platform](./platforms.mdx) lists what each platform has. The watch app comes with the phone app, and [Watch](./watch.mdx) explains how to set it up.
 
-TestFlight has the version that is still being tested. New features show up there first, and you are also more likely to run into problems. This guide describes the official release, so the screens in the test version may look different.
+TestFlight has the version that is still being tested. New features show up there first, and you are also more likely to run into problems. This guide describes the official release, so the screens in the test version may look different. An app installed from TestFlight looks for updates in TestFlight.
 
 ### How the F-Droid version differs {/* #fdroid */}
 
@@ -344,6 +344,12 @@ Until you sign in, the class table and assignments you have already downloaded a
 :::info[Why doesn't it try a few more times?]
 
 Every sign-in with a wrong password brings your account one step closer to being locked. So after the school refuses, TigerDuck waits longer and longer before it tries again: 10 seconds, 1 minute, 5 minutes, then once every 6 hours. When you enter a password yourself, this limit doesn't apply and the app sends it right away.
+
+<Platform is="ios mac">
+
+When the school doesn't answer after the password is sent, TigerDuck waits 5 minutes before it signs in again by itself, because it can't tell whether the school received it.
+
+</Platform>
 
 If the only problem is that you have no internet connection, the banner doesn't appear, and the app recovers on its own once you're back online.
 
