@@ -17,6 +17,16 @@
   ! Link
   Link: <https://wiki.tigerduck.app/zh-Hans/>; rel="canonical"
 
+# All pages in one file: for agents, not a search result of its own.
+/llms-full.txt
+  X-Robots-Tag: noindex
+
+/en/llms-full.txt
+  X-Robots-Tag: noindex
+
+/zh-Hans/llms-full.txt
+  X-Robots-Tag: noindex
+
 /
   Link: </llms.txt>; rel="describedby"
 

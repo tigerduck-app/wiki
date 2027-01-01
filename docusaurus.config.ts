@@ -24,7 +24,7 @@ const VERSIONS = [`iOS ${described('tigerduck-app')}`, `Android ${described('tig
 function hasHistory(): boolean {
   const shallow = () => execSync('git rev-parse --is-shallow-repository', {encoding: 'utf8'}).trim() === 'true';
   try {
-    if (shallow()) execSync('git fetch --unshallow --quiet', {stdio: 'ignore', timeout: 60_000});
+    if (shallow()) execSync('git fetch --unshallow --quiet', {stdio: 'ignore', timeout: 15_000});
   } catch {
     // No network, or no access: a sitemap without dates.
   }

@@ -42,8 +42,18 @@ test('a card is an item of a list, and code stays as it is', () => {
   );
 });
 
+test('a link inside code stays as it is', () => {
+  assert.equal(convert('`[a](./a.mdx)` and [`b`](./b.mdx)\n', (link) => `https://x/${link}`), '`[a](./a.mdx)` and [`b`](https://x/./b.mdx)\n');
+});
+
+test('code ends at its fence, also with a space after it, and has to end', () => {
+  assert.equal(convert('```bash\nls\n``` \n\nDone.\n'), '```bash\nls\n``` \n\nDone.\n');
+  assert.throws(() => convert('```bash\nls\n'), /Nothing closes the code/);
+});
+
 test('a component without a Markdown form stops the build', () => {
   assert.throws(() => convert('<Video src="x" />\n'), /No Markdown for/);
+  assert.throws(() => convert('<span data-for="mac">Mac only</span>\n'), /No Markdown for/);
   assert.throws(() => convert('<Platform is="ios">\n\nNever closed.\n'), /Nothing closes line 1/);
 });
 

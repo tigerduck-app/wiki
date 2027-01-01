@@ -24,7 +24,11 @@ const SAID: Words = {
   'mark.partly': '部分',
   'mark.no': '沒有',
   'notice.unsupported': '{platform} 沒有這個功能。',
+  'notice.untranslated': '這一頁尚未翻譯，先顯示繁體中文。',
   'theme.admonition.info': '補充',
+  'theme.admonition.tip': '提示',
+  'theme.admonition.warning': '注意',
+  'theme.admonition.danger': '危險',
 };
 
 /** What only these files say. */
@@ -108,10 +112,10 @@ export function toMarkdown(mdx: string, words: Words, address: (link: string) =>
               .replace(/\{(\w+)\}/g, (all, name) => values[name] ?? all)
               .replace(/<(Yes|Partly|No) \/>/g, (_, name) => mark(name))
               .replace(/<(Partly|No)>(.*?)<\/\1>/g, (_, name, reason) => mark(name, reason))
-              .replace(/<\/?(?:kbd|span|div)\b[^>]*>/g, ''),
+              .replace(/<\/?kbd>|<(span|div) className="[^"]*">|<\/(span|div)>/g, '')
+              .replace(/\]\(([^)\s]+)\)/g, (_, link) => `](${address(link)})`),
       )
-      .join('')
-      .replace(/\]\(([^)\s]+)\)/g, (_, link) => `](${address(link)})`);
+      .join('');
 
   function render(lines: string[]): string[] {
     const out: string[] = [];
@@ -129,7 +133,8 @@ export function toMarkdown(mdx: string, words: Words, address: (link: string) =>
         out.push(...[`**${title}**`, '', ...trim(render(inner))].map((text) => `${indent}> ${text}`.trimEnd()));
 
       if (/^\s*```/.test(line)) {
-        const end = lines.findIndex((text, next) => next > at && /^\s*```$/.test(text));
+        const end = lines.findIndex((text, next) => next > at && /^\s*```\s*$/.test(text));
+        if (end < 0) throw new Error(`Nothing closes the code: ${line}`);
         out.push(...lines.slice(at, end + 1));
         at = end;
         continue;
@@ -158,7 +163,7 @@ export function toMarkdown(mdx: string, words: Words, address: (link: string) =>
         out.push(`${heading[1]} ${inline(heading[2])}${heading[3] ? ` {#${heading[3]}}` : ''}`);
       } else if (!/^<(\/?(Hero|Cards)|Simulator .*\/)>$/.test(line)) {
         const text = inline(line).trimEnd();
-        if (/^\s*:::|<\/?[A-Z]|\{\/\*/.test(text.replace(/`[^`]*`/g, ''))) throw new Error(`No Markdown for: ${line}`);
+        if (/^\s*:::|<\/?[A-Za-z]|\{\/\*/.test(text.replace(/`[^`]*`/g, ''))) throw new Error(`No Markdown for: ${line}`);
         out.push(text);
       }
     }
@@ -203,6 +208,8 @@ export default function agents({siteDir, siteConfig, i18n, codeTranslations}: Lo
       `${words.page}${words.colon}${url}${doc.permalink}`,
       ...(doc.id.startsWith('dev/') ? [] : [`${words.versions}${words.colon}${versions.join(words.and)}`]),
       `${words.index}${words.colon}${url}${baseUrl}llms.txt`,
+      // As src/theme/DocItem/Content says it.
+      ...(i18n.currentLocale !== i18n.defaultLocale && doc.source.startsWith('@site/docs/') ? [words['notice.untranslated']] : []),
       ...missing.map((id) => words['notice.unsupported'].replace('{platform}', words[`platform.${id}`])),
       ...(mdx.includes('<Platform ') ? [words.platforms] : []),
     ];
