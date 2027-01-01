@@ -10,17 +10,10 @@
   margin-bottom: -9rem;
 }
 
-/* The simulator's frame, and the screen in it. */
+/* The simulator's frame. */
 .stand {
   --w: 434;
   --h: 900;
-  --x: 16;
-  --y: 13;
-  --screen-w: 402;
-  --screen-h: 874;
-  --radius: 57;
-  --page: #f2f2f7;
-  --camera: block;
   /* As wide as it can be with the whole phone in the height left. */
   width: min(100%, 340px, (100dvh - var(--taken)) * var(--w) / var(--h));
   margin: 0 auto;
@@ -30,76 +23,6 @@
 :global(html:is([data-platform='android'], [data-platform='fdroid'])) .stand {
   --w: 440;
   --h: 937;
-  --x: 13;
-  --y: 11;
-  --screen-w: 412;
-  --screen-h: 915;
-  --radius: 30;
-  --page: #fff;
-  --camera: none;
-}
-
-.phone {
-  position: relative;
-}
-
-/* Lies on the simulator's screen, and has the color of the app's pages. */
-.cover {
-  position: absolute;
-  top: calc(100% * var(--y) / var(--h));
-  left: calc(100% * var(--x) / var(--w));
-  width: calc(100% * var(--screen-w) / var(--w));
-  height: calc(100% * var(--screen-h) / var(--h));
-  background: var(--page);
-  border-radius: calc(100% * var(--radius) / var(--screen-w)) / calc(100% * var(--radius) / var(--screen-h));
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  pointer-events: none;
-}
-
-.cover[data-on] {
-  opacity: 1;
-  transition: opacity 0.2s ease;
-  pointer-events: auto;
-}
-
-[data-theme='dark'] .cover {
-  background: #000;
-}
-
-/* The iPhone's camera, which is a part of the frame. */
-.cover::before {
-  position: absolute;
-  display: var(--camera);
-  top: calc(100% * 11 / 874);
-  left: calc(100% * 138 / 402);
-  width: calc(100% * 126 / 402);
-  height: calc(100% * 37 / 874);
-  background: #000;
-  border-radius: 999px;
-  content: '';
-}
-
-/* For the few screens that take more than a moment. */
-.cover[data-on]::after {
-  position: absolute;
-  top: calc(50% - 14px);
-  left: calc(50% - 14px);
-  width: 28px;
-  height: 28px;
-  border: 3px solid rgb(128 128 128 / 0.25);
-  border-top-color: rgb(128 128 128 / 0.8);
-  border-radius: 50%;
-  animation:
-    turn 0.8s linear infinite,
-    appear 0.3s 0.6s backwards;
-  content: '';
-}
-
-@keyframes turn {
-  to {
-    rotate: 360deg;
-  }
 }
 
 .column .stand {
@@ -107,31 +30,33 @@
 }
 
 @media (min-width: 1200px) {
-  .column {
+  .column:not([hidden]) {
     display: grid;
   }
 
-  .column + :global(.theme-doc-toc-desktop) {
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    column-gap: 2rem;
+  }
+
+  /* The theme keeps it to three quarters, for its contents. */
+  .split :global(.row):has(> :global(.col) > :global(.theme-doc-toc-desktop)) > :global(.col):first-child {
+    min-width: 100%;
+  }
+
+  .split :global(.row) > :global(.col):has(> :global(.theme-doc-toc-desktop)) {
     display: none;
   }
 
-  :global(.row) > :global(.col):has(> .column) {
-    flex: 0 0 372px;
-    max-width: 372px;
-  }
-
-  :global(.row):has(> :global(.col) > .column) > :global(.col):first-child {
-    max-width: calc(100% - 372px) !important;
-  }
-
   /* The phone stays in place over the footer's right side. */
-  :global(body):has(.column) :global(.footer .container) {
+  :global(body):has(.split) :global(.footer .container) {
     width: auto;
     margin-right: calc(340px + 2rem);
   }
 
   /* Beside the phone, not on it. The page stops growing at 1620px and is centered from there. */
-  :global(body):has(.column) :global(.theme-back-to-top-button) {
+  :global(body):has(.split) :global(.theme-back-to-top-button) {
     right: calc(max(0px, (100vw - 1620px) / 2) + 388px);
   }
 }

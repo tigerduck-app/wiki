@@ -11,8 +11,9 @@ import {
   type ReactNode,
 } from 'react';
 import Translate, {translate} from '@docusaurus/Translate';
+import {createPortal} from 'react-dom';
 import {useColorMode} from '@docusaurus/theme-common';
-import {useDoc} from '@docusaurus/plugin-content-docs/client';
+import {useActiveDocContext, useDoc} from '@docusaurus/plugin-content-docs/client';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import MDXHeading from '@theme/MDXComponents/Heading';
 import TOCItems from '@theme/TOCItems';
@@ -31,9 +32,6 @@ declare module 'react' {
         theme: string;
         label: string;
         onescape?: () => void;
-        ontouched?: () => void;
-        onready?: () => void;
-        onfailed?: () => void;
       };
     }
   }
@@ -68,89 +66,32 @@ export function usePhone(): PhoneName {
   );
 }
 
-/** As long as Phone.module.css takes to cover the screen. */
-const COVER_MS = 200;
-
-/**
- * The simulator, on `screen`. It runs while it is in view.
- *
- * It cuts from one screen to the next, with an empty one in between. So the screen fades out before it is
- * told of another one, and comes back once the simulator says `ready`.
- */
-function Phone({phone: platform, screen, asked, onEscape}: {phone: PhoneName; screen: string; asked?: Preview; onEscape?: () => void}): ReactNode {
+/** The simulator, on `screen`, where it goes again with every other `asked`. It runs while it is in view, and takes care itself of the way to another screen. */
+function Phone({phone: platform, screen, asked, onEscape}: {phone: PhoneName; screen: string; asked: unknown; onEscape?: () => void}): ReactNode {
   const {colorMode} = useColorMode();
   const {i18n} = useDocusaurusContext();
-  const phone = useRef<HTMLElement & {start(): void; stop(): void}>(null);
-  const [first] = useState(screen);
-  const [covered, setCovered] = useState(false);
-  /** What the simulator was told to show, and what it is to show by now. */
-  const told = useRef(screen);
-  const wanted = useRef(screen);
-  const opening = useRef(true);
-  const started = useRef(false);
-  const touched = useRef(false);
-  const tell = () => {
-    opening.current = true;
-    if (wanted.current !== told.current) {
-      told.current = wanted.current;
-      phone.current?.setAttribute('screen', wanted.current);
-      return;
-    }
-    // Asked for the screen it was told already, it would stay wherever the reader went in it.
-    touched.current = false;
-    phone.current?.stop();
-    phone.current?.start();
-  };
+  const phone = useRef<HTMLElement & {again?: () => void}>(null);
   useEffect(() => {
     // Offline, the phone's place stays empty and the page reads on.
     import(/* webpackIgnore: true */ `${SIMULATOR_URL}/embed.js`).catch(() => {});
   }, []);
-  useEffect(() => {
-    wanted.current = screen;
-    if (screen === told.current && !touched.current) {
-      if (!opening.current) setCovered(false);
-      return;
-    }
-    // It covers its first start itself.
-    if (!started.current) return tell();
-    setCovered(true);
-    // One at a time: taken back before it has begun, a change of screen never becomes `ready`.
-    if (opening.current) return;
-    const timer = setTimeout(tell, COVER_MS);
-    return () => clearTimeout(timer);
-  }, [asked, screen]);
+  // Also where that is the same screen: it goes back there from wherever the reader went in it.
+  useEffect(() => phone.current?.again?.(), [asked]);
   return (
-    <div className={styles.phone}>
-      <tigerduck-simulator
-        ref={phone}
-        platform={platform}
-        screen={first}
-        lang={i18n.currentLocale === 'en' ? 'en' : 'zh'}
-        theme={colorMode}
-        label={translate({id: 'simulator.title', message: 'TigerDuck 模擬器'})}
-        onescape={onEscape}
-        ontouched={() => {
-          touched.current = true;
-        }}
-        onready={() => {
-          opening.current = false;
-          started.current = true;
-          if (told.current === wanted.current) setCovered(false);
-          else tell();
-        }}
-        onfailed={() => {
-          started.current = false;
-          setCovered(false);
-        }}
-      />
-      <div className={styles.cover} data-on={covered || undefined} aria-hidden />
-    </div>
+    <tigerduck-simulator
+      ref={phone}
+      platform={platform}
+      screen={screen}
+      lang={i18n.currentLocale === 'en' ? 'en' : 'zh'}
+      theme={colorMode}
+      label={translate({id: 'simulator.title', message: 'TigerDuck 模擬器'})}
+      onescape={onEscape}
+    />
   );
 }
 
-/** The page's contents, folded so that the phone has the room. */
-function Contents(): ReactNode {
-  const {toc} = useDoc();
+/** The page's contents, folded so that the phone has the room. `list` is where the page puts them. */
+function Contents({list}: {list: (place: HTMLElement | null) => void}): ReactNode {
   const details = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
     const close = (event: Event) => {
@@ -170,83 +111,101 @@ function Contents(): ReactNode {
         <Translate id="theme.TOCCollapsible.toggleButtonLabel">本頁導覽</Translate>
       </summary>
       <div
+        ref={list}
         className={`${styles.list} thin-scrollbar`}
-        onClick={(event) => (event.target as Element).closest('a') && details.current?.removeAttribute('open')}>
-        {/* Its own class: the theme's contents, which a narrower window shows, are highlighted by theirs. */}
-        <TOCItems
-          toc={toc}
-          linkClassName="table-of-contents__link phone-contents"
-          linkActiveClassName="table-of-contents__link--active"
-        />
-      </div>
+      />
     </details>
   );
 }
 
-type Preview = {screen: string; title: string; id?: string};
-const Shown = createContext<{shown?: Preview; show: (preview: Preview) => void}>({show: () => {}});
-
-/** The column beside a page whose sections have screens: one phone, on the page's screen until a section's is asked for. */
-export function PhoneColumn(): ReactNode {
-  const {metadata} = useDoc();
-  const {shown} = useContext(Shown);
-  const phone = usePhone();
-  const {top, sections} = SCREENS[metadata.id][phone];
+/** What the page puts into the column beside it. */
+export function PhoneContents(): ReactNode {
+  const {toc} = useDoc();
+  const {contents} = useContext(Stage);
+  // Its own class: the theme's contents, which a narrower window shows, are highlighted by theirs.
   return (
-    <div className={styles.column}>
-      <Contents />
-      {/* The other platform's is another phone, on the same section if it has a screen for it. */}
-      <div className={styles.stand}>{useWide() && <Phone key={phone} phone={phone} screen={sections?.[shown?.id ?? ''] ?? top} asked={shown} />}</div>
-    </div>
+    contents &&
+    createPortal(
+      <div onClick={(event) => (event.target as Element).closest('a') && contents.closest('details')?.removeAttribute('open')}>
+        <TOCItems toc={toc} linkClassName="table-of-contents__link phone-contents" linkActiveClassName="table-of-contents__link--active" />
+      </div>,
+      contents,
+    )
   );
 }
 
-/** Holds the screen a reader asked for. Where there is no room beside the page, the phone comes up over it, and is gone when closed. */
-export function PhoneSheet({children}: {children: ReactNode}): ReactNode {
-  const [shown, show] = useState<Preview>();
+type Preview = {screen: string; title: string; id?: string};
+const Stage = createContext<{shown?: Preview; show: (preview: Preview) => void; contents?: HTMLElement | null}>({show: () => {}});
+
+/**
+ * The pages of the docs, with one phone for all of them: taken out of the document, the simulator would start anew with
+ * every page. Beside a page whose sections have screens it stands in a column, on the page's screen until a section's is
+ * asked for. Where there is no room for that it comes up over the page when asked for, and waits out of sight when closed.
+ */
+export function PhoneStage({children}: {children: ReactNode}): ReactNode {
+  const page = useActiveDocContext(undefined).activeDoc?.id ?? '';
+  const [asked, show] = useState<Preview & {page: string}>();
+  const [contents, setContents] = useState<HTMLElement | null>(null);
   const wide = useWide();
   const phone = usePhone();
   const dialog = useRef<HTMLDialogElement>(null);
+  // Another page begins with its own screen.
+  const shown = asked?.page === page ? asked : undefined;
+  const screens = SCREENS[page]?.[phone];
+  /** What the phone shows while the page has nothing for it. The other platform's has screens of its own. */
+  const last = useRef<{phone: PhoneName; beside?: string; over?: Preview}>({phone});
+  if (last.current.phone !== phone) last.current = {phone};
+  if (screens) last.current.beside = screens.sections?.[shown?.id ?? ''] ?? screens.top;
+  if (shown && wide === false) last.current.over = shown;
+  const {beside, over} = last.current;
   useEffect(() => {
     if (shown && !wide) dialog.current?.showModal();
+    else dialog.current?.close();
   }, [shown]);
-  // A tablet turned on its side does not open the sheet.
-  useEffect(() => show(undefined), [wide]);
+  // A tablet turned on its side does not open the sheet, nor does the way back to this page.
+  useEffect(() => show(undefined), [wide, page]);
   const close = () => dialog.current?.close();
   return (
-    <Shown value={{shown, show}}>
-      {children}
-      {shown && !wide && (
+    <Stage value={{shown, show: (preview) => show({...preview, page}), contents}}>
+      <div className={screens && styles.split}>
+        <div>{children}</div>
+        <div className={styles.column} hidden={!screens}>
+          <Contents list={setContents} />
+          {/* The other platform's is another phone, on the same section if it has a screen for it. */}
+          <div className={styles.stand}>{wide && beside && <Phone key={phone} phone={phone} screen={beside} asked={shown ?? page} />}</div>
+        </div>
+      </div>
+      {over && !wide && (
         <dialog
           ref={dialog}
           className={styles.sheet}
-          aria-label={shown.title}
+          aria-label={over.title}
           onClose={() => show(undefined)}
           onClick={(event) => event.target === event.currentTarget && close()}>
           <div className={styles.bar}>
-            <strong>{shown.title}</strong>
+            <strong>{over.title}</strong>
             <button type="button" className="clean-btn" onClick={close} aria-label={translate({id: 'simulator.close', message: '關閉'})}>
               <X aria-hidden />
             </button>
           </div>
           <div className={styles.stand}>
-            <Phone phone={phone} screen={shown.screen} onEscape={close} />
+            <Phone key={phone} phone={phone} screen={over.screen} asked={over} onEscape={close} />
           </div>
         </dialog>
       )}
-    </Shown>
+    </Stage>
   );
 }
 
 /** Shows a screen on the phone. */
 export function useShowPhone(): (preview: Preview) => void {
-  return useContext(Shown).show;
+  return useContext(Stage).show;
 }
 
 /** A heading with a button that shows its section's screen on the phone. */
 export function PhoneHeading(props: ComponentProps<typeof MDXHeading>): ReactNode {
   const {metadata, toc} = useDoc();
-  const {shown, show} = useContext(Shown);
+  const {shown, show} = useContext(Stage);
   const wide = useWide();
   const screen = SCREENS[metadata.id]?.[usePhone()].sections?.[props.id ?? ''];
   // Not in the server's HTML, where the search would read it as a part of the heading.
