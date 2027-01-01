@@ -166,6 +166,7 @@ export const SCREENS: Record<string, Record<Phone, Screens>> = {
     ios: {
       top: 'home-all',
       sections: {
+        status: 'home-late',
         'special-cases': 'course-home-group',
         'assignment-page': 'course-home-assignment',
         marks: 'home-swipe-ignore',
@@ -229,7 +230,8 @@ export const SCREENS: Record<string, Record<Phone, Screens>> = {
         provisional: 'scores-term',
         pick: 'scores-grade-menu',
         courses: 'scores-expanded',
-        'course-detail': 'scores-course',
+        scale: 'scores-scale',
+        'course-detail': 'scores-course-end',
         tab: 'settings-tabs',
       },
     },
@@ -282,6 +284,7 @@ export const SCREENS: Record<string, Record<Phone, Screens>> = {
         drafts: 'mail-compose-draft-leave',
         'display-name': 'settings-mail',
         organize: 'mail-swipe-actions',
+        flag: 'mail-message-menu',
         delete: 'mail-trash',
         notifications: 'settings-mail-notifications',
         mute: 'settings-mail-rule',
