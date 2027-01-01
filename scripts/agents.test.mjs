@@ -73,7 +73,7 @@ for (const [language, pathOf] of [['zh-Hant', sourcePath], ...LOCALES.map((local
       assert.equal(count(markdown, /^#+ .*\{#[\w-]+\}$/gm), count(mdx, /\{\/\* #[\w-]+ \*\/\}$/gm), `${page}: headings`);
       assert.equal(count(markdown, /^[> ]*\|/gm), count(mdx, /^ *\|/gm), `${page}: table rows`);
       assert.equal(count(markdown, /^[> ]*#+ /gm), count(mdx, /^(#+ |:::qa\[)/gm), `${page}: questions`);
-      assert.doesNotMatch(markdown.replace(/```[\s\S]*?```|`[^`]*`/g, ''), /undefined|<\/?[A-Za-z]|^[> ]*:::/m, page);
+      assert.doesNotMatch(markdown.replace(/(`{3,}|~{3,})[\s\S]*?\1|(`+)(?!`).*?(?<!`)\2(?!`)/g, ''), /undefined|<\/?[A-Za-z]|^[> ]*:::/m, page);
     }
   });
 }
