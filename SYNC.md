@@ -4,10 +4,10 @@ The user pages describe released apps. After a release, compare the new tag with
 
 | Source | Version |
 |---|---|
-| tigerduck-app | v4.3.0 |
+| tigerduck-app | v4.3.1 |
 | tigerduck-app-android | v4.2.0 |
-| tigerduck-backend | `dev` at 3a894d5 (4.28.0) |
-| Privacy policy, tigerduck-web | `main` at ce7ca0b |
+| tigerduck-backend | `dev` at 4f46b8d (4.29.0) |
+| Privacy policy, tigerduck-web | `main` at 0f35e6e |
 
 ## Updating after a release
 
