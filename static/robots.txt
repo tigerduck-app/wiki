@@ -1,0 +1,9 @@
+# TigerDuck Wiki. For AI agents: https://wiki.tigerduck.app/llms.txt
+
+User-agent: *
+Content-Signal: search=yes, ai-input=yes
+Allow: /
+
+Sitemap: https://wiki.tigerduck.app/sitemap.xml
+Sitemap: https://wiki.tigerduck.app/zh-Hans/sitemap.xml
+Sitemap: https://wiki.tigerduck.app/en/sitemap.xml

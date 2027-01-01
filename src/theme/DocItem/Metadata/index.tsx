@@ -6,8 +6,12 @@ import {useDoc} from '@docusaurus/plugin-content-docs/client';
 import {useBaseUrlUtils} from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import DocItemMetadata from '@theme-original/DocItem/Metadata';
+import {markdownOf} from '@site/src/markdownOf';
 
-/** How a shared link looks: the page's own picture (scripts/og.ts), and a card with buttons on Discord. */
+/**
+ * How a shared link looks: the page's own picture (scripts/og.ts), and a card with buttons on Discord.
+ * And where an AI agent finds the page as Markdown and the list of the pages (src/agents.ts).
+ */
 export default function Metadata(): ReactNode {
   const {metadata} = useDoc();
   const {i18n, siteConfig} = useDocusaurusContext();
@@ -41,6 +45,14 @@ export default function Metadata(): ReactNode {
       <DocItemMetadata />
       <PageMetadata image={image} />
       <Head>
+        <link rel="alternate" type="text/markdown" href={siteConfig.url + markdownOf(metadata.permalink)} />
+        <link rel="describedby" type="text/plain" href={withBaseUrl('/llms.txt', {absolute: true})} />
+        {/* The name of the site in search results, read from its first page only. */}
+        {metadata.permalink === '/' && (
+          <script type="application/ld+json">
+            {JSON.stringify({'@context': 'https://schema.org', '@type': 'WebSite', name: siteConfig.title, url: `${siteConfig.url}/`})}
+          </script>
+        )}
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <script id="discord:component-embed" type="application/json">

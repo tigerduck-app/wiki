@@ -61,5 +61,17 @@
   },
   "embed.download": {
     "message": "Get the app"
+  },
+  "copyPage.copy": {
+    "message": "Copy page"
+  },
+  "copyPage.copied": {
+    "message": "Copied"
+  },
+  "copyPage.title": {
+    "message": "Copy this page as Markdown"
+  },
+  "copyPage.view": {
+    "message": "View as Markdown"
   }
 }

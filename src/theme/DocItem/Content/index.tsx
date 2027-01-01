@@ -5,11 +5,12 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Admonition from '@theme/Admonition';
 import DocItemContent from '@theme-original/DocItem/Content';
 import type {Props} from '@theme/DocItem/Content';
+import CopyPage from '@site/src/components/CopyPage';
 import Platform from '@site/src/components/Platform';
 import {platformLabel} from '@site/src/platformLabel';
 import {PLATFORMS} from '@site/src/platforms';
 
-/** The page's content below two notices: not translated yet, and not on the reader's platform. */
+/** The page's content below two notices, not translated yet and not on the reader's platform, and the button that copies it. */
 export default function Content(props: Props): ReactNode {
   const {metadata, frontMatter} = useDoc();
   const {i18n} = useDocusaurusContext();
@@ -33,6 +34,7 @@ export default function Content(props: Props): ReactNode {
           </Admonition>
         </Platform>
       ))}
+      {!frontMatter.hide_title && <CopyPage />}
       <DocItemContent {...props} />
     </>
   );
