@@ -1,7 +1,7 @@
 ---
 title: Scores
 description: See your grades, GPA, rank and credits for every semester, and how TigerDuck estimates your GPA before ranks are published.
-source: a3c080124593
+source: debe62baf40b
 ---
 
 **Scores** puts the grade of every course you have taken since you enrolled, and your GPA and rank for each semester, on one page. Right after a semester ends, before ranks are out, it estimates your GPA from the grades that have been submitted so far.
@@ -207,14 +207,20 @@ A rank comes from comparing your grades with those of other students. TigerDuck 
 
 TigerDuck converts the letter grade of each course to grade points, multiplies the points by the course's credits, adds everything up, and divides by the total credits. The conversion table comes from the school's rules on student grades (學生學業成績作業要點) and applies to students who entered in academic year 105 (2016-17) or later:
 
-| Letter grade | Grade points | Score | Letter grade | Grade points | Score |
-|---|---|---|---|---|---|
-| A+ | 4.3 | 90–100 | C+ | 2.3 | 67–69 |
-| A | 4.0 | 85–89 | C | 2.0 | 63–66 |
-| A- | 3.7 | 80–84 | C- | 1.7 | 60–62 |
-| B+ | 3.3 | 77–79 | D | 1.0 | 50–59 |
-| B | 3.0 | 73–76 | E | 0 | 1–49 |
-| B- | 2.7 | 70–72 | X | 0 | 0 |
+| Letter grade | Grade points | Score |
+|---|---|---|
+| A+ | 4.3 | 90–100 |
+| A | 4.0 | 85–89 |
+| A- | 3.7 | 80–84 |
+| B+ | 3.3 | 77–79 |
+| B | 3.0 | 73–76 |
+| B- | 2.7 | 70–72 |
+| C+ | 2.3 | 67–69 |
+| C | 2.0 | 63–66 |
+| C- | 1.7 | 60–62 |
+| D | 1.0 | 50–59 |
+| E | 0 | 1–49 |
+| X | 0 | 0 |
 
 For example, if you get an A in a 3-credit course and a B+ in a 2-credit course, your provisional GPA is (4.0 × 3 + 3.3 × 2) ÷ 5, which is 3.72.
 
@@ -413,7 +419,7 @@ This page may show content that is up to a day old. Update it yourself first. If
 
 :::qa[Why is the provisional GPA different from the one I calculated?]
 
-First check whether you included courses that are pass/fail, exempted or dropped through late withdrawal. TigerDuck skips these. On the other hand, if a course marked **Skip** has a letter grade, TigerDuck includes it. Also make sure that you used the conversion table above, because an A+ at another school isn't always 4.3.
+First check whether you included courses that are pass/fail, exempted or dropped through late withdrawal. TigerDuck skips these. On the other hand, if a course marked **No GPA** or **Skip** has a letter grade, TigerDuck includes it. Also make sure that you used the conversion table above, because an A+ at another school isn't always 4.3.
 
 :::
 

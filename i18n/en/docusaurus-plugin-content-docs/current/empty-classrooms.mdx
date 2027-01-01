@@ -2,7 +2,7 @@
 title: Empty classrooms
 description: How to find out which classrooms are free in a period, how TigerDuck picks a room for you between two classes, and why a room shown as free may be in use.
 platforms: [ios, android, fdroid]
-source: 8507ed09b163
+source: 428a046642db
 ---
 
 Use **Empty classroom** to see which rooms in which buildings have no class right now. If you have classes that day, TigerDuck also looks at where your last class was and where your next one is, and picks a room that is on your way.
@@ -156,7 +156,7 @@ To check right away whether someone has just booked a room, pull down on the pag
 
 <Platform is="ios">
 
-The school's system is slow, so the classrooms appear in batches, and a building that hasn't been read yet has no number next to it. What the app has read stays on your device for a week. When you open the same day again, it shows first while it is read again. While the page is open, the app also reads the next three weekdays once today is complete.
+The school's system is slow, so the classrooms appear in batches, and a building that hasn't been read yet has no number next to it. What the app has read stays on your device for a week. When you open the same day again, it shows first and is read again only when it needs an update. While the page is open, the app also reads the next three weekdays once today is complete.
 
 </Platform>
 
@@ -164,13 +164,13 @@ If the school's system can't be reached and the app still has data less than 12 
 
 ### No data {/* #no-data */}
 
-<Platform is="ios">
+<Platform is="ios mac">
 
-Only weekends show "No data", because the school's system has nothing for them. Tap the button below to jump straight to the next weekday.
+Weekends show "No data", because the school's system has nothing for them. Tap the button below to jump straight to the next weekday.
 
 :::info[Results on holidays and during breaks]
 
-On holidays and during the winter and summer breaks, the school's system still follows the usual weekly timetable. On those days, a classroom shown as free hasn't been booked, and one shown with a class may be free as well.
+On holidays and during the winter and summer breaks, the school's system still follows the usual weekly timetable. On those days, a classroom shown with a class may be free.
 
 :::
 
