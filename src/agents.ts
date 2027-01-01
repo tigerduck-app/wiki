@@ -83,11 +83,20 @@ const WORDS: Record<string, Words> = {
   },
 };
 
+/** The last line of the block of code that begins at line `at`, if one does: the same mark, as long or longer. */
+function codeEnd(lines: string[], at: number): number | undefined {
+  const mark = lines[at].match(/^\s*(`{3,}|~{3,})/)?.[1];
+  if (!mark) return undefined;
+  const closes = new RegExp(`^\\s*${mark[0]}{${mark.length},}\\s*$`);
+  const end = lines.findIndex((text, next) => next > at && closes.test(text));
+  if (end < 0) throw new Error(`Nothing closes the code: ${lines[at]}`);
+  return end;
+}
+
 /** The line that closes what line `from` opens, past the same kind nested in it. */
 function closing(lines: string[], from: number, opens: RegExp, closes: RegExp): number {
-  for (let at = from + 1, depth = 1, fence = false; at < lines.length; at++) {
-    if (/^\s*```/.test(lines[at])) fence = !fence;
-    if (fence) continue;
+  for (let at = from + 1, depth = 1; at < lines.length; at++) {
+    at = codeEnd(lines, at) ?? at;
     if (closes.test(lines[at]) && --depth === 0) return at;
     if (opens.test(lines[at])) depth++;
   }
@@ -101,21 +110,19 @@ export function toMarkdown(mdx: string, words: Words, address: (link: string) =>
 
   const mark = (name: string, reason?: string) =>
     words[`mark.${name.toLowerCase()}`] + (reason ? words.reason.replace('$', () => reason) : '');
+  const prose = (text: string) => {
+    const out = text
+      .replace(/\{(\w+)\}/g, (all, name) => values[name] ?? all)
+      .replace(/<(Yes|Partly|No) \/>/g, (_, name) => mark(name))
+      .replace(/<(Partly|No)>(.*?)<\/\1>/g, (_, name, reason) => mark(name, reason))
+      .replace(/<\/?kbd>|<(span|div) className="[^"]*">|<\/(span|div)>/g, '')
+      .replace(/\]\(([^)\s]+)\)/g, (_, link) => `](${address(link)})`);
+    if (/^\s*:::|<\/?[A-Za-z]|\{\/\*/.test(out)) throw new Error(`No Markdown for: ${text}`);
+    return out;
+  };
+  /** Code, between as many backticks at its end as at its start, stays as it is. */
   const inline = (text: string) =>
-    text
-      // Code stays as it is.
-      .split(/(`[^`]*`)/)
-      .map((part, at) =>
-        at % 2
-          ? part
-          : part
-              .replace(/\{(\w+)\}/g, (all, name) => values[name] ?? all)
-              .replace(/<(Yes|Partly|No) \/>/g, (_, name) => mark(name))
-              .replace(/<(Partly|No)>(.*?)<\/\1>/g, (_, name, reason) => mark(name, reason))
-              .replace(/<\/?kbd>|<(span|div) className="[^"]*">|<\/(span|div)>/g, '')
-              .replace(/\]\(([^)\s]+)\)/g, (_, link) => `](${address(link)})`),
-      )
-      .join('');
+    text.replace(/(`+)(?!`).*?(?<!`)\1(?!`)|[^`]+/g, (part, ticks) => (ticks ? part : prose(part)));
 
   function render(lines: string[]): string[] {
     const out: string[] = [];
@@ -132,9 +139,8 @@ export function toMarkdown(mdx: string, words: Words, address: (link: string) =>
       const quote = (title: string, inner: string[]) =>
         out.push(...[`**${title}**`, '', ...trim(render(inner))].map((text) => `${indent}> ${text}`.trimEnd()));
 
-      if (/^\s*```/.test(line)) {
-        const end = lines.findIndex((text, next) => next > at && /^\s*```\s*$/.test(text));
-        if (end < 0) throw new Error(`Nothing closes the code: ${line}`);
+      const end = codeEnd(lines, at);
+      if (end) {
         out.push(...lines.slice(at, end + 1));
         at = end;
         continue;
@@ -162,9 +168,7 @@ export function toMarkdown(mdx: string, words: Words, address: (link: string) =>
         level = heading[1].length;
         out.push(`${heading[1]} ${inline(heading[2])}${heading[3] ? ` {#${heading[3]}}` : ''}`);
       } else if (!/^<(\/?(Hero|Cards)|Simulator .*\/)>$/.test(line)) {
-        const text = inline(line).trimEnd();
-        if (/^\s*:::|<\/?[A-Za-z]|\{\/\*/.test(text.replace(/`[^`]*`/g, ''))) throw new Error(`No Markdown for: ${line}`);
-        out.push(text);
+        out.push(inline(line).trimEnd());
       }
     }
     return out;
@@ -174,10 +178,14 @@ export function toMarkdown(mdx: string, words: Words, address: (link: string) =>
   return `${trim(render(body.split('\n'))).join('\n')}\n`;
 }
 
-/** Without blank lines at its ends, and with one at most between two lines. */
+/** Without blank lines at its ends, and with one at most between two lines, except in code. */
 function trim(lines: string[]): string[] {
-  const kept = lines.filter((line, at) => line || lines[at - 1]);
-  while (kept.length && !kept[0]) kept.shift();
+  const kept: string[] = [];
+  for (let at = 0; at < lines.length; at++) {
+    const end = codeEnd(lines, at) ?? at;
+    if (end > at || lines[at] || kept.at(-1)) kept.push(...lines.slice(at, end + 1));
+    at = end;
+  }
   while (kept.length && !kept.at(-1)) kept.pop();
   return kept;
 }

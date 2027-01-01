@@ -23,6 +23,7 @@ export default function CopyPage(): ReactNode {
     // Once at a time: in Safari a second copy makes the first one fail.
     if (busy.current) return;
     busy.current = true;
+    const here = window.location.pathname;
     try {
       // Safari copies only what the click itself asks for, so the text is a promise in it.
       await navigator.clipboard.write([new ClipboardItem({'text/plain': read(address)})]);
@@ -34,7 +35,7 @@ export default function CopyPage(): ReactNode {
     } catch {
       // No access to the clipboard: the text itself, to copy by hand.
       busy.current = false;
-      window.location.assign(address);
+      if (window.location.pathname === here) window.location.assign(address);
     }
   }
 

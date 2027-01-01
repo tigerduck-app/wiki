@@ -51,6 +51,13 @@ test('code ends at its fence, also with a space after it, and has to end', () =>
   assert.throws(() => convert('```bash\nls\n'), /Nothing closes the code/);
 });
 
+test('code of any length and mark stays as it is, blank lines too', () => {
+  const code = '````md\n```bash\n:::\n```\n\n\n<Repo>\n````\n\n~~~\n</Platform>\n\n\n{x}\n~~~\n';
+  assert.equal(convert(code), code);
+  assert.equal(convert(`<Platform is="mac">\n\n${code}\n</Platform>\n`), `> **Mac**\n>\n${code.trimEnd().replace(/^/gm, '> ').replace(/ $/gm, '')}\n`);
+  assert.equal(convert('``[x](./a.mdx) ` <b>`` and [y](./b.mdx)\n', (link) => `https://x/${link}`), '``[x](./a.mdx) ` <b>`` and [y](https://x/./b.mdx)\n');
+});
+
 test('a component without a Markdown form stops the build', () => {
   assert.throws(() => convert('<Video src="x" />\n'), /No Markdown for/);
   assert.throws(() => convert('<span data-for="mac">Mac only</span>\n'), /No Markdown for/);
