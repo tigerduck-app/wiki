@@ -67,5 +67,17 @@
   },
   "embed.download": {
     "message": "下载 App"
+  },
+  "copyPage.copy": {
+    "message": "复制页面"
+  },
+  "copyPage.copied": {
+    "message": "已复制"
+  },
+  "copyPage.title": {
+    "message": "复制这一页的 Markdown"
+  },
+  "copyPage.view": {
+    "message": "以 Markdown 查看"
   }
 }
