@@ -1,7 +1,7 @@
 ---
 title: Scores
 description: See your grades, GPA, rank and credits for every semester, and how TigerDuck estimates your GPA before ranks are published.
-source: fab940a5c6e0
+source: a3c080124593
 ---
 
 **Scores** puts the grade of every course you have taken since you enrolled, and your GPA and rank for each semester, on one page. Right after a semester ends, before ranks are out, it estimates your GPA from the grades that have been submitted so far.
@@ -116,7 +116,7 @@ The credit numbers come from the school's grade record. TigerDuck doesn't check 
 
 At first, only the most recent semester is expanded. Tap the heading of another semester to expand it, and tap it again to collapse it.
 
-The heading shows the semester's total credits, GPA and rank. The rank looks like "Rank 5(3)". **The number outside the parentheses is your department rank, and the number inside is your class rank**, so in this example you are fifth in your department and third in your class.
+The heading shows the semester's total credits, GPA and rank. The rank looks like "Rank 5 (3)". **The number outside the parentheses is your department rank, and the number inside is your class rank**, so in this example you are fifth in your department and third in your class.
 
 </Platform>
 
@@ -207,14 +207,14 @@ A rank comes from comparing your grades with those of other students. TigerDuck 
 
 TigerDuck converts the letter grade of each course to grade points, multiplies the points by the course's credits, adds everything up, and divides by the total credits. The conversion table comes from the school's rules on student grades (學生學業成績作業要點) and applies to students who entered in academic year 105 (2016-17) or later:
 
-| Letter grade | Grade points | Letter grade | Grade points |
-|---|---|---|---|
-| A+ | 4.3 | C+ | 2.3 |
-| A | 4.0 | C | 2.0 |
-| A- | 3.7 | C- | 1.7 |
-| B+ | 3.3 | D | 1.0 |
-| B | 3.0 | E | 0 |
-| B- | 2.7 | X | 0 |
+| Letter grade | Grade points | Score | Letter grade | Grade points | Score |
+|---|---|---|---|---|---|
+| A+ | 4.3 | 90–100 | C+ | 2.3 | 67–69 |
+| A | 4.0 | 85–89 | C | 2.0 | 63–66 |
+| A- | 3.7 | 80–84 | C- | 1.7 | 60–62 |
+| B+ | 3.3 | 77–79 | D | 1.0 | 50–59 |
+| B | 3.0 | 73–76 | E | 0 | 1–49 |
+| B- | 2.7 | 70–72 | X | 0 | 0 |
 
 For example, if you get an A in a 3-credit course and a B+ in a 2-credit course, your provisional GPA is (4.0 × 3 + 3.3 × 2) ÷ 5, which is 3.72.
 
@@ -293,7 +293,7 @@ A small tag sometimes appears next to the course name to show the type of credit
 | Tag | Meaning |
 |---|---|
 | **EP** | Credits for the education program (teacher training) |
-| **Skip** | Credits the school marks as not counted |
+| **No GPA** on iPhone and iPad, **Skip** on Android | Credits the school marks as not counted |
 | **Opt** | Not required |
 | **Fail** | You didn't earn the credits for this course |
 
@@ -304,6 +304,20 @@ General education courses show their dimension, and distance learning courses ar
 <Platform is="mac">
 
 The table on Mac shows the grade of each course. Courses graded as a fail turn red, and the course code and the school's notes appear below the course name. For now, only the phone version has the tags for credit types.
+
+</Platform>
+
+### Grade scale {/* #scale */}
+
+<Platform is="ios">
+
+Tap the button with three bars in the top right corner to see the grade points and the scores of each letter grade. The [assignments and grades](./assignments.mdx#course-grades) pages of a course on Moodle have this button too.
+
+</Platform>
+
+<Platform is="mac android fdroid">
+
+Not supported in the app yet. See the [conversion table](#provisional-formula) above.
 
 </Platform>
 
@@ -326,6 +340,8 @@ The teacher, classroom and class times come from [the class table for that semes
 The teacher, classroom and class times come from [the class table for that semester](./class-table.mdx#sources) on your device. A course that isn't on it is looked up in the school's course search system. If it isn't there either, you see "No enrollment data available for this course".
 
 Tap the teacher, course code or classroom to copy the text.
+
+**Moodle** below it lists the [announcements, materials and grades](./assignments.mdx#course-pages) of the course, also for earlier semesters. There are no assignments for an earlier semester, because TigerDuck only loads those of the current one.
 
 </Platform>
 
