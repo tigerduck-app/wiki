@@ -1,7 +1,7 @@
 ---
 title: Appearance and customization
 description: How to change the bottom bar, accent color, interface style, app icon, text size, course colors and language, and which of these settings sync to your other devices.
-source: 9d572447b78e
+source: 4ef92491a6dc
 ---
 
 You can change TigerDuck's tabs, colors, text size and language to suit you.
@@ -17,7 +17,7 @@ You can change TigerDuck's tabs, colors, text size and language to suit you.
 | [Interface style](#style) | Appearance | TigerDuck | <No /> |
 | [Color theme](#theme) | Appearance | Follow system | <No /> |
 | [Customize bottom bar](#tab-bar) | Appearance | Home, Class table, School Mail, Library | <Yes /> |
-| [Course name size](#text-size) | Pages > Class table | 1.00× | <Yes /> |
+| [Course name size](#text-size) | Pages > Class table | 100% | <Yes /> |
 | [Course colors](#course-colors) | Touch and hold a course in the class table | The color from Moodle | <Yes /> |
 | [Abbreviations](#abbreviations) | Pages > Class table | On | <No /> |
 | [Language](#language) | Language | Follow system | <No /> |
@@ -115,15 +115,15 @@ You can also add [pen pals](./pen-pals.mdx#page) to it.
 
 1. **Open Customize bottom bar**
 
-   It's in **Settings** > **Appearance**.
+   It's in **Settings** > **Appearance**. The bar you have now is at the top, and **Available tabs** is below it.
 
 2. **Remove the tabs you don't want**
 
-   Tap the <kbd>×</kbd> on a tab. If you already have four tabs, **Available tabs** appears below only after you remove one.
+   Tap the <kbd>×</kbd> on a tab, or hold its icon and drag it down out of the bar. If you already have four tabs, remove one before you add another.
 
 3. **Add the tabs you want**
 
-   Tap a feature under **Available tabs** to add it.
+   Tap a feature under **Available tabs** to add it at the end. You can also hold it and drag it to the place you want in the bar.
 
 4. **Change the order**
 
@@ -131,7 +131,7 @@ You can also add [pen pals](./pen-pals.mdx#page) to it.
 
 5. **Tap Apply**
 
-   Tap **Cancel** to discard the changes you just made.
+   The bar needs at least one tab. If you tap **Cancel** after a change, TigerDuck asks whether to **Discard changes** or **Keep editing**.
 
 :::
 
@@ -294,7 +294,15 @@ If you want TigerDuck to always use one of them, choose light or dark. Other app
 
 ## App icon {/* #app-icon */}
 
-<Platform is="ios android fdroid">
+<Platform is="ios">
+
+Go to **Settings** > **Other settings** > **App icon** to change the icon on your Home Screen. Besides **Default**, there are 68 icons:
+
+![The 68 app icons](/img/app-icons/all.webp)
+
+</Platform>
+
+<Platform is="android fdroid">
 
 Go to **Settings** > **Other settings** > **App icon** to change the icon on your home screen:
 
@@ -305,11 +313,15 @@ Go to **Settings** > **Other settings** > **App icon** to change the icon on you
 | Naihu | Always the Naihu icon |
 | Christmas | Always the Christmas icon |
 
+</Platform>
+
+<Platform is="ios android fdroid">
+
 Tap an icon to switch to it. Each device has its own setting.
 
 :::info[Did your icon change by itself?]
 
-With **Default**, the development team can change the icon everyone sees, for example to a holiday version. To keep the same icon, choose one of the other three.
+With **Default**, the development team can change the icon everyone sees, for example to a holiday version. To keep the same icon, choose any icon other than **Default**.
 
 :::
 
@@ -327,7 +339,7 @@ You can't change the icon on Mac yet.
 
 TigerDuck's text follows the system text size. Change it in the system's **Settings** > **Display & Brightness** > **Text Size**.
 
-A phone screen is narrow and a class table cell fits only a few characters, so course names have their own size setting. Go to **Settings** > **Pages** > **Class table** > **Course name size** to set it anywhere from 0.50× to 2.00×. The preview at the top changes as you drag. If course names are often cut off, make them smaller. If they are hard to read, make them larger.
+A phone screen is narrow and a class table cell fits only a few characters, so course names have their own size setting. Go to **Settings** > **Pages** > **Class table** > **Course name size** to set it from 50% to 200% in steps of 5%. The page shows your own class table, which changes as you tap **Smaller** or **Larger**. Tap the percentage between them to go back to 100%. If course names are often cut off, make them smaller. If they are hard to read, make them larger.
 
 This setting also applies to the class table widgets on your Home Screen. Widgets have a fixed amount of space, so the size changes less there than in the class table.
 
@@ -360,7 +372,19 @@ The Mac app has no text size setting yet.
 
 ## Course colors {/* #course-colors */}
 
-Each course starts with its color from Moodle. If Moodle has no color for a course, TigerDuck picks one from its palette that isn't in use yet. The color appears in the class table, the time machine and widgets.
+Each course starts with its color from Moodle. The color appears in the class table, the time machine and widgets.
+
+<Platform is="ios mac">
+
+A course that isn't on Moodle gets one of Moodle's ten colors, chosen by its course code, so it can have the same color as another course.
+
+</Platform>
+
+<Platform is="android fdroid">
+
+If Moodle has no color for a course, TigerDuck picks one from its palette that isn't in use yet.
+
+</Platform>
 
 <Platform is="ios android fdroid">
 
@@ -402,7 +426,13 @@ To reset the colors of all your courses this semester, use **Reassign course col
 
 :::warning[The colors you chose are not kept]
 
-Every course this semester goes back to its Moodle color. **The colors you chose are overwritten, and you can't undo this.** Courses without a Moodle color get a new random one, so the result can be different each time. To change only one course, change that course directly.
+Every course this semester goes back to its Moodle color. **The colors you chose are overwritten, and you can't undo this.** To change only one course, change that course directly.
+
+<Platform is="android fdroid">
+
+Courses without a Moodle color get a new random one, so the result can be different each time.
+
+</Platform>
 
 :::
 
