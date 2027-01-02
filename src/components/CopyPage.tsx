@@ -4,14 +4,9 @@ import {useDoc} from '@docusaurus/plugin-content-docs/client';
 import Check from '@site/src/icons/check.svg';
 import Copy from '@site/src/icons/copy.svg';
 import Markdown from '@site/src/icons/markdown.svg';
-import {markdownOf} from '@site/src/markdownOf';
+import {markdownOf, readMarkdown} from '@site/src/markdownOf';
 
-async function read(address: string): Promise<Blob> {
-  const answer = await fetch(address);
-  // The development server answers with its own page.
-  if (!answer.ok || answer.headers.get('content-type')?.includes('html')) throw new Error(`No Markdown at ${address}`);
-  return new Blob([await answer.text()], {type: 'text/plain'});
-}
+const read = async (address: string) => new Blob([await readMarkdown(address)], {type: 'text/plain'});
 
 /** Copies the page as Markdown, for a question to an AI, and links to it. The development server has none of it. */
 export default function CopyPage(): ReactNode {

@@ -37,6 +37,19 @@ bun run screens                 # check that the simulator has every screen of s
 | `src/theme/DocItem/Metadata/` | The share tags, the card with buttons on Discord, and where an AI agent finds the page as Markdown. |
 | `src/agents.ts` | Writes each page as Markdown (`/scores.md`), `llms.txt` and `llms-full.txt` when the site is built. |
 | `static/_headers`, `static/robots.txt` | What Cloudflare sends with the Markdown, and what crawlers may use. |
+| `static/.well-known/` | A skill that tells an AI agent how to read the wiki, and the lists agents look for it in. After a change to the skill, `bun run test` names its new digest. |
+| `src/webmcp.ts` | Lets an agent in the reader's browser list the pages and read one. |
+
+## Markdown for agents
+
+A page answers with its Markdown at its own address too, when the request says `Accept: text/markdown`. Static files cannot look at a request, so two URL rewrite rules of the `tigerduck.app` zone do it (Cloudflare dashboard, **Rules** > **Overview** > **URL Rewrite Rule**), for this site and tigerduck.app together:
+
+| Rule | Custom filter expression | Path, rewrite to, dynamic |
+|---|---|---|
+| Markdown of the front pages | `any(http.request.headers["accept"][*] contains "text/markdown") and ((http.host eq "wiki.tigerduck.app" and http.request.uri.path in {"/" "/en/" "/zh-Hans/"}) or (http.host eq "tigerduck.app" and http.request.uri.path eq "/"))` | `concat(http.request.uri.path, "index.md")` |
+| Markdown of the other pages | `any(http.request.headers["accept"][*] contains "text/markdown") and ((http.host eq "wiki.tigerduck.app" and not ends_with(http.request.uri.path, "/") and not http.request.uri.path contains "." and not http.request.uri.path in {"/en" "/zh-Hans" "/search" "/en/search" "/zh-Hans/search"}) or (http.host eq "tigerduck.app" and http.request.uri.path in {"/download" "/terms" "/tigersync" "/delete-account" "/contributors" "/privacy-policy" "/privacy-policy/ios" "/privacy-policy/macos" "/privacy-policy/android" "/privacy-policy/fdroid" "/privacy-policy/web"}))` | `concat(http.request.uri.path, ".md")` |
+
+A new page of tigerduck.app needs its address in the second rule; a new page of the wiki needs nothing.
 
 ## Writing a page
 

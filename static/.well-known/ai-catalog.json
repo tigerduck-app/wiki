@@ -1,0 +1,20 @@
+{
+  "specVersion": "0.9",
+  "host": {
+    "displayName": "TigerDuck Wiki"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:wiki.tigerduck.app:tigerduck-wiki:skill",
+      "displayName": "TigerDuck Wiki",
+      "type": "application/agent-skills+md",
+      "url": "https://wiki.tigerduck.app/.well-known/agent-skills/tigerduck-wiki/SKILL.md",
+      "representativeQueries": [
+        "How do I add the TigerDuck class table widget to my iPhone?",
+        "TigerDuck 的課表為什麼和 Moodle 不一樣？",
+        "Which TigerDuck features does the F-Droid version leave out?",
+        "TigerDuck 的虛擬入館證怎麼用？"
+      ]
+    }
+  ]
+}
