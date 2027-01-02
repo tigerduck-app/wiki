@@ -59,7 +59,7 @@ const config: Config = {
     },
   },
 
-  clientModules: ['./src/motion.ts'],
+  clientModules: ['./src/motion.ts', './src/webmcp.ts'],
 
   headTags: [
     // The site has its own dark theme: Dark Reader leaves it as it is.
