@@ -14,7 +14,7 @@ The wiki describes every feature of TigerDuck on iPhone, iPad, Mac, Apple Watch,
    - Simplified Chinese: `https://wiki.tigerduck.app/zh-Hans/llms.txt`
    - English: `https://wiki.tigerduck.app/en/llms.txt`
 2. Choose by the descriptions, and fetch the pages you need. Their addresses end in `.md` and answer with Markdown.
-3. For a question across the whole app, `https://wiki.tigerduck.app/platforms.md` compares the platforms in one table. All pages in one file are at `/llms-full.txt`, about 400 KB.
+3. For a question across the whole app, `platforms.md` compares the platforms in one table. `llms-full.txt` has all pages in one file, about 400 KB. Both are beside the `llms.txt` of each language, such as `https://wiki.tigerduck.app/en/platforms.md`.
 
 ## Read it
 

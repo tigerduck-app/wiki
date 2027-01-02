@@ -6,7 +6,7 @@
       "type": "skill-md",
       "description": "Answer questions about TigerDuck, the open-source campus app made by students of the National Taiwan University of Science and Technology (NTUST, 臺科大), from its user guide and developer documentation. Use when someone asks how a TigerDuck feature works, which platforms have it, why something does not appear, or how to contribute to the project.",
       "url": "/.well-known/agent-skills/tigerduck-wiki/SKILL.md",
-      "digest": "sha256:b8e487624c01fe3c403bd1b1a561721b70c2782c3eebf815776fd444eaa6b3ea"
+      "digest": "sha256:ff7be0219cc855a2e4b61cbbad73dfeee235c1724a9011abda6f512c860ad09d"
     }
   ]
 }
