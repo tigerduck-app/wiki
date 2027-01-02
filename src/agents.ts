@@ -205,6 +205,7 @@ export default function agents({siteDir, siteConfig, i18n, codeTranslations}: Lo
     const folder = posix.dirname(inDocs(doc.source));
     const body = toMarkdown(mdx, words, (link) => {
       if (link.startsWith('#')) return url + doc.permalink + link;
+      if (link.startsWith('/')) return url + link; // A picture of this site.
       const [path, hash] = link.split('#');
       if (!path.endsWith('.mdx')) return link;
       const permalink = permalinks.get(posix.join(folder, path));
