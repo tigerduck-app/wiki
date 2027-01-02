@@ -1,8 +1,7 @@
 {
   "specVersion": "0.9",
   "host": {
-    "displayName": "TigerDuck Wiki",
-    "identifier": "did:web:wiki.tigerduck.app"
+    "displayName": "TigerDuck Wiki"
   },
   "entries": [
     {

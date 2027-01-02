@@ -47,7 +47,7 @@ A page answers with its Markdown at its own address too, when the request says `
 | Rule | Custom filter expression | Path, rewrite to, dynamic |
 |---|---|---|
 | Markdown of the front pages | `any(http.request.headers["accept"][*] contains "text/markdown") and ((http.host eq "wiki.tigerduck.app" and http.request.uri.path in {"/" "/en/" "/zh-Hans/"}) or (http.host eq "tigerduck.app" and http.request.uri.path eq "/"))` | `concat(http.request.uri.path, "index.md")` |
-| Markdown of the other pages | `any(http.request.headers["accept"][*] contains "text/markdown") and ((http.host eq "wiki.tigerduck.app" and not ends_with(http.request.uri.path, "/") and not http.request.uri.path contains ".") or (http.host eq "tigerduck.app" and http.request.uri.path in {"/download" "/terms" "/tigersync" "/delete-account" "/contributors" "/privacy-policy" "/privacy-policy/ios" "/privacy-policy/macos" "/privacy-policy/android" "/privacy-policy/fdroid" "/privacy-policy/web"}))` | `concat(http.request.uri.path, ".md")` |
+| Markdown of the other pages | `any(http.request.headers["accept"][*] contains "text/markdown") and ((http.host eq "wiki.tigerduck.app" and not ends_with(http.request.uri.path, "/") and not http.request.uri.path contains "." and not http.request.uri.path in {"/en" "/zh-Hans" "/search" "/en/search" "/zh-Hans/search"}) or (http.host eq "tigerduck.app" and http.request.uri.path in {"/download" "/terms" "/tigersync" "/delete-account" "/contributors" "/privacy-policy" "/privacy-policy/ios" "/privacy-policy/macos" "/privacy-policy/android" "/privacy-policy/fdroid" "/privacy-policy/web"}))` | `concat(http.request.uri.path, ".md")` |
 
 A new page of tigerduck.app needs its address in the second rule; a new page of the wiki needs nothing.
 
